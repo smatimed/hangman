@@ -1,0 +1,4 @@
+- Lancer Lecteur-D_E-Hamdi.cmd (E:\Hamdi) pour créer le D:
+- cmd dans D:
+- lancer path_python38.cmd
+- rsd.cmd (pour lancer le site)

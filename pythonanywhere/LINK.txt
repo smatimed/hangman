@@ -1,5 +1,6 @@
 link: pythonanywhere.com
 
-smatimed / HmoHmo123*ohtyp
+user: smatimed or smatimed-pythonanywhere@yahoo.com
+pwd: HamoHamo789Python+
 
 App link: http://smatimed.pythonanywhere.com

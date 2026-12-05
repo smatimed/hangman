@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{% if langue == 'A' %}ar{% elif langue == 'F' %}fr{% else %}en{% endif %}"{% if langue == 'A' %} dir="rtl"{% endif %}>
 
 <head>
     <meta charset="utf-8">
@@ -12,7 +12,12 @@
     <!-- bloc where we can change the default title, when we extend 'base.html' -->
 
     {% load static %}
+    {% if langue == 'A' %}
+    <!-- Arabe : interface de droite à gauche (version RTL de Bootstrap) -->
+    <link href="{% static 'bootstrap513-dist/css/bootstrap.rtl.min.css' %}" rel="stylesheet">
+    {% else %}
     <link href="{% static 'bootstrap513-dist/css/bootstrap.min.css' %}" rel="stylesheet">
+    {% endif %}
     <link href="{% static 'bootstrap-icons-1.9.1/bootstrap-icons.css' %}" rel="stylesheet">
 
     <link href="{% static 'HangmanGame.css' %}" rel="stylesheet">

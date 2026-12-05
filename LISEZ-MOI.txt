@@ -1,0 +1,49 @@
+HANGMAN - Ajout de l'arabe + enrichissement des dictionnaires
+==============================================================
+
+CONTENU (les chemins sont ceux de votre projet)
+  templates/base.html, HangmanGame.html, dashboard.html
+  app/templates/create_word.html, app/forms.py
+  static/HangmanGame.js, HangmanGame.css   (+ la même copie dans static_production/)
+  new_words.sql + import_words.py          (2437 mots ajoutés : base portée à 1000 mots par langue,
+                                            soit 333 faciles / 333 moyens / 334 difficiles)
+
+INSTALLATION (PythonAnywhere)
+  1. Sauvegardez db.sqlite3 (le script en fait aussi une copie automatiquement).
+  2. Envoyez ce zip dans le dossier du projet (là où est manage.py) et décompressez :
+         unzip -o hangman_arabe.zip
+     (il écrase uniquement les fichiers listés ci-dessus)
+  3. Importez les mots :
+         python3 import_words.py
+     -> affiche le nombre de mots avant/après. Relançable sans risque.
+  4. Onglet "Web" -> bouton "Reload".
+  Aucune migration n'est nécessaire (le modèle prévoyait déjà la langue 'A').
+
+CE QUI CHANGE
+  - Tableau de bord : le bouton arabe (ع) est maintenant visible ; interface en RTL.
+  - Arabe en GRAS partout (lettres, mot, clavier, définition, boutons) : graisse 700 + léger
+    contour (-webkit-text-stroke) ; ajustable en fin de HangmanGame.css.
+  - Jeu en arabe : page en RTL (Bootstrap RTL), clavier alphabétique de 29 touches
+    (ا ب ت ... ي + ء). Chaque lettre trouvée s'affiche avec sa forme liée
+    (début / milieu / fin / isolée) grâce au caractère ZWJ.
+  - Regroupements sur une même touche (modifiables dans HangmanGame.js,
+    tableau ARABE_NORMALISATION) : أ إ آ -> ا ; ؤ -> و ; ئ ى -> ي ; ة -> ه.
+  - Voyelles brèves et tatweel supprimés automatiquement (jeu + formulaire d'ajout de mot).
+  - Textes du JS regroupés dans l'objet TEXTES (E / F / A).
+  - Ajout de mots (create_word) : option "Arabic".
+  - Corrections au passage : un mot avec tiret/apostrophe (ex. SHORT-WINDED) était
+    injouable -> ces caractères sont maintenant affichés d'office ; lettres
+    françaises Ç Î Ï Ë Ü gérées ; plantage évité s'il reste peu de touches à retirer.
+
+LIMITES / A VERIFIER
+  - Testé : logique JS (les 3000 mots de la base rejoués), import SQL, balises des templates.
+  - NON testé dans un navigateur ni avec Django : vérifiez visuellement l'arabe
+    (formes des lettres, alignement RTL) sur ordinateur et téléphone.
+  - Pas de saisie au clavier physique (le jeu actuel n'en avait pas).
+  - Relisez de préférence les mots arabes (new_words_a_relire.csv) avant mise en ligne.
+
+SI VOUS AVIEZ DEJA IMPORTE LA 1re VERSION (684 mots)
+  Relancez simplement import_words.py : les mots déjà présents sont ignorés.
+  Seule différence : 4 indices corrigés et le mot arabe جدة (nom de ville) retiré du
+  lot ne sont pas mis à jour dans votre base. Pour avoir exactement 1000, supprimez-le :
+      sqlite3 db.sqlite3 "DELETE FROM app_wordslist WHERE lang='A' AND word='جدة';"

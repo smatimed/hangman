@@ -1,0 +1,2438 @@
+﻿lang,word,definition,hint,difficulty
+A,شمس,نجم,نهار,E
+A,قمر,جرم سماوي,ليل,E
+A,نجمة,جسم لامع,سماء,E
+A,بحر,مسطح مائي,ملح,E
+A,نهر,مجرى مائي,جريان,E
+A,جبل,تضاريس,قمة,E
+A,شجرة,نبات,جذع,E
+A,زهرة,نبات,عطر,E
+A,وردة,زهرة,أشواك,E
+A,موز,فاكهة,أصفر,E
+A,تفاح,فاكهة,شجرة,E
+A,عنب,فاكهة,عنقود,E
+A,تمر,فاكهة,نخلة,E
+A,رمان,فاكهة,حبوب حمراء,E
+A,بطيخ,فاكهة صيفية,أحمر,E
+A,خبز,طعام,فرن,E
+A,حليب,مشروب,بقرة,E
+A,ماء,سائل,عطش,E
+A,شاي,مشروب ساخن,نعناع,E
+A,قهوة,مشروب ساخن,بن,E
+A,عسل,مادة حلوة,نحل,E
+A,سمك,حيوان مائي,زعانف,E
+A,قطة,حيوان أليف,مواء,E
+A,كلب,حيوان أليف,نباح,E
+A,حصان,حيوان,صهيل,E
+A,جمل,حيوان,صحراء,E
+A,أسد,حيوان مفترس,زئير,E
+A,فيل,حيوان ضخم,خرطوم,E
+A,قرد,حيوان,رشيق,E
+A,عصفور,طائر,تغريد,E
+A,نحلة,حشرة,لسع,E
+A,فراشة,حشرة,ألوان,E
+A,بقرة,حيوان,حليب,E
+A,خروف,حيوان,صوف,E
+A,دجاجة,طائر,بيض,E
+A,بيت,مسكن,أسرة,E
+A,باب,مدخل,مفتاح,E
+A,نافذة,فتحة,زجاج,E
+A,كرسي,أثاث,جلوس,E
+A,طاولة,أثاث,طعام,E
+A,سرير,أثاث,نوم,E
+A,كتاب,أوراق,قراءة,E
+A,قلم,أداة,كتابة,E
+A,مدرسة,مكان,تلاميذ,E
+A,طبيب,مهنة,مستشفى,E
+A,سيارة,مركبة,عجلات,E
+A,طائرة,مركبة,جو,E
+A,قطار,مركبة,سكة,E
+A,سفينة,مركبة,بحر,E
+A,دراجة,مركبة,عجلتان,E
+A,مفتاح,أداة,قفل,E
+A,ساعة,أداة,وقت,E
+A,هاتف,جهاز,اتصال,E
+A,كرة,لعبة,ملعب,E
+A,ولد,طفل,ذكر,E
+A,بنت,طفلة,أنثى,E
+A,أخت,قريبة,أخ,E
+A,عين,عضو,رؤية,E
+A,أذن,عضو,سمع,E
+A,أنف,عضو,شم,E
+A,قلب,عضو,نبض,E
+A,رأس,عضو,شعر,E
+A,لسان,عضو,ذوق,E
+A,أحمر,لون,دم,E
+A,أزرق,لون,سماء,E
+A,أخضر,لون,عشب,E
+A,أصفر,لون,ليمون,E
+A,أبيض,لون,ثلج,E
+A,أسود,لون,ليل,E
+A,شتاء,فصل,برد,E
+A,صيف,فصل,حر,E
+A,ربيع,فصل,أزهار,E
+A,خريف,فصل,أوراق,E
+A,مطر,ظاهرة جوية,سحاب,E
+A,ثلج,ظاهرة جوية,بياض,E
+A,نار,حرارة,دخان,E
+A,رمل,مادة,شاطئ,E
+A,حجر,مادة,صلب,E
+A,ذهب,معدن,ثمين,E
+A,حديد,معدن,صلب,E
+A,ملح,مادة,طعام,E
+A,سكر,مادة حلوة,شاي,E
+A,زيت,سائل,طبخ,E
+A,أرز,حبوب,طعام,E
+A,قمح,حبوب,خبز,E
+A,بيض,غذاء,دجاجة,E
+A,جبن,غذاء,حليب,E
+A,ليمون,فاكهة حمضية,حامض,E
+A,طماطم,خضار,حمراء,E
+A,بطاطا,خضار,مقلية,E
+A,جزر,خضار,أرنب,E
+A,بصل,خضار,دموع,E
+A,خيار,خضار,سلطة,E
+A,تين,فاكهة,حلوة,E
+A,سماء,فضاء,زرقاء,E
+A,أرض,كوكب,بشر,E
+A,يوم,وقت,ليل ونهار,E
+A,شهر,وقت,هلال,E
+A,سنة,وقت,فصول,E
+A,نقود,ثروة,شراء,E
+A,طفل,صغير,لعب,E
+A,امرأة,إنسان,أنثى,E
+A,سوق,مكان,بيع,E
+A,شارع,طريق,سيارات,E
+A,مسجد,مكان,صلاة,E
+A,حقل,أرض,زرع,E
+A,وادي,منخفض,جبلان,E
+A,مكتبة,مكان,كتب,N
+A,مستشفى,مكان,مرضى,N
+A,مطار,مكان,طائرات,N
+A,ميناء,مكان,سفن,N
+A,حديقة,مكان,أشجار,N
+A,ملعب,مكان,رياضة,N
+A,مطعم,مكان,وجبات,N
+A,متحف,مكان,آثار,N
+A,جامعة,مؤسسة,طلاب,N
+A,صحراء,منطقة,رمال,N
+A,غابة,منطقة,أشجار كثيفة,N
+A,جزيرة,يابسة,بحر,N
+A,شلال,ماء,سقوط,N
+A,بركان,جبل,حمم,N
+A,زلزال,ظاهرة طبيعية,اهتزاز,N
+A,عاصفة,ظاهرة جوية,رعد,N
+A,برق,ظاهرة جوية,ضوء,N
+A,مصباح,أداة,ضوء,N
+A,مظلة,أداة,مطر,N
+A,مقص,أداة,قص,N
+A,مطرقة,أداة,مسمار,N
+A,منشار,أداة,خشب,N
+A,مسطرة,أداة,قياس,N
+A,ممحاة,أداة,مسح,N
+A,حقيبة,أداة,سفر,N
+A,نظارة,أداة,عيون,N
+A,ثلاجة,جهاز,برودة,N
+A,غسالة,جهاز,ملابس,N
+A,تلفاز,جهاز,برامج,N
+A,مروحة,جهاز,هواء,N
+A,كاميرا,جهاز,صور,N
+A,مكنسة,أداة,غبار,N
+A,سلحفاة,حيوان,بطيء,N
+A,زرافة,حيوان,عنق طويل,N
+A,ثعلب,حيوان,ماكر,N
+A,ذئب,حيوان مفترس,عواء,N
+A,دلفين,حيوان بحري,ذكي,N
+A,حوت,حيوان بحري,ضخم,N
+A,تمساح,زاحف,نهر,N
+A,عقرب,حيوان,سم,N
+A,نمر,حيوان مفترس,خطوط,N
+A,غزال,حيوان,رشيق,N
+A,ببغاء,طائر,تقليد,N
+A,نسر,طائر,جارح,N
+A,حمامة,طائر,سلام,N
+A,بطريق,طائر,ثلج,N
+A,طاووس,طائر,ريش جميل,N
+A,عنكبوت,حيوان,خيوط,N
+A,نملة,حشرة,صغيرة,N
+A,صياد,مهنة,شبكة,N
+A,فلاح,مهنة,حقل,N
+A,نجار,مهنة,خشب,N
+A,خباز,مهنة,فرن,N
+A,حداد,مهنة,نار,N
+A,طيار,مهنة,سماء,N
+A,ممرضة,مهنة,مستشفى,N
+A,مهندس,مهنة,بناء,N
+A,شرطي,مهنة,أمن,N
+A,رسام,مهنة,لوحات,N
+A,صحفي,مهنة,أخبار,N
+A,قاضي,مهنة,محكمة,N
+A,كهرباء,طاقة,سلك,N
+A,صاروخ,مركبة,فضاء,N
+A,كوكب,جرم سماوي,مدار,N
+A,مجرة,نجوم,فضاء,N
+A,تلسكوب,أداة,نجوم,N
+A,سحابة,ظاهرة,سماء,N
+A,بحيرة,ماء,ساكن,N
+A,واحة,مكان,نخيل,N
+A,خيمة,مسكن,بدو,N
+A,قلعة,بناء,حصن,N
+A,مئذنة,بناء,مسجد,N
+A,جسر,بناء,نهر,N
+A,برج,بناء,عال,N
+A,نفق,ممر,تحت الأرض,N
+A,صداقة,علاقة,رفيق,N
+A,سعادة,شعور,فرح,N
+A,شجاعة,صفة,خوف,N
+A,كرم,صفة,ضيف,N
+A,صبر,صفة,انتظار,N
+A,حكمة,صفة,عقل,N
+A,ذاكرة,قدرة,نسيان,N
+A,خيال,قدرة,أحلام,N
+A,عطر,سائل,رائحة,N
+A,مرآة,أداة,انعكاس,N
+A,سجادة,أثاث,أرضية,N
+A,وسادة,أثاث,رأس,N
+A,ستارة,أثاث,نافذة,N
+A,مطبخ,غرفة,طهي,N
+A,خوخ,فاكهة,صيف,N
+A,مشمش,فاكهة,برتقالي,N
+A,كمثرى,فاكهة,شكل,N
+A,زيتون,ثمرة,زيت,N
+A,نخلة,شجرة,تمر,N
+A,ياسمين,زهرة,أبيض,N
+A,كسكسي,طعام,حبوب,N
+A,شاطئ,مكان,رمال,N
+A,بيئة,محيط,طبيعة,N
+A,مدينة,تجمع سكاني,شوارع,N
+A,قرية,تجمع سكاني,ريف,N
+A,وطن,انتماء,علم,N
+A,حرية,قيمة,قيود,N
+A,سلام,قيمة,حرب,N
+A,صباح,وقت,شروق,N
+A,مساء,وقت,غروب,N
+A,ليلة,وقت,نجوم,N
+A,فرح,شعور,ابتسامة,N
+A,حزن,شعور,دموع,N
+A,خوف,شعور,ظلام,N
+A,غضب,شعور,صراخ,N
+A,ضحك,فعل,مرح,N
+A,ديمقراطية,نظام حكم,,H
+A,فلسفة,علم التفكير,,H
+A,ازدهار,تقدم,,H
+A,استراتيجية,خطة,,H
+A,حضارة,تقدم إنساني,,H
+A,تناقض,تعارض,,H
+A,استدامة,استمرار,,H
+A,غموض,عدم وضوح,,H
+A,فضول,رغبة,,H
+A,مثابرة,صفة,,H
+A,تضامن,تعاون,,H
+A,كرامة,قيمة,,H
+A,طموح,رغبة,,H
+A,براءة,صفة,,H
+A,حنين,شعور,,H
+A,اغتراب,شعور,,H
+A,مفارقة,تناقض ظاهري,,H
+A,استعارة,أسلوب بلاغي,,H
+A,تشبيه,أسلوب بلاغي,,H
+A,جناس,محسن بديعي,,H
+A,طباق,محسن بديعي,,H
+A,بلاغة,فن القول,,H
+A,عروض,علم الشعر,,H
+A,خوارزمية,خطوات حل,,H
+A,ميكانيكا,علم,,H
+A,جاذبية,قوة,,H
+A,مغناطيس,مادة,,H
+A,ذرة,جسيم,,H
+A,إلكترون,جسيم,,H
+A,فيزياء,علم,,H
+A,كيمياء,علم,,H
+A,جغرافيا,علم,,H
+A,رياضيات,علم,,H
+A,هندسة,علم,,H
+A,أرخبيل,جزر,,H
+A,مضيق,ممر مائي,,H
+A,خليج,جزء من البحر,,H
+A,هضبة,تضاريس,,H
+A,كثيب,تضاريس صحراوية,,H
+A,سراب,وهم بصري,,H
+A,جليد,ماء متجمد,,H
+A,شفق,ظاهرة في السماء,,H
+A,كسوف,ظاهرة فلكية,,H
+A,خسوف,ظاهرة فلكية,,H
+A,مذنب,جرم سماوي,,H
+A,نيزك,جرم,,H
+A,مجهر,أداة علمية,,H
+A,بوصلة,أداة,,H
+A,ميزان,أداة,,H
+A,مشرط,أداة طبية,,H
+A,صيدلية,مكان,,H
+A,مختبر,مكان علمي,,H
+A,مرصد,مكان,,H
+A,مسرح,مكان,,H
+A,فسيفساء,فن,,H
+A,خزف,صناعة,,H
+A,نسيج,صناعة,,H
+A,نقش,فن,,H
+A,زخرفة,فن,,H
+A,مخطوطة,وثيقة قديمة,,H
+A,أرشيف,مكان حفظ,,H
+A,موسوعة,مرجع,,H
+A,معجم,مرجع,,H
+A,قاموس,مرجع,,H
+A,ديوان,مجموعة قصائد,,H
+A,رواية,عمل أدبي,,H
+A,مقامة,نوع أدبي,,H
+A,أسطورة,قصة قديمة,,H
+A,سحلية,زاحف,,H
+A,يعسوب,حشرة,,H
+A,خفاش,حيوان ليلي,,H
+A,قنفذ,حيوان صغير,,H
+A,كركدن,حيوان ضخم,,H
+A,غرنوق,طائر,,H
+A,هدهد,طائر,,H
+A,أخطبوط,حيوان بحري,,H
+A,محار,حيوان بحري,,H
+A,مرجان,كائن بحري,,H
+A,طحلب,نبات,,H
+A,فطر,كائن حي,,H
+A,صنوبر,شجرة,,H
+A,سنديان,شجرة,,H
+A,أقحوان,زهرة,,H
+A,نرجس,زهرة,,H
+A,زعفران,توابل,,H
+A,قرفة,توابل,,H
+A,كمون,توابل,,H
+A,دراق,فاكهة,,H
+A,استقلال,مفهوم سياسي,,H
+A,اقتصاد,علم,,H
+A,تجارة,بيع وشراء,,H
+A,صناعة,إنتاج بالمصانع,,H
+A,زراعة,حرفة الفلاح,,H
+A,سياحة,سفر للترفيه,,H
+A,ثقافة,مفهوم,,H
+A,تراث,إرث,,H
+A,هوية,مفهوم,,H
+A,نظرية,فكرة علمية,,H
+A,تجربة,اختبار علمي,,H
+A,اختراع,ابتكار,,H
+A,اكتشاف,معرفة جديدة,,H
+A,إبداع,فن,,H
+A,تكنولوجيا,علم تطبيقي,,H
+A,برمجة,كتابة التعليمات,,H
+A,مغامرة,تجربة,,H
+A,استكشاف,بحث,,H
+A,مؤتمر,لقاء,,H
+A,دستور,قانون أساسي,,H
+A,برلمان,مؤسسة,,H
+A,سفارة,مقر,,H
+A,وزارة,مؤسسة,,H
+A,محكمة,مؤسسة,,H
+A,وجه,جزء من الرأس,ملامح,E
+A,جبين,جزء من الوجه,عرق,E
+A,حاجب,شعر فوق العين,عين,E
+A,شفة,عضو,فم,E
+A,ذقن,جزء من الوجه,لحية,E
+A,رقبة,عضو,رأس,E
+A,كتف,عضو,حمل,E
+A,ظهر,عضو,انحناء,E
+A,بطن,عضو,جوع,E
+A,ركبة,مفصل,ساق,E
+A,ساق,عضو,مشي,E
+A,قدم,عضو,حذاء,E
+A,إصبع,عضو,يد,E
+A,ظفر,جزء من الإصبع,قص,E
+A,جلد,غطاء الجسم,لمس,E
+A,شعر,ينمو على الرأس,مشط,E
+A,عظم,هيكل,كسر,E
+A,ضرس,جزء من الفم,ألم,E
+A,رئة,عضو,تنفس,E
+A,معدة,عضو,هضم,E
+A,كبد,عضو,جسم,E
+A,دماغ,عضو,تفكير,E
+A,صوت,يسمع,أذن,E
+A,عمة,قريبة,أب,E
+A,خال,قريب,أم,E
+A,خالة,قريبة,أم,E
+A,حفيد,ابن الابن,جد,E
+A,زوج,شريك الحياة,زواج,E
+A,زوجة,شريكة الحياة,زواج,E
+A,عائلة,أسرة,أقارب,E
+A,جار,يسكن قربنا,حي,E
+A,صديق,رفيق,وفاء,E
+A,ضيف,زائر,كرم,E
+A,عروس,امرأة,زفاف,E
+A,عريس,رجل,زفاف,E
+A,رضيع,طفل صغير,حليب,E
+A,شاب,فتى,شباب,E
+A,شيخ,كبير في السن,عمر,E
+A,ملك,حاكم,تاج,E
+A,أمير,ابن الملك,إمارة,E
+A,جندي,عسكري,زي,E
+A,قميص,لباس,أزرار,E
+A,سروال,لباس,ساقان,E
+A,فستان,لباس,أنثى,E
+A,معطف,لباس,برد,E
+A,قبعة,لباس,رأس,E
+A,حذاء,لباس,قدم,E
+A,جورب,لباس,قدم,E
+A,حزام,لباس,خصر,E
+A,وشاح,لباس,عنق,E
+A,قفاز,لباس,يد,E
+A,عباءة,لباس,فضفاض,E
+A,جلباب,لباس,طويل,E
+A,بدلة,لباس,رسمي,E
+A,ثوب,لباس,قماش,E
+A,خاتم,حلي,إصبع,E
+A,سوار,حلي,معصم,E
+A,عقد,حلي,رقبة,E
+A,غرفة,جزء من البيت,جدران,E
+A,سقف,أعلى البيت,جدار,E
+A,جدار,بناء,طوب,E
+A,أرضية,سطح,بلاط,E
+A,درج,صعود,طوابق,E
+A,شرفة,جزء من البيت,هواء,E
+A,مصعد,آلة,طوابق,E
+A,مدخنة,جزء من البيت,دخان,E
+A,فرن,جهاز,خبز,E
+A,موقد,جهاز,طهي,E
+A,صحن,أداة أكل,طعام,E
+A,كأس,أداة شرب,ماء,E
+A,ملعقة,أداة أكل,حساء,E
+A,شوكة,أداة أكل,لحم,E
+A,سكين,أداة,قطع,E
+A,إبريق,أداة,شاي,E
+A,قدر,أداة طبخ,نار,E
+A,مقلاة,أداة طبخ,زيت,E
+A,فنجان,أداة شرب,قهوة,E
+A,زجاجة,وعاء,مشروب,E
+A,علبة,وعاء,غطاء,E
+A,سلة,وعاء,قش,E
+A,صندوق,وعاء,غطاء,E
+A,كيس,وعاء,بلاستيك,E
+A,دلو,وعاء,ماء,E
+A,مكواة,جهاز,ملابس,E
+A,فرشاة,أداة,شعر,E
+A,مشط,أداة,شعر,E
+A,صابون,مادة,نظافة,E
+A,منشفة,قماش,جفاف,E
+A,شمعة,إضاءة,شمع,E
+A,حبل,خيط سميك,ربط,E
+A,خيط,رفيع,إبرة,E
+A,إبرة,أداة,خياطة,E
+A,مسمار,قطعة معدنية,مطرقة,E
+A,فأس,أداة,حطب,E
+A,معول,أداة,حفر,E
+A,مجرفة,أداة,تراب,E
+A,سبورة,لوح,طباشير,E
+A,طباشير,أداة,كتابة,E
+A,دفتر,أوراق,كتابة,E
+A,فصل,قسم,تلاميذ,E
+A,درس,حصة,معلم,E
+A,امتحان,اختبار,نقطة,E
+A,واجب,عمل,منزل,E
+A,شهادة,وثيقة,نجاح,E
+A,معلمة,مهنة,تلاميذ,E
+A,تلميذ,متعلم,مدرسة,E
+A,طالب,متعلم,جامعة,E
+A,مكتب,طاولة,عمل,E
+A,ورقة,مادة,كتابة,E
+A,حبر,سائل,قلم,E
+A,كعكة,حلوى,عيد ميلاد,E
+A,حلوى,طعام,سكر,E
+A,شوكولاتة,حلوى,كاكاو,E
+A,بسكويت,حلوى,شاي,E
+A,عصير,مشروب,فاكهة,E
+A,لبن,مشروب,رائب,E
+A,زبدة,مادة دهنية,خبز,E
+A,مربى,حلوى,فاكهة,E
+A,فطور,وجبة,صباح,E
+A,غداء,وجبة,ظهر,E
+A,عشاء,وجبة,ليل,E
+A,شوربة,طعام ساخن,ملعقة,E
+A,سلطة,طعام,خضار,E
+A,دجاج,لحم,طائر,E
+A,معكرونة,طعام,خيوط,E
+A,بيتزا,طعام,جبن,E
+A,فول,بقول,طبخ,E
+A,عدس,بقول,حساء,E
+A,حمص,بقول,طحينة,E
+A,شعير,حبوب,حقل,E
+A,فلفل,خضار,حار,E
+A,كوسة,خضار,أخضر,E
+A,باذنجان,خضار,بنفسجي,E
+A,ملفوف,خضار,أوراق,E
+A,قرنبيط,خضار,أبيض,E
+A,سبانخ,خضار,أخضر,E
+A,فجل,خضار,جذر,E
+A,لفت,خضار,جذر,E
+A,قرع,خضار,كبير,E
+A,شمام,فاكهة,صيف,E
+A,أناناس,فاكهة,استوائية,E
+A,مانجو,فاكهة,استوائية,E
+A,توت,فاكهة,صغيرة,E
+A,كرز,فاكهة,نواة,E
+A,جوز,مكسرات,قشرة,E
+A,لوز,مكسرات,قشرة,E
+A,فستق,مكسرات,أخضر,E
+A,بندق,مكسرات,قشرة,E
+A,زبيب,عنب,مجفف,E
+A,نعناع,عشب,شاي,E
+A,بقدونس,عشب,أخضر,E
+A,كزبرة,عشب,أخضر,E
+A,زنجبيل,جذر,حار,E
+A,دقيق,مسحوق,خبز,E
+A,خميرة,مادة,عجين,E
+A,عجين,مادة,خبز,E
+A,غيم,سماء,مطر,E
+A,صخرة,حجر,كبيرة,E
+A,تلة,تضاريس,صغيرة,E
+A,كهف,مغارة,ظلام,E
+A,طين,تراب,ماء,E
+A,عشب,نبات,أخضر,E
+A,غصن,جزء من الشجرة,ورق,E
+A,جذر,جزء من النبتة,تراب,E
+A,بذرة,نبتة,زرع,E
+A,ثمرة,نتاج,شجرة,E
+A,ندى,ماء,صباح,E
+A,ضباب,ظاهرة جوية,رؤية,E
+A,رعد,صوت,سماء,E
+A,فجر,وقت,صبح,E
+A,غروب,وقت,شمس,E
+A,شروق,وقت,شمس,E
+A,نور,ضوء,مصباح,E
+A,ظلام,غياب الضوء,ليل,E
+A,هواء,غاز,تنفس,E
+A,موج,ماء,بحر,E
+A,ينبوع,ماء,أرض,E
+A,بئر,ماء,حفر,E
+A,بركة,ماء,ضفادع,E
+A,ضفدع,برمائي,نقيق,E
+A,ثعبان,زاحف,سم,E
+A,أفعى,زاحف,سم,E
+A,فأر,قارض,جبن,E
+A,أرنب,حيوان,جزر,E
+A,غراب,طائر,أسود,E
+A,بومة,طائر,ليل,E
+A,بطة,طائر,ماء,E
+A,إوزة,طائر,ماء,E
+A,ديك,طائر,صياح,E
+A,حمار,حيوان,نهيق,E
+A,بغل,حيوان,حمل,E
+A,ماعز,حيوان,حليب,E
+A,ثور,حيوان,قرون,E
+A,عجل,صغير البقرة,حقل,E
+A,مهر,صغير الحصان,ركض,E
+A,ذبابة,حشرة,طنين,E
+A,بعوضة,حشرة,لسع,E
+A,صرصور,حشرة,مطبخ,E
+A,دودة,كائن,تراب,E
+A,جرادة,حشرة,قفز,E
+A,سرطان,حيوان بحري,مقص,E
+A,صقر,طائر,جارح,E
+A,بلبل,طائر,غناء,E
+A,عندليب,طائر,غناء,E
+A,يمامة,طائر,هديل,E
+A,لقلق,طائر,هجرة,E
+A,نعامة,طائر,ركض,E
+A,فهد,حيوان,سرعة,E
+A,ضبع,حيوان,ضحك,E
+A,غوريلا,قرد,ضخم,E
+A,كنغر,حيوان,جراب,E
+A,حرباء,زاحف,ألوان,E
+A,محطة,مكان,قطارات,E
+A,فندق,مكان,نزلاء,E
+A,مصنع,مكان,آلات,E
+A,مزرعة,مكان,حيوانات,E
+A,مخبز,مكان,خبز,E
+A,مقهى,مكان,قهوة,E
+A,مسبح,مكان,سباحة,E
+A,بنك,مؤسسة,نقود,E
+A,سجن,مكان,قضبان,E
+A,قصر,بناء,ملك,E
+A,كوخ,مسكن,خشب,E
+A,عمارة,بناء,طوابق,E
+A,فيلا,مسكن,حديقة,E
+A,شقة,مسكن,عمارة,E
+A,خلافة,نظام حكم قديم,,H
+A,إمبراطورية,دولة شاسعة,,H
+A,سلالة,أسرة حاكمة,,H
+A,حقبة,فترة زمنية,,H
+A,ثورة,تغيير جذري,,H
+A,استعمار,احتلال أجنبي,,H
+A,مقاومة,دفاع عن الأرض,,H
+A,معاهدة,اتفاق رسمي,,H
+A,تحالف,اتفاق بين دول,,H
+A,غزو,هجوم عسكري,,H
+A,حصار,تطويق,,H
+A,تضخم,ارتفاع الأسعار,,H
+A,ميزانية,حساب الدخل والإنفاق,,H
+A,ضريبة,مبلغ تدفعه الدولة,,H
+A,استثمار,توظيف الأموال,,H
+A,احتكار,انفراد بالسوق,,H
+A,عولمة,انفتاح عالمي,,H
+A,بطالة,غياب العمل,,H
+A,عملة,نقود,,H
+A,بورصة,سوق الأسهم,,H
+A,أسهم,حصص في شركة,,H
+A,قرض,مبلغ مستعار,,H
+A,فائدة,زيادة على الدين,,H
+A,إيراد,دخل,,H
+A,نفقات,مصاريف,,H
+A,جزيء,وحدة كيميائية,,H
+A,خلية,وحدة الحياة,,H
+A,جينات,وراثة,,H
+A,كروموسوم,حامل الوراثة,,H
+A,بكتيريا,كائنات مجهرية,,H
+A,مناعة,حماية الجسم,,H
+A,هرمون,مادة في الجسم,,H
+A,إنزيم,مادة محفزة,,H
+A,بروتين,عنصر غذائي,,H
+A,فيتامين,عنصر غذائي,,H
+A,تشخيص,تحديد المرض,,H
+A,جراحة,عملية طبية,,H
+A,وباء,مرض منتشر,,H
+A,عدوى,انتقال المرض,,H
+A,تشريح,دراسة الجسم,,H
+A,شريان,وعاء دموي,,H
+A,وريد,وعاء دموي,,H
+A,عضلة,نسيج الجسم,,H
+A,جمجمة,عظام الرأس,,H
+A,غدة,عضو إفرازي,,H
+A,فاعل,عنصر في الجملة,,H
+A,مفعول,عنصر في الجملة,,H
+A,مبتدأ,عنصر في الجملة,,H
+A,خبر,عنصر في الجملة,,H
+A,نعت,وصف,,H
+A,ضمير,كلمة تنوب عن اسم,,H
+A,وجود,كينونة,,H
+A,ماهية,جوهر الشيء,,H
+A,منطق,علم الاستدلال,,H
+A,جوهر,أصل الشيء,,H
+A,إرادة,عزم,,H
+A,حقيقة,ما هو واقع,,H
+A,وهم,خيال,,H
+A,فضيلة,خلق حسن,,H
+A,رذيلة,خلق سيئ,,H
+A,قافية,نهاية البيت,,H
+A,معلقة,قصيدة جاهلية,,H
+A,موشح,شعر أندلسي,,H
+A,زجل,شعر عامي,,H
+A,قصيدة,عمل شعري,,H
+A,خطبة,كلام أمام الجمهور,,H
+A,مقال,نص صحفي,,H
+A,سيرة,حياة شخص,,H
+A,ترجمة,نقل بين لغات,,H
+A,أدب,فن الكلام,,H
+A,نثر,كلام غير موزون,,H
+A,قطب,طرف الأرض,,H
+A,تيار,حركة الماء,,H
+A,تضاريس,سطح الأرض,,H
+A,مدار,خط وهمي,,H
+A,ظربان,حيوان كريه الرائحة,,H
+A,وبر,حيوان صخري,,H
+A,عقاب,طائر جارح,,H
+A,باشق,طائر جارح,,H
+A,حدأة,طائر جارح,,H
+A,زرزور,طائر,,H
+A,سنونو,طائر مهاجر,,H
+A,حجل,طائر بري,,H
+A,سمان,طائر,,H
+A,بنفسج,زهرة,,H
+A,سوسن,زهرة,,H
+A,زنبق,زهرة,,H
+A,عرعر,شجرة,,H
+A,سرو,شجرة,,H
+A,صفصاف,شجرة,,H
+A,حور,شجرة,,H
+A,بلوط,شجرة,,H
+A,سدر,شجرة,,H
+A,أثل,شجرة صحراوية,,H
+A,غاف,شجرة صحراوية,,H
+A,ريحان,نبات عطري,,H
+A,شيح,نبات صحراوي,,H
+A,زعتر,نبات عطري,,H
+A,حلفاء,نبات,,H
+A,قصب,نبات,,H
+A,بردي,نبات قديم,,H
+A,مرمر,حجر,,H
+A,رخام,حجر,,H
+A,جرانيت,حجر,,H
+A,بازلت,حجر,,H
+A,كلس,مادة,,H
+A,فوسفات,مادة,,H
+A,ملاحة,نقل بحري,,H
+A,فنار,منارة بحرية,,H
+A,مرفأ,مكان رسو,,H
+A,شراع,قماش السفينة,,H
+A,مرساة,أداة ثقيلة,,H
+A,دفة,جزء السفينة,,H
+A,مجداف,أداة تحريك,,H
+A,أسطول,مجموعة سفن,,H
+A,غواصة,مركبة تحت الماء,,H
+A,قاطرة,آلة جر,,H
+A,جرار,آلة زراعية,,H
+A,محراث,أداة زراعية,,H
+A,منجل,أداة حصاد,,H
+A,بيدر,مكان الحصاد,,H
+A,حصاد,جني المحصول,,H
+A,سماد,مادة مغذية,,H
+A,بستان,أرض مزروعة,,H
+A,مشتل,مكان تربية النباتات,,H
+A,دفيئة,بيت زجاجي,,H
+A,غلة,إنتاج الأرض,,H
+A,محصول,ناتج زراعي,,H
+A,خبرة,معرفة بالتجربة,,H
+A,مهارة,قدرة,,H
+A,كفاءة,أهلية,,H
+A,إنجاز,عمل ناجح,,H
+A,إخلاص,صدق,,H
+A,أمانة,صفة,,H
+A,وفاء,صفة,,H
+A,تواضع,صفة,,H
+A,جشع,طمع,,H
+A,حسد,شعور,,H
+A,غيرة,شعور,,H
+A,ندم,شعور,,H
+A,خجل,شعور,,H
+A,قلق,شعور,,H
+A,اطمئنان,شعور,,H
+A,حماس,شعور,,H
+A,ملل,شعور,,H
+A,دهشة,شعور,,H
+A,عزيمة,إصرار,,H
+A,تحدي,مواجهة,,H
+A,مسؤولية,واجب,,H
+A,التزام,وعد,,H
+A,تسامح,قبول الآخر,,H
+A,احترام,تقدير,,H
+A,حوار,نقاش,,H
+A,إجماع,اتفاق الجميع,,H
+A,خلاف,اختلاف,,H
+A,نزاع,صراع,,H
+A,تفاوض,مناقشة للاتفاق,,H
+A,وساطة,تدخل للصلح,,H
+A,وثيقة,ورقة رسمية,,H
+A,حكم,قرار القاضي,,H
+A,عقوبة,جزاء,,H
+A,جريمة,فعل مخالف,,H
+A,متهم,شخص أمام القاضي,,H
+A,شاهد,حاضر,,H
+A,دليل,إثبات,,H
+A,إدارة,تسيير,,H
+A,مؤسسة,منظمة,,H
+A,شركة,كيان تجاري,,H
+A,جمعية,منظمة,,H
+A,نقابة,اتحاد العمال,,H
+A,حزب,تنظيم سياسي,,H
+A,انتخاب,اختيار,,H
+A,اقتراع,تصويت,,H
+A,مرشح,متنافس,,H
+A,ناخب,مصوت,,H
+A,حكومة,هيئة,,H
+A,إصلاح,تحسين,,H
+A,تنمية,تطوير,,H
+A,إحصاء,عد,,H
+A,مسح,دراسة ميدانية,,H
+A,معادلة,مساواة رياضية,,H
+A,مجموع,ناتج الجمع,,H
+A,ضرب,عملية حسابية,,H
+A,قسمة,عملية حسابية,,H
+A,كسر,جزء من عدد,,H
+A,زاوية,ملتقى خطين,,H
+A,دائرة,شكل,,H
+A,مربع,شكل,,H
+A,مكعب,شكل,,H
+A,أسطوانة,شكل,,H
+A,مخروط,شكل,,H
+A,قطر,خط في الدائرة,,H
+A,نصف,جزء,,H
+A,محور,خط الدوران,,H
+A,مجرد,غير محسوس,,H
+A,نسبي,غير مطلق,,H
+A,مطلق,غير مقيد,,H
+A,ظاهرة,حدث ملحوظ,,H
+A,عملية,سلسلة خطوات,,H
+A,نتيجة,حصيلة,,H
+A,سبب,علة,,H
+A,فرضية,افتراض,,H
+A,برهان,إثبات,,H
+A,استنتاج,خلاصة,,H
+A,تحليل,تفكيك,,H
+A,تركيب,جمع,,H
+A,تعريف,شرح,,H
+A,مقارنة,موازنة,,H
+A,تصنيف,ترتيب,,H
+A,محامي,مهنة,محكمة,N
+A,مدير,مهنة,مكتب,N
+A,موظف,مهنة,وظيفة,N
+A,عامل,مهنة,مصنع,N
+A,سائق,مهنة,سيارة,N
+A,بائع,مهنة,متجر,N
+A,تاجر,مهنة,سوق,N
+A,كاتب,مهنة,كتب,N
+A,شاعر,مهنة,قصيدة,N
+A,مغني,مهنة,أغنية,N
+A,ممثل,مهنة,مسرح,N
+A,لاعب,مهنة,ملعب,N
+A,حارس,مهنة,أمن,N
+A,طباخ,مهنة,مطبخ,N
+A,خياط,مهنة,قماش,N
+A,حلاق,مهنة,شعر,N
+A,مزارع,مهنة,أرض,N
+A,راعي,مهنة,غنم,N
+A,مصور,مهنة,كاميرا,N
+A,مذيع,مهنة,أخبار,N
+A,مترجم,مهنة,لغات,N
+A,محاسب,مهنة,أرقام,N
+A,صيدلي,مهنة,دواء,N
+A,جراح,مهنة,عملية,N
+A,مدرب,مهنة,رياضة,N
+A,قائد,مهنة,جيش,N
+A,ضابط,مهنة,أمن,N
+A,قبطان,مهنة,سفينة,N
+A,بحار,مهنة,سفينة,N
+A,غواص,مهنة,أعماق,N
+A,عالم,مهنة,بحث,N
+A,باحث,مهنة,دراسة,N
+A,أستاذ,مهنة,جامعة,N
+A,عمدة,مسؤول,مدينة,N
+A,وزير,مسؤول,حكومة,N
+A,رئيس,مسؤول,دولة,N
+A,سفير,مسؤول,دولة,N
+A,خادم,مهنة,بيت,N
+A,بواب,مهنة,عمارة,N
+A,بقال,مهنة,مواد غذائية,N
+A,جزار,مهنة,لحم,N
+A,سباك,مهنة,أنابيب,N
+A,كهربائي,مهنة,أسلاك,N
+A,ميكانيكي,مهنة,محرك,N
+A,نقاش,مهنة,جدران,N
+A,بناء,مهنة,جدران,N
+A,عطار,مهنة,توابل,N
+A,حرفي,مهنة,يدوية,N
+A,طاقة,قدرة,حركة,N
+A,حرارة,درجة,شمس,N
+A,ضغط,قوة,هواء,N
+A,سرعة,مقياس,كيلومتر,N
+A,وزن,مقياس,ميزان,N
+A,طول,مقياس,متر,N
+A,مسافة,مقياس,بعد,N
+A,مساحة,مقياس,أرض,N
+A,حجم,مقياس,لتر,N
+A,ضوء,إشعاع,مصباح,N
+A,انعكاس,ظاهرة,مرآة,N
+A,فطيرة,طعام,عجين,N
+A,عصيدة,طعام,دقيق,N
+A,مقلوبة,طعام,أرز,N
+A,كباب,طعام,لحم,N
+A,كبسة,طعام,أرز,N
+A,طاجين,طبق,فخار,N
+A,كنافة,حلوى,جبن,N
+A,بقلاوة,حلوى,عسل,N
+A,رغيف,خبز,فرن,N
+A,مخلل,طعام,خل,N
+A,رطب,تمر,طري,N
+A,لقمة,قطعة,طعام,N
+A,حساء,طعام ساخن,ملعقة,N
+A,ثريد,طعام,خبز,N
+A,قهوجي,مهنة,مقهى,N
+A,فخار,مادة,طين,N
+A,خشب,مادة,شجرة,N
+A,زجاج,مادة,شفاف,N
+A,بلاستيك,مادة,صناعية,N
+A,قماش,مادة,خياطة,N
+A,جلود,مادة,حيوان,N
+A,حرير,قماش,ناعم,N
+A,قطن,قماش,نبات,N
+A,صوف,قماش,خروف,N
+A,ورق,مادة,كتابة,N
+A,نحاس,معدن,أحمر,N
+A,فحم,مادة,أسود,N
+A,بترول,مصدر طاقة,سيارة,N
+A,غاز,مصدر طاقة,طهي,N
+A,بنزين,وقود,سيارة,N
+A,فيروس,كائن صغير,مرض,N
+A,مرض,حالة,دواء,N
+A,دواء,علاج,صيدلية,N
+A,مريض,شخص,طبيب,N
+A,حمى,ارتفاع الحرارة,مرض,N
+A,صداع,ألم,رأس,N
+A,زكام,مرض,عطاس,N
+A,سعال,عرض,حلق,N
+A,لقاح,وقاية,إبرة,N
+A,جرح,إصابة,دم,N
+A,ضمادة,لفافة,جرح,N
+A,عيادة,مكان,طبيب,N
+A,إسعاف,سيارة,طوارئ,N
+A,نبض,حركة,قلب,N
+A,نظام,ترتيب,قواعد,N
+A,قانون,قواعد,عدالة,N
+A,حدود,فواصل,دول,N
+A,جيش,قوة,جنود,N
+A,سلاح,أداة,حرب,N
+A,حرب,صراع,سلام,N
+A,معركة,قتال,جيش,N
+A,بطل,شجاع,إنجاز,N
+A,فريق,مجموعة,لاعبون,N
+A,مباراة,منافسة,ملعب,N
+A,هدف,تسجيل,كرة,N
+A,سباق,منافسة,سرعة,N
+A,جائزة,مكافأة,فوز,N
+A,ميدالية,جائزة,ذهبية,N
+A,تمرين,نشاط,لياقة,N
+A,سباحة,رياضة,ماء,N
+A,جري,رياضة,سرعة,N
+A,شطرنج,لعبة,ملك,N
+A,لغز,تحد,حل,N
+A,مسابقة,منافسة,أسئلة,N
+A,رحلة,سفر,حقيبة,N
+A,سفر,انتقال,مطار,N
+A,تذكرة,ورقة,سفر,N
+A,جواز,وثيقة,حدود,N
+A,سائح,زائر,بلد,N
+A,مخيم,إقامة,خيمة,N
+A,اتجاه,وجهة,بوصلة,N
+A,شمال,اتجاه,قطب,N
+A,جنوب,اتجاه,قطب,N
+A,شرق,اتجاه,شروق,N
+A,غرب,اتجاه,غروب,N
+A,قارة,يابسة,كبيرة,N
+A,مناخ,طقس,فصول,N
+A,رطوبة,ماء,هواء,N
+A,جفاف,قلة المطر,صحراء,N
+A,فيضان,ماء,مطر,N
+A,حريق,نار,إطفاء,N
+A,كارثة,حادث,ضحايا,N
+A,حادث,وقوع,طريق,N
+A,إشارة,علامة,مرور,N
+A,مرور,حركة,شوارع,N
+A,رخصة,وثيقة,سياقة,N
+A,وقود,مادة,محرك,N
+A,خزانة,أثاث,ملابس,N
+A,أريكة,أثاث,صالون,N
+A,صالون,غرفة,ضيوف,N
+A,مدفأة,جهاز,شتاء,N
+A,مكيف,جهاز,برودة,N
+A,مبرد,جهاز,ماء,N
+A,سخان,جهاز,ماء,N
+A,قفل,أداة,مفتاح,N
+A,مقبض,جزء,باب,N
+A,جرس,جهاز,رنين,N
+A,ناقوس,جرس,كنيسة,N
+A,طبل,آلة موسيقية,إيقاع,N
+A,عود,آلة موسيقية,أوتار,N
+A,ناي,آلة موسيقية,نفخ,N
+A,كمان,آلة موسيقية,قوس,N
+A,بيانو,آلة موسيقية,مفاتيح,N
+A,غيتار,آلة موسيقية,أوتار,N
+A,أغنية,لحن,مغني,N
+A,لحن,موسيقى,نغم,N
+A,إيقاع,موسيقى,ضرب,N
+A,حفلة,مناسبة,موسيقى,N
+A,عيد,مناسبة,فرح,N
+A,زفاف,مناسبة,عروس,N
+A,هدية,عطاء,مناسبة,N
+A,بطاقة,ورقة,تهنئة,N
+A,رسالة,ورقة,بريد,N
+A,صورة,رسم,كاميرا,N
+A,لوحة,رسم,فنان,N
+A,تمثال,نحت,حجر,N
+A,فنان,مهنة,إبداع,N
+A,معرض,مكان,لوحات,N
+A,فيلم,عرض,سينما,N
+A,مسلسل,عرض,حلقات,N
+A,قناة,بث,تلفاز,N
+A,جريدة,أوراق,أخبار,N
+A,مجلة,أوراق,صور,N
+A,إعلان,ترويج,تجارة,N
+A,شبكة,اتصال,إنترنت,N
+A,موقع,صفحة,إنترنت,N
+A,برنامج,تطبيق,حاسوب,N
+A,لعبة,تسلية,شاشة,N
+A,رمز,علامة,سري,N
+A,كلمة,لفظ,معنى,N
+A,حرف,وحدة,كلمة,N
+A,جملة,كلمات,نقطة,N
+A,سطر,كلمات,صفحة,N
+A,صفحة,ورقة,كتاب,N
+A,فهرس,قائمة,كتاب,N
+A,عنوان,اسم,كتاب,N
+A,قصة,حكاية,راوي,N
+A,حكاية,قصة,جدة,N
+A,نكتة,كلام,ضحك,N
+A,مثل,قول,حكمة,N
+A,حاسوب,جهاز,لوحة مفاتيح,N
+A,رياضة,نشاط,جسم,N
+A,لياقة,صحة,جسم,N
+A,مغارة,مكان,جبل,N
+A,منجم,مكان,معادن,N
+A,مصفاة,مكان,بترول,N
+A,ترعة,مجرى,ري,N
+A,جدول,مجرى صغير,ماء,N
+A,عمود,بناء,دعم,N
+A,قبة,سقف,مسجد,N
+A,منبر,مكان,خطبة,N
+A,محراب,مكان,مسجد,N
+A,معبد,مكان,عبادة,N
+A,كنيسة,مكان,عبادة,N
+A,مقبرة,مكان,موتى,N
+A,ضريح,بناء,ميت,N
+A,دبوس,أداة,ورق,N
+A,مشبك,أداة,ورق,N
+A,غراء,مادة,لصق,N
+A,ممر,طريق,ضيق,N
+A,عتبة,جزء,باب,N
+A,مزلاج,قفل,باب,N
+A,سياج,حاجز,حديقة,N
+A,استبداد,حكم مطلق,,H
+A,ديكتاتورية,حكم فردي,,H
+A,ملكية,نظام حكم,,H
+A,جمهورية,نظام حكم,,H
+A,فدرالية,نظام حكم,,H
+A,قومية,انتماء,,H
+A,مواطنة,انتماء,,H
+A,سيادة,سلطة عليا,,H
+A,عدالة,قيمة,,H
+A,مساواة,قيمة,,H
+A,تعددية,تنوع,,H
+A,انتماء,شعور,,H
+A,ازدواجية,وجهان,,H
+F,POISSON,Animal aquatique,Nage,E
+F,MOUTON,Animal de la ferme,Laine,E
+F,POULE,Animal de la ferme,Pond,E
+F,SOLEIL,Étoile,Lumière,E
+F,LUNE,Astre,Nuit,E
+F,PLUIE,Météo,Gouttes,E
+F,NEIGE,Météo,Blanche,E
+F,MER,Étendue d'eau,Sel,E
+F,RIVIÈRE,Cours d'eau,Pont,E
+F,MONTAGNE,Relief,Sommet,E
+F,FORÊT,Lieu,Arbres,E
+F,FLEUR,Plante,Parfum,E
+F,ARBRE,Plante,Tronc,E
+F,POMME,Fruit,Rouge ou verte,E
+F,BANANE,Fruit,Jaune,E
+F,FRAISE,Fruit,Rouge,E
+F,CERISE,Fruit,Noyau,E
+F,RAISIN,Fruit,Grappe,E
+F,CITRON,Fruit,Acide,E
+F,CAROTTE,Légume,Lapin,E
+F,TOMATE,Légume,Rouge,E
+F,FROMAGE,Aliment,Lait,E
+F,LAIT,Boisson,Vache,E
+F,EAU,Liquide,Soif,E
+F,MAISON,Habitation,Toit,E
+F,FENÊTRE,Ouverture,Vitre,E
+F,LIVRE,Objet,Lecture,E
+F,ÉCOLE,Lieu,Élèves,E
+F,VOITURE,Véhicule,Roues,E
+F,TRAIN,Véhicule,Rails,E
+F,VÉLO,Véhicule,Pédales,E
+F,JOUET,Objet,Enfant,E
+F,ROI,Souverain,Couronne,E
+F,REINE,Souveraine,Couronne,E
+F,DRAPEAU,Symbole,Pays,E
+F,CLÉ,Objet,Serrure,E
+F,PIED,Partie du corps,Chaussure,E
+F,TÊTE,Partie du corps,Cheveux,E
+F,NEZ,Partie du visage,Odorat,E
+F,BOUCHE,Partie du visage,Parler,E
+F,DENT,Partie de la bouche,Mordre,E
+F,VERT,Couleur,Herbe,E
+F,JAUNE,Couleur,Citron,E
+F,NOIR,Couleur,Nuit,E
+F,BLANC,Couleur,Neige,E
+F,ÉTÉ,Saison,Chaleur,E
+F,PRINTEMPS,Saison,Fleurs,E
+F,AUTOMNE,Saison,Feuilles,E
+F,HÔPITAL,Lieu,Malades,N
+F,AÉROPORT,Lieu,Avions,N
+F,BOULANGERIE,Commerce,Baguette,N
+F,PHARMACIE,Commerce,Médicaments,N
+F,CINÉMA,Lieu,Films,N
+F,THÉÂTRE,Lieu,Scène,N
+F,DÉSERT,Région,Sable,N
+F,VOLCAN,Montagne,Lave,N
+F,CASCADE,Eau,Chute,N
+F,TONNERRE,Bruit,Éclair,N
+F,LUNETTES,Objet,Vue,N
+F,PARAPLUIE,Objet,Pluie,N
+F,MARTEAU,Outil,Clou,N
+F,ÉCHELLE,Outil,Monter,N
+F,VALISE,Objet,Voyage,N
+F,RÉFRIGÉRATEUR,Appareil,Froid,N
+F,TÉLÉVISION,Appareil,Programmes,N
+F,ORDINATEUR,Appareil,Clavier,N
+F,TÉLÉPHONE,Appareil,Appel,N
+F,GIRAFE,Animal,Cou long,N
+F,RENARD,Animal,Rusé,N
+F,ÉCUREUIL,Animal,Noisette,N
+F,HÉRISSON,Animal,Piquants,N
+F,DAUPHIN,Animal marin,Intelligent,N
+F,BALEINE,Animal marin,Géante,N
+F,CROCODILE,Reptile,Fleuve,N
+F,SERPENT,Reptile,Venin,N
+F,PAPILLON,Insecte,Ailes colorées,N
+F,ARAIGNÉE,Animal,Toile,N
+F,FOURMI,Insecte,Colonie,N
+F,PERROQUET,Oiseau,Imite,N
+F,AIGLE,Oiseau,Rapace,N
+F,PINGOUIN,Oiseau,Banquise,N
+F,BOULANGER,Métier,Pain,N
+F,BOUCHER,Métier,Viande,N
+F,PÊCHEUR,Métier,Filet,N
+F,AGRICULTEUR,Métier,Champs,N
+F,MENUISIER,Métier,Bois,N
+F,PLOMBIER,Métier,Tuyaux,N
+F,INFIRMIÈRE,Métier,Hôpital,N
+F,INGÉNIEUR,Métier,Construire,N
+F,POMPIER,Métier,Feu,N
+F,PEINTRE,Métier,Tableaux,N
+F,JOURNALISTE,Métier,Actualités,N
+F,ÉLECTRICITÉ,Énergie,Fil,N
+F,FUSÉE,Véhicule,Espace,N
+F,PLANÈTE,Astre,Orbite,N
+F,GALAXIE,Étoiles,Univers,N
+F,TÉLESCOPE,Instrument,Étoiles,N
+F,AMITIÉ,Sentiment,Ami,N
+F,COURAGE,Qualité,Peur,N
+F,PATIENCE,Qualité,Attendre,N
+F,GÉNÉROSITÉ,Qualité,Donner,N
+F,MÉMOIRE,Faculté,Oubli,N
+F,IMAGINATION,Faculté,Rêves,N
+F,TAPIS,Objet,Sol,N
+F,RIDEAU,Objet,Fenêtre,N
+F,OREILLER,Objet,Tête,N
+F,CUISINE,Pièce,Repas,N
+F,OLIVE,Fruit,Huile,N
+F,PÊCHE,Fruit,Été,N
+F,ABRICOT,Fruit,Orange,N
+F,POIRE,Fruit,Forme,N
+F,COUSCOUS,Plat,Semoule,N
+F,ÉPHÉMÈRE,Qui dure très peu,,H
+F,LABYRINTHE,Lieu complexe,,H
+F,PARADOXE,Contradiction apparente,,H
+F,MÉTAPHORE,Figure de style,,H
+F,ALLITÉRATION,Figure de style,,H
+F,ONOMATOPÉE,Mot imitant un bruit,,H
+F,PALINDROME,Mot symétrique,,H
+F,EUPHÉMISME,Adoucissement,,H
+F,HYPERBOLE,Exagération,,H
+F,ANTITHÈSE,Opposition,,H
+F,PÉRIPÉTIE,Événement imprévu,,H
+F,DÉNOUEMENT,Fin d'une histoire,,H
+F,BIENVEILLANCE,Qualité,,H
+F,PERSÉVÉRANCE,Qualité,,H
+F,RÉSILIENCE,Capacité,,H
+F,MÉLANCOLIE,Sentiment,,H
+F,SYMBIOSE,Association,,H
+F,PHOTOSYNTHÈSE,Processus végétal,,H
+F,ÉCOSYSTÈME,Ensemble naturel,,H
+F,BIODIVERSITÉ,Richesse du vivant,,H
+F,ARCHIPEL,Ensemble d'îles,,H
+F,ISTHME,Bande de terre,,H
+F,MÉANDRE,Courbe d'un cours d'eau,,H
+F,PÉNINSULE,Avancée de terre,,H
+F,ESTUAIRE,Embouchure,,H
+F,STALACTITE,Formation rocheuse,,H
+F,CRÉPUSCULE,Moment du jour,,H
+F,ÉCLIPSE,Phénomène astronomique,,H
+F,COMÈTE,Astre,,H
+F,MÉTÉORITE,Corps céleste,,H
+F,MICROSCOPE,Instrument scientifique,,H
+F,BAROMÈTRE,Instrument,,H
+F,THERMOMÈTRE,Instrument,,H
+F,ASTROLABE,Instrument ancien,,H
+F,APOTHICAIRE,Ancien métier,,H
+F,ARCHÉOLOGUE,Métier scientifique,,H
+F,CARTOGRAPHE,Métier,,H
+F,ORNITHOLOGUE,Métier scientifique,,H
+F,TAPISSERIE,Art textile,,H
+F,CÉRAMIQUE,Art,,H
+F,CALLIGRAPHIE,Art,,H
+F,MANUSCRIT,Document ancien,,H
+F,ENCYCLOPÉDIE,Ouvrage,,H
+F,DICTIONNAIRE,Ouvrage,,H
+F,RÉPUBLIQUE,Régime politique,,H
+F,DÉMOCRATIE,Régime politique,,H
+F,CONSTITUTION,Texte fondamental,,H
+F,PARLEMENT,Institution,,H
+F,AMBASSADE,Représentation,,H
+F,SOUVERAINETÉ,Principe politique,,H
+F,ÉCONOMIE,Science,,H
+F,PHILOSOPHIE,Discipline,,H
+F,ALGORITHME,Suite d'instructions,,H
+F,MATHÉMATIQUES,Science,,H
+F,GÉOMÉTRIE,Science,,H
+F,HÉMISPHÈRE,Moitié du globe,,H
+F,ÉQUINOXE,Moment de l'année,,H
+F,SOLSTICE,Moment de l'année,,H
+F,PRÉCIPITATION,Phénomène météo,,H
+F,SÉCHERESSE,Manque d'eau,,H
+F,INONDATION,Catastrophe,,H
+F,AVALANCHE,Catastrophe,,H
+F,TSUNAMI,Catastrophe,,H
+F,ARTISANAT,Activité,,H
+F,PATRIMOINE,Héritage,,H
+F,HOSPITALITÉ,Qualité,,H
+F,SOLIDARITÉ,Valeur,,H
+F,LIBERTÉ,Valeur,,H
+F,JUSTICE,Valeur,,H
+F,DIGNITÉ,Valeur,,H
+F,AMBITION,Désir,,H
+F,CURIOSITÉ,Désir de savoir,,H
+F,ÉLOQUENCE,Art de parler,,H
+F,ÉNIGME,Mystère,,H
+F,MYSTÈRE,Secret,,H
+F,ÉPANOUISSEMENT,État de bien-être,,H
+F,ENTHOUSIASME,Vive émotion,,H
+F,PERPLEXITÉ,État d'hésitation,,H
+F,LOQUACITÉ,Tendance à parler,,H
+F,ÂNE,Animal,Brait,E
+F,OURS,Animal sauvage,Hiberne,E
+F,LOUP,Animal sauvage,Hurle,E
+F,SINGE,Animal,Banane,E
+F,TIGRE,Animal sauvage,Rayures,E
+F,ZÈBRE,Animal,Rayures noires,E
+F,PANDA,Animal,Bambou,E
+F,KOALA,Animal,Eucalyptus,E
+F,RAT,Petit animal,Fromage,E
+F,COCHON,Animal de la ferme,Rose,E
+F,CHÈVRE,Animal de la ferme,Cornes,E
+F,CANARD,Oiseau,Mare,E
+F,OIE,Oiseau,Plume,E
+F,DINDE,Oiseau,Noël,E
+F,COQ,Oiseau,Chante le matin,E
+F,HIBOU,Oiseau,Nuit,E
+F,CHOUETTE,Oiseau,Nuit,E
+F,CYGNE,Oiseau,Blanc,E
+F,MOUETTE,Oiseau,Mer,E
+F,CORBEAU,Oiseau,Noir,E
+F,MOINEAU,Petit oiseau,Ville,E
+F,GUÊPE,Insecte,Pique,E
+F,MOUCHE,Insecte,Bourdonne,E
+F,PUCE,Insecte,Saute,E
+F,LIBELLULE,Insecte,Étang,E
+F,COCCINELLE,Insecte,Points noirs,E
+F,TORTUE,Animal,Carapace,E
+F,LÉZARD,Reptile,Soleil,E
+F,CRAPAUD,Animal,Mare,E
+F,REQUIN,Poisson,Dents,E
+F,THON,Poisson,Conserve,E
+F,HOMARD,Animal marin,Pinces,E
+F,CRABE,Animal marin,Pinces,E
+F,PIEUVRE,Animal marin,Tentacules,E
+F,MÉDUSE,Animal marin,Pique,E
+F,PHOQUE,Animal marin,Banquise,E
+F,MORSE,Animal marin,Défenses,E
+F,BEURRE,Aliment,Tartine,E
+F,SUCRE,Aliment,Doux,E
+F,SEL,Condiment,Salé,E
+F,POIVRE,Condiment,Pique,E
+F,RIZ,Céréale,Blanc,E
+F,PÂTES,Aliment,Italie,E
+F,SOUPE,Plat chaud,Cuillère,E
+F,SALADE,Légume,Vinaigrette,E
+F,GÂTEAU,Dessert,Anniversaire,E
+F,TARTE,Dessert,Pâte,E
+F,BONBON,Friandise,Sucré,E
+F,GLACE,Dessert,Été,E
+F,CHOCOLAT,Friandise,Cacao,E
+F,BISCUIT,Friandise,Croquant,E
+F,CRÊPE,Dessert,Chandeleur,E
+F,OEUF,Aliment,Poule,E
+F,JAMBON,Aliment,Porc,E
+F,VIANDE,Aliment,Boucher,E
+F,POULET,Aliment,Rôti,E
+F,STEAK,Aliment,Grillé,E
+F,PIZZA,Plat,Italie,E
+F,FRITES,Accompagnement,Pomme de terre,E
+F,PURÉE,Accompagnement,Pomme de terre,E
+F,HARICOT,Légume,Vert,E
+F,POIS,Légume,Petit rond,E
+F,CHOU,Légume,Feuilles,E
+F,CONCOMBRE,Légume,Vert,E
+F,COURGETTE,Légume,Vert,E
+F,AUBERGINE,Légume,Violet,E
+F,POIVRON,Légume,Rouge,E
+F,RADIS,Légume,Rose,E
+F,NAVET,Légume,Racine,E
+F,MELON,Fruit,Été,E
+F,PASTÈQUE,Fruit,Rouge,E
+F,ANANAS,Fruit,Exotique,E
+F,MANGUE,Fruit,Exotique,E
+F,KIWI,Fruit,Vert,E
+F,DATTE,Fruit,Palmier,E
+F,FIGUE,Fruit,Figuier,E
+F,NOIX,Fruit sec,Coquille,E
+F,AMANDE,Fruit sec,Coquille,E
+F,NOISETTE,Fruit sec,Écureuil,E
+F,BRAS,Partie du corps,Coude,E
+F,JAMBE,Partie du corps,Marcher,E
+F,GENOU,Partie du corps,Articulation,E
+F,COUDE,Partie du corps,Articulation,E
+F,DOIGT,Partie du corps,Main,E
+F,ONGLE,Partie du corps,Couper,E
+F,OREILLE,Partie du corps,Entendre,E
+F,JOUE,Partie du visage,Rouge,E
+F,FRONT,Partie du visage,Haut,E
+F,MENTON,Partie du visage,Bas,E
+F,COU,Partie du corps,Tête,E
+F,DOS,Partie du corps,Colonne,E
+F,VENTRE,Partie du corps,Faim,E
+F,CHEMISE,Vêtement,Boutons,E
+F,ROBE,Vêtement,Fille,E
+F,JUPE,Vêtement,Fille,E
+F,PULL,Vêtement,Laine,E
+F,VESTE,Vêtement,Manches,E
+F,MANTEAU,Vêtement,Hiver,E
+F,CHAPEAU,Vêtement,Tête,E
+F,BOTTE,Chaussure,Pluie,E
+F,GANT,Vêtement,Main,E
+F,ÉCHARPE,Vêtement,Cou,E
+F,BONNET,Vêtement,Tête,E
+F,CEINTURE,Vêtement,Taille,E
+F,SAC,Objet,Porter,E
+F,BAGUE,Bijou,Doigt,E
+F,COLLIER,Bijou,Cou,E
+F,SALON,Pièce,Canapé,E
+F,CHAMBRE,Pièce,Lit,E
+F,TOIT,Partie d'une maison,Tuiles,E
+F,MUR,Partie d'une maison,Brique,E
+F,ESCALIER,Partie d'une maison,Marches,E
+F,BALCON,Partie d'une maison,Fleurs,E
+F,GARAGE,Lieu,Voiture,E
+F,LIT,Meuble,Dormir,E
+F,ARMOIRE,Meuble,Vêtements,E
+F,CANAPÉ,Meuble,Salon,E
+F,LAMPE,Objet,Lumière,E
+F,COUSSIN,Objet,Canapé,E
+F,ASSIETTE,Objet,Repas,E
+F,TASSE,Objet,Café,E
+F,BOL,Objet,Céréales,E
+F,PANIER,Objet,Osier,E
+F,SEAU,Objet,Eau,E
+F,BALAI,Outil,Ménage,E
+F,ÉPONGE,Objet,Vaisselle,E
+F,SAVON,Produit,Mousse,E
+F,SERRURE,Objet,Clé,E
+F,CAHIER,Objet,Écrire,E
+F,GOMME,Objet,Effacer,E
+F,CARTABLE,Objet,École,E
+F,TABLEAU,Objet,Craie,E
+F,CRAIE,Objet,Tableau,E
+F,ÉLÈVE,Personne,Classe,E
+F,MAÎTRE,Personne,École,E
+F,CLASSE,Lieu,Élèves,E
+F,LEÇON,Cours,Apprendre,E
+F,CAMION,Véhicule,Livraison,E
+F,AUTOBUS,Véhicule,Passagers,E
+F,MOTO,Véhicule,Deux roues,E
+F,MÉTRO,Véhicule,Souterrain,E
+F,ROUE,Pièce,Tourne,E
+F,ROUTE,Chemin,Voitures,E
+F,GARE,Lieu,Trains,E
+F,RUE,Chemin,Ville,E
+F,PIERRE,Matière,Dure,E
+F,ROCHE,Matière,Montagne,E
+F,COLLINE,Relief,Petite,E
+F,VALLÉE,Relief,Montagnes,E
+F,LAC,Étendue d'eau,Poissons,E
+F,ÉTANG,Étendue d'eau,Grenouilles,E
+F,SOURCE,Eau,Naît,E
+F,VAGUE,Mer,Surf,E
+F,PLAGE,Lieu,Sable,E
+F,HERBE,Plante,Verte,E
+F,FEUILLE,Plante,Arbre,E
+F,BRANCHE,Partie d'un arbre,Oiseaux,E
+F,RACINE,Partie d'une plante,Terre,E
+F,GRAINE,Plante,Semer,E
+F,ROSE,Fleur,Épines,E
+F,TULIPE,Fleur,Hollande,E
+F,MARGUERITE,Fleur,Pétales blancs,E
+F,NUIT,Moment,Étoiles,E
+F,MATIN,Moment,Réveil,E
+F,SOIR,Moment,Coucher,E
+F,AUBE,Moment,Lever,E
+F,ÉCLAIR,Phénomène,Orage,E
+F,BROUILLARD,Météo,Brume,E
+F,GIVRE,Météo,Gel,E
+F,SEMAINE,Durée,Sept jours,E
+F,MOIS,Durée,Calendrier,E
+F,ANNÉE,Durée,Douze mois,E
+F,HEURE,Durée,Soixante minutes,E
+F,MINUTE,Durée,Soixante secondes,E
+F,LUNDI,Jour,Début de semaine,E
+F,MARDI,Jour,Semaine,E
+F,JEUDI,Jour,Semaine,E
+F,VENDREDI,Jour,Fin de semaine,E
+F,SAMEDI,Jour,Week-end,E
+F,DIMANCHE,Jour,Repos,E
+F,HIER,Jour,Passé,E
+F,DEMAIN,Jour,Futur,E
+F,DEUX,Nombre,Couple,E
+F,TROIS,Nombre,Triangle,E
+F,QUATRE,Nombre,Carré,E
+F,CINQ,Nombre,Doigts,E
+F,SIX,Nombre,Dé,E
+F,SEPT,Nombre,Jours,E
+F,HUIT,Nombre,Araignée,E
+F,DIX,Nombre,Doigts,E
+F,CENT,Nombre,Siècle,E
+F,MILLE,Nombre,Grand,E
+F,ZÉRO,Nombre,Rien,E
+F,ORANGE,Couleur,Fruit,E
+F,VIOLET,Couleur,Fleur,E
+F,MARRON,Couleur,Châtaigne,E
+F,MANGER,Action,Faim,E
+F,DORMIR,Action,Lit,E
+F,COURIR,Action,Vite,E
+F,MARCHER,Action,Pieds,E
+F,SAUTER,Action,Corde,E
+F,NAGER,Action,Piscine,E
+F,LIRE,Action,Livre,E
+F,ÉCRIRE,Action,Stylo,E
+F,DESSINER,Action,Crayon,E
+F,CHANTER,Action,Voix,E
+F,DANSER,Action,Musique,E
+F,JOUER,Action,Jeu,E
+F,PARLER,Action,Bouche,E
+F,ÉCOUTER,Action,Oreilles,E
+F,REGARDER,Action,Yeux,E
+F,OUVRIR,Action,Porte,E
+F,FERMER,Action,Porte,E
+F,DONNER,Action,Cadeau,E
+F,PARTIR,Action,Voyage,E
+F,PLEURER,Action,Larmes,E
+F,AIMER,Action,Coeur,E
+F,ACHETER,Action,Argent,E
+F,VENDRE,Action,Marchand,E
+F,PAYER,Action,Caisse,E
+F,ENTRER,Action,Porte,E
+F,SORTIR,Action,Porte,E
+F,PÈRE,Parent,Famille,E
+F,MÈRE,Parent,Famille,E
+F,ALAMBIQUÉ,Trop compliqué,,H
+F,ALLÉGORIE,Représentation symbolique,,H
+F,ALTRUISME,Souci des autres,,H
+F,AMBIVALENT,Qui a deux sens opposés,,H
+F,ANACHRONISME,Erreur d'époque,,H
+F,ANATHÈME,Condamnation,,H
+F,ANTAGONISTE,Opposé,,H
+F,APLOMB,Assurance,,H
+F,APOGÉE,Point culminant,,H
+F,ARBITRAIRE,Sans règle,,H
+F,ARCHAÏQUE,Très ancien,,H
+F,ARDEUR,Énergie,,H
+F,ASSIDU,Régulier,,H
+F,ASTUCIEUX,Malin,,H
+F,ATAVISME,Hérédité lointaine,,H
+F,AUTARCIE,Autosuffisance,,H
+F,AUDACIEUX,Hardi,,H
+F,AUSTÈRE,Sévère,,H
+F,BÉNÉVOLE,Qui agit sans salaire,,H
+F,BIENFAITEUR,Personne généreuse,,H
+F,BIGARRÉ,Multicolore,,H
+F,CACOPHONIE,Bruit désagréable,,H
+F,CADUQUE,Périmé,,H
+F,CAPRICIEUX,Changeant,,H
+F,CATHARSIS,Purification,,H
+F,CÉLÉRITÉ,Rapidité,,H
+F,CHIMÈRE,Illusion,,H
+F,CIRCONSPECT,Prudent,,H
+F,CLAIRVOYANCE,Lucidité,,H
+F,CLÉMENCE,Indulgence,,H
+F,COHÉRENCE,Logique,,H
+F,CONCILIER,Mettre d'accord,,H
+F,CONSENSUS,Accord général,,H
+F,CONTINGENT,Incertain,,H
+F,CORROBORER,Confirmer,,H
+F,CRÉDULE,Qui croit tout,,H
+F,DÉCADENCE,Déclin,,H
+F,DÉFÉRENCE,Respect,,H
+F,DÉLÉTÈRE,Nuisible,,H
+F,DÉSINVOLTE,Sans gêne,,H
+F,DÉSUÉTUDE,Abandon,,H
+F,DIAPHANE,Transparent,,H
+F,DICHOTOMIE,Division en deux,,H
+F,DILEMME,Choix difficile,,H
+F,DISSIMULER,Cacher,,H
+F,DISSONANCE,Désaccord,,H
+F,DOGMATIQUE,Intransigeant,,H
+F,DUPLICITÉ,Fausseté,,H
+F,ÉBLOUIR,Aveugler,,H
+F,ÉCLECTIQUE,Varié,,H
+F,ÉDIFIANT,Exemplaire,,H
+F,EFFERVESCENCE,Agitation,,H
+F,ÉMÉRITE,Honoraire,,H
+F,ÉMINENT,Remarquable,,H
+F,ÉPOPÉE,Récit héroïque,,H
+F,ÉQUANIMITÉ,Égalité d'humeur,,H
+F,ÉRUDIT,Très savant,,H
+F,ESCAMOTER,Faire disparaître,,H
+F,ÉTHÉRÉ,Léger,,H
+F,EUPHORIE,Joie intense,,H
+F,EXACERBER,Aggraver,,H
+F,EXHAUSTIF,Complet,,H
+F,EXUBÉRANT,Débordant,,H
+F,FALLACIEUX,Trompeur,,H
+F,FASTIDIEUX,Ennuyeux,,H
+F,FÉCOND,Fertile,,H
+F,FLAMBOYANT,Éclatant,,H
+F,FLEGME,Calme,,H
+F,FOISONNER,Abonder,,H
+F,FORTUIT,Imprévu,,H
+F,FRUGALITÉ,Sobriété,,H
+F,FUGACE,Très bref,,H
+F,GRANDILOQUENT,Pompeux,,H
+F,HÉDONISME,Recherche du plaisir,,H
+F,HÉGÉMONIE,Domination,,H
+F,HÉTÉROCLITE,Disparate,,H
+F,HOMÉLIE,Sermon,,H
+F,HUMILITÉ,Modestie,,H
+F,ICONOCLASTE,Briseur de traditions,,H
+F,IDYLLIQUE,Parfait,,H
+F,IMMUABLE,Qui ne change pas,,H
+F,IMPASSIBLE,Sans émotion,,H
+F,IMPÉTUEUX,Fougueux,,H
+F,IMPLACABLE,Sans pitié,,H
+F,INCONGRU,Déplacé,,H
+F,INCONTOURNABLE,Inévitable,,H
+F,INDÉNIABLE,Certain,,H
+F,INÉLUCTABLE,Fatal,,H
+F,INFLEXIBLE,Rigide,,H
+F,INGÉNU,Naïf,,H
+F,INSOLITE,Étrange,,H
+F,INTRÉPIDE,Sans peur,,H
+F,INVÉTÉRÉ,Enraciné,,H
+F,IRRÉVOCABLE,Définitif,,H
+F,JUBILATION,Joie vive,,H
+F,LACONIQUE,Bref,,H
+F,LÉTHARGIE,Torpeur,,H
+F,LUGUBRE,Sinistre,,H
+F,MAGNANIME,Généreux,,H
+F,MALLÉABLE,Souple,,H
+F,MÉLOPÉE,Chant monotone,,H
+F,MÉTICULEUX,Très soigneux,,H
+F,MINUTIE,Précision,,H
+F,MODÉRATION,Mesure,,H
+F,MOROSE,Triste,,H
+F,MUNIFICENCE,Grande générosité,,H
+F,NÉBULEUX,Flou,,H
+F,NÉFASTE,Funeste,,H
+F,NOSTALGIQUE,Plein de regrets,,H
+F,OBSÉQUIEUX,Servile,,H
+F,OPULENCE,Richesse,,H
+F,OSTENSIBLE,Visible,,H
+F,PANACÉE,Remède universel,,H
+F,PÉREMPTOIRE,Catégorique,,H
+F,PÉRENNITÉ,Durée,,H
+F,PERTINENT,Judicieux,,H
+F,PHILANTHROPE,Ami des hommes,,H
+F,PLÉTHORE,Surabondance,,H
+F,POLYGLOTTE,Qui parle plusieurs langues,,H
+F,PRODIGALITÉ,Dépense excessive,,H
+F,PROLIXE,Bavard,,H
+F,PROSPÈRE,Florissant,,H
+F,PROTÉIFORME,Qui change de forme,,H
+F,QUINTESSENCE,Essence,,H
+F,QUOTIDIEN,De chaque jour,,H
+F,RANCUNE,Ressentiment,,H
+F,RÉCALCITRANT,Rebelle,,H
+F,RECTITUDE,Droiture,,H
+F,RETENTISSANT,Éclatant,,H
+F,RIGUEUR,Sévérité,,H
+F,RUTILANT,Brillant,,H
+F,SAGACITÉ,Finesse d'esprit,,H
+F,SALUBRE,Sain,,H
+F,SCEPTIQUE,Qui doute,,H
+F,SÉRÉNITÉ,Calme profond,,H
+F,SINISTRE,Menaçant,,H
+F,SOMPTUEUX,Luxueux,,H
+F,SPLENDEUR,Éclat,,H
+F,STOÏQUE,Impassible,,H
+F,SUBTIL,Fin,,H
+F,SUCCINCT,Court,,H
+F,SURSIS,Délai,,H
+F,SYNERGIE,Coopération,,H
+F,TÉNACITÉ,Persévérance,,H
+F,TÉMÉRAIRE,Imprudent,,H
+F,TRANSITOIRE,Provisoire,,H
+F,TRIVIAL,Banal,,H
+F,TUMULTE,Grand bruit,,H
+F,UBIQUITÉ,Présence partout,,H
+F,URBANITÉ,Politesse raffinée,,H
+F,UTOPIE,Idéal irréalisable,,H
+F,VÉHÉMENT,Passionné,,H
+F,VÉNÉRABLE,Respectable,,H
+F,VERBIAGE,Paroles inutiles,,H
+F,VESTIGE,Reste ancien,,H
+F,VIRTUOSE,Artiste habile,,H
+F,VOLUBILE,Très bavard,,H
+F,VORACE,Glouton,,H
+F,VULNÉRABLE,Fragile,,H
+F,ZÉNITH,Point le plus haut,,H
+F,ASTRONOMIE,Science,,H
+F,BOTANIQUE,Science,,H
+F,ZOOLOGIE,Science,,H
+F,GÉOLOGIE,Science,,H
+F,MÉTÉOROLOGIE,Science,,H
+F,GÉNÉTIQUE,Science,,H
+F,ÉCOLOGIE,Science,,H
+F,SISMOLOGIE,Science,,H
+F,ENTOMOLOGIE,Science,,H
+F,PHYSIOLOGIE,Science,,H
+F,ANATOMIE,Science,,H
+F,PSYCHOLOGIE,Science,,H
+F,SOCIOLOGIE,Science,,H
+F,LINGUISTIQUE,Science,,H
+F,GRAMMAIRE,Règles,,H
+F,SYNTAXE,Règles,,H
+F,ORTHOGRAPHE,Règles,,H
+F,ÉTYMOLOGIE,Origine des mots,,H
+F,VOCABULAIRE,Ensemble de mots,,H
+F,CONJUGAISON,Verbes,,H
+F,PRÉFIXE,Début d'un mot,,H
+F,SUFFIXE,Fin d'un mot,,H
+F,SYNONYME,Même sens,,H
+F,ANTONYME,Sens contraire,,H
+F,HOMONYME,Même son,,H
+F,ACRONYME,Sigle,,H
+F,NÉOLOGISME,Mot nouveau,,H
+F,PLÉONASME,Répétition,,H
+F,OXYMORE,Figure de style,,H
+F,COMPARAISON,Figure de style,,H
+F,ANAPHORE,Figure de style,,H
+F,LITOTE,Figure de style,,H
+F,ASSONANCE,Sonorité,,H
+F,ALEXANDRIN,Vers,,H
+F,SONNET,Poème,,H
+F,MAIRIE,Bâtiment,Maire,N
+F,TRIBUNAL,Bâtiment,Juge,N
+F,COMMISSARIAT,Bâtiment,Police,N
+F,CASERNE,Bâtiment,Soldats,N
+F,USINE,Lieu,Machines,N
+F,ÉGLISE,Bâtiment,Cloches,N
+F,MOSQUÉE,Bâtiment,Minaret,N
+F,CHÂTEAU,Bâtiment,Roi,N
+F,PALAIS,Bâtiment,Royal,N
+F,STADE,Lieu,Match,N
+F,PISCINE,Lieu,Nager,N
+F,PATINOIRE,Lieu,Glace,N
+F,ZOO,Lieu,Animaux,N
+F,CIRQUE,Spectacle,Clown,N
+F,AQUARIUM,Lieu,Poissons,N
+F,CAMPING,Lieu,Tente,N
+F,AUBERGE,Lieu,Voyageurs,N
+F,HÔTEL,Lieu,Chambres,N
+F,RESTAURANT,Lieu,Menu,N
+F,CAFÉ,Lieu,Boisson,N
+F,LIBRAIRIE,Commerce,Romans,N
+F,PAPETERIE,Commerce,Cahiers,N
+F,BOUCHERIE,Commerce,Viande,N
+F,POISSONNERIE,Commerce,Poissons,N
+F,PÂTISSERIE,Commerce,Gâteaux,N
+F,SUPERMARCHÉ,Commerce,Caddie,N
+F,MAGASIN,Commerce,Vitrine,N
+F,BOUTIQUE,Commerce,Vêtements,N
+F,BANQUE,Établissement,Argent,N
+F,POSTE,Établissement,Courrier,N
+F,ENVELOPPE,Objet,Lettre,N
+F,TIMBRE,Objet,Courrier,N
+F,COLLE,Produit,Papier,N
+F,AGRAFEUSE,Outil,Bureau,N
+F,TROUSSE,Objet,Stylos,N
+F,CALCULATRICE,Appareil,Nombres,N
+F,HORLOGE,Objet,Heure,N
+F,RÉVEIL,Objet,Sonnerie,N
+F,BALANCE,Instrument,Poids,N
+F,ENTONNOIR,Ustensile,Verser,N
+F,PASSOIRE,Ustensile,Égoutter,N
+F,LOUCHE,Ustensile,Soupe,N
+F,FOUET,Ustensile,Œufs,N
+F,PLATEAU,Objet,Service,N
+F,THÉIÈRE,Ustensile,Thé,N
+F,CAFETIÈRE,Appareil,Café,N
+F,ASPIRATEUR,Appareil,Poussière,N
+F,CONGÉLATEUR,Appareil,Glace,N
+F,BUFFLE,Animal,Cornes,N
+F,GAZELLE,Animal,Rapide,N
+F,ANTILOPE,Animal,Savane,N
+F,HIPPOPOTAME,Animal,Fleuve,N
+F,RHINOCÉROS,Animal,Corne,N
+F,GORILLE,Animal,Primate,N
+F,CHIMPANZÉ,Animal,Primate,N
+F,KANGOUROU,Animal,Australie,N
+F,LAMA,Animal,Montagne,N
+F,ALPAGA,Animal,Laine,N
+F,BISON,Animal,Prairie,N
+F,ÉLAN,Animal,Bois,N
+F,SANGLIER,Animal,Forêt,N
+F,BLAIREAU,Animal,Terrier,N
+F,LOUTRE,Animal,Rivière,N
+F,CASTOR,Animal,Barrage,N
+F,HAMSTER,Animal,Cage,N
+F,FAUCON,Oiseau,Rapace,N
+F,VAUTOUR,Oiseau,Charogne,N
+F,HIRONDELLE,Oiseau,Printemps,N
+F,ROSSIGNOL,Oiseau,Chant,N
+F,ALOUETTE,Oiseau,Champ,N
+F,FAISAN,Oiseau,Chasse,N
+F,CIGOGNE,Oiseau,Migration,N
+F,FLAMANT,Oiseau,Rose,N
+F,PÉLICAN,Oiseau,Bec,N
+F,MANCHOT,Oiseau,Banquise,N
+F,COLIBRI,Oiseau,Minuscule,N
+F,CAMÉLÉON,Reptile,Couleurs,N
+F,SALAMANDRE,Animal,Humide,N
+F,HIPPOCAMPE,Animal marin,Cheval,N
+F,TRUITE,Poisson,Rivière,N
+F,MORUE,Poisson,Atlantique,N
+F,ANCHOIS,Poisson,Pizza,N
+F,CRIQUET,Insecte,Saute,N
+F,SAUTERELLE,Insecte,Saute,N
+F,CIGALE,Insecte,Été,N
+F,GRILLON,Insecte,Chante,N
+F,LIMACE,Animal,Bave,N
+F,SCORPION,Animal,Dard,N
+F,TERMITE,Insecte,Bois,N
+F,PUCERON,Insecte,Jardin,N
+F,BIJOUTIER,Métier,Or,N
+F,FLEURISTE,Métier,Bouquets,N
+F,LIBRAIRE,Métier,Livres,N
+F,PÂTISSIER,Métier,Gâteaux,N
+F,SERVEUR,Métier,Plateau,N
+F,ÉLECTRICIEN,Métier,Fils,N
+F,MAÇON,Métier,Briques,N
+F,COUVREUR,Métier,Toits,N
+F,SCULPTEUR,Métier,Statues,N
+F,MUSICIEN,Métier,Instrument,N
+F,CHANTEUR,Métier,Voix,N
+F,ACTEUR,Métier,Film,N
+F,DANSEUR,Métier,Scène,N
+F,ARCHITECTE,Métier,Plans,N
+F,DENTISTE,Métier,Dents,N
+F,VÉTÉRINAIRE,Métier,Animaux,N
+F,PHARMACIEN,Métier,Médicaments,N
+F,MARIN,Métier,Navire,N
+F,ASTRONAUTE,Métier,Espace,N
+F,PROFESSEUR,Métier,Classe,N
+F,NOTAIRE,Métier,Contrats,N
+F,GENDARME,Métier,Sécurité,N
+F,SOLDAT,Métier,Armée,N
+F,ÉNERGIE,Force,Électricité,N
+F,GRAVITÉ,Force,Pomme,N
+F,ATOME,Particule,Minuscule,N
+F,SÉISME,Catastrophe,Secousse,N
+F,TEMPÊTE,Météo,Vent,N
+F,TORNADE,Météo,Tourbillon,N
+F,OURAGAN,Météo,Cyclone,N
+F,CLIMAT,Météo,Région,N
+F,JUNGLE,Région,Lianes,N
+F,SAVANE,Région,Lions,N
+F,PRAIRIE,Région,Herbe,N
+F,MARAIS,Région,Eau stagnante,N
+F,RÉCIF,Relief,Corail,N
+F,FALAISE,Relief,Mer,N
+F,GROTTE,Lieu,Obscurité,N
+F,GLACIER,Relief,Glace,N
+F,ICEBERG,Glace,Océan,N
+F,CANYON,Relief,Rivière,N
+F,OASIS,Lieu,Désert,N
+F,DUNE,Relief,Sable,N
+F,AMOUR,Sentiment,Coeur,N
+F,JOIE,Sentiment,Sourire,N
+F,TRISTESSE,Sentiment,Larmes,N
+F,COLÈRE,Sentiment,Rouge,N
+F,SURPRISE,Sentiment,Cadeau,N
+F,HONTE,Sentiment,Rougir,N
+F,FIERTÉ,Sentiment,Réussite,N
+F,CONFIANCE,Sentiment,Ami,N
+F,ESPOIR,Sentiment,Avenir,N
+F,SAGESSE,Qualité,Âge,N
+F,POLITESSE,Qualité,Merci,N
+F,TIMIDITÉ,Trait,Rougir,N
+F,GENTILLESSE,Qualité,Aimable,N
+F,TALENT,Don,Artiste,N
+F,CHANCE,Hasard,Trèfle,N
+F,DESTIN,Avenir,Écrit,N
+F,BAGUETTE,Aliment,Boulanger,N
+F,CROISSANT,Viennoiserie,Matin,N
+F,BRIOCHE,Viennoiserie,Dimanche,N
+F,MACARON,Pâtisserie,Colorée,N
+F,TARTELETTE,Pâtisserie,Petite,N
+F,FONDUE,Plat,Fromage,N
+F,RACLETTE,Plat,Montagne,N
+F,RATATOUILLE,Plat,Légumes,N
+F,CHOUCROUTE,Plat,Alsace,N
+F,SPAGHETTI,Plat,Longues,N
+F,OMELETTE,Plat,Poêle,N
+F,QUICHE,Plat,Lorraine,N
+F,GRATIN,Plat,Four,N
+F,PAELLA,Plat,Espagne,N
+F,SUSHI,Plat,Japon,N
+F,KEBAB,Plat,Broche,N
+F,MAYONNAISE,Sauce,Oeuf,N
+F,MOUTARDE,Condiment,Dijon,N
+F,VINAIGRE,Condiment,Aigre,N
+F,CONFITURE,Aliment,Tartine,N
+F,YAOURT,Aliment,Lait,N
+F,CRÈME,Aliment,Lait,N
+F,CANNELLE,Épice,Bâton,N
+F,VANILLE,Épice,Gousse,N
+F,CUMIN,Épice,Graines,N
+F,SAFRAN,Épice,Précieuse,N
+F,THYM,Herbe,Provence,N
+F,BASILIC,Herbe,Pesto,N
+F,PERSIL,Herbe,Vert,N
+F,MENTHE,Herbe,Thé,N
+F,GINGEMBRE,Épice,Racine,N
+F,GUITARE,Instrument,Cordes,N
+F,VIOLON,Instrument,Archet,N
+F,PIANO,Instrument,Touches,N
+F,FLÛTE,Instrument,Souffle,N
+F,TROMPETTE,Instrument,Cuivre,N
+F,HARPE,Instrument,Anges,N
+F,ACCORDÉON,Instrument,Soufflet,N
+F,SAXOPHONE,Instrument,Jazz,N
+F,CLARINETTE,Instrument,Bois,N
+E,TABLE,Piece of furniture,Dinner,E
+E,BREAD,Food,Bakery,E
+E,CHEESE,Food,Milk,E
+E,MILK,Drink,Cow,E
+E,WATER,Liquid,Thirst,E
+E,GRAPE,Fruit,Wine,E
+E,TOMATO,Vegetable,Red,E
+E,POTATO,Vegetable,Fries,E
+E,ONION,Vegetable,Tears,E
+E,EAGLE,Bird,Predator,E
+E,SUN,Star,Daylight,E
+E,MOON,Celestial body,Night,E
+E,CLOUD,In the sky,Rain,E
+E,RAIN,Weather,Umbrella,E
+E,SNOW,Weather,White,E
+E,RIVER,Water,Bridge,E
+E,MOUNTAIN,Landform,Summit,E
+E,FOREST,Place,Trees,E
+E,BEACH,Place,Sand,E
+E,SCHOOL,Place,Students,E
+E,DOCTOR,Job,Hospital,E
+E,FARMER,Job,Field,E
+E,CAR,Vehicle,Wheels,E
+E,TRAIN,Vehicle,Rails,E
+E,BOAT,Vehicle,Water,E
+E,PLANE,Vehicle,Sky,E
+E,PHONE,Device,Call,E
+E,BALL,Toy,Round,E
+E,KEY,Object,Lock,E
+E,WINDOW,Opening,Glass,E
+E,GREEN,Color,Grass,E
+E,WINTER,Season,Cold,E
+E,SUMMER,Season,Hot,E
+E,SPRING,Season,Flowers,E
+E,AUTUMN,Season,Leaves,E
+E,LIBRARY,Place,Books,N
+E,HOSPITAL,Place,Patients,N
+E,AIRPORT,Place,Planes,N
+E,HARBOR,Place,Ships,N
+E,MUSEUM,Place,Exhibits,N
+E,THEATER,Place,Stage,N
+E,BAKERY,Shop,Bread,N
+E,PHARMACY,Shop,Medicine,N
+E,DESERT,Region,Sand,N
+E,VOLCANO,Mountain,Lava,N
+E,WATERFALL,Water,Cliff,N
+E,ISLAND,Land,Ocean,N
+E,LIGHTHOUSE,Building,Ships,N
+E,BRIDGE,Structure,River,N
+E,TUNNEL,Passage,Underground,N
+E,LADDER,Tool,Climbing,N
+E,SUITCASE,Object,Travel,N
+E,MIRROR,Object,Reflection,N
+E,PILLOW,Object,Head,N
+E,CURTAIN,Object,Window,N
+E,KITCHEN,Room,Cooking,N
+E,TELESCOPE,Instrument,Stars,N
+E,SQUIRREL,Animal,Acorn,N
+E,HEDGEHOG,Animal,Spines,N
+E,PEACOCK,Bird,Colorful tail,N
+E,BAKER,Job,Bread,N
+E,BUTCHER,Job,Meat,N
+E,FISHERMAN,Job,Net,N
+E,CARPENTER,Job,Wood,N
+E,PLUMBER,Job,Pipes,N
+E,NURSE,Job,Hospital,N
+E,ENGINEER,Job,Building,N
+E,FIREFIGHTER,Job,Flames,N
+E,JOURNALIST,Job,News,N
+E,ELECTRICITY,Energy,Wire,N
+E,ROCKET,Vehicle,Space,N
+E,PLANET,Celestial body,Orbit,N
+E,FRIENDSHIP,Relationship,Companion,N
+E,COURAGE,Quality,Fear,N
+E,PATIENCE,Quality,Waiting,N
+E,MEMORY,Ability,Forgetting,N
+E,COUSCOUS,Dish,Semolina,N
+E,OLIVE,Fruit,Oil,N
+E,PEACH,Fruit,Summer,N
+E,APRICOT,Fruit,Orange,N
+E,PEAR,Fruit,Shape,N
+E,LABYRINTH,Complicated network of paths,,H
+E,PARADOX,Seemingly contradictory statement,,H
+E,METAPHOR,Figure of speech,,H
+E,ALLITERATION,Repetition of initial sounds,,H
+E,ONOMATOPOEIA,Word that imitates a sound,,H
+E,PALINDROME,Reads the same backwards,,H
+E,EUPHEMISM,Mild word for something harsh,,H
+E,HYPERBOLE,Deliberate exaggeration,,H
+E,ANTITHESIS,Direct opposite,,H
+E,RESILIENCE,Ability to recover,,H
+E,PERSEVERANCE,Continued effort,,H
+E,BENEVOLENCE,Kindness,,H
+E,SYMBIOSIS,Mutually beneficial relationship,,H
+E,PHOTOSYNTHESIS,Plant process,,H
+E,ECOSYSTEM,Community of organisms,,H
+E,BIODIVERSITY,Variety of life,,H
+E,ARCHIPELAGO,Group of islands,,H
+E,ISTHMUS,Narrow strip of land,,H
+E,MEANDER,Winding course,,H
+E,PENINSULA,Land almost surrounded by water,,H
+E,ESTUARY,River mouth,,H
+E,STALACTITE,Cave formation,,H
+E,TWILIGHT,Time of day,,H
+E,ECLIPSE,Astronomical event,,H
+E,COMET,Icy body,,H
+E,METEORITE,Space rock,,H
+E,MICROSCOPE,Scientific instrument,,H
+E,BAROMETER,Weather instrument,,H
+E,ASTROLABE,Ancient instrument,,H
+E,APOTHECARY,Historical pharmacist,,H
+E,ARCHAEOLOGIST,Scientific profession,,H
+E,CARTOGRAPHER,Map maker,,H
+E,ORNITHOLOGIST,Scientific profession,,H
+E,MOSAIC,Decorative art,,H
+E,TAPESTRY,Woven art,,H
+E,CERAMICS,Craft,,H
+E,CALLIGRAPHY,Art of writing,,H
+E,MANUSCRIPT,Handwritten document,,H
+E,REPUBLIC,Form of government,,H
+E,DEMOCRACY,Form of government,,H
+E,CONSTITUTION,Fundamental law,,H
+E,PARLIAMENT,Legislative body,,H
+E,EMBASSY,Diplomatic mission,,H
+E,SOVEREIGNTY,Supreme authority,,H
+E,ECONOMICS,Social science,,H
+E,ALGORITHM,Step-by-step procedure,,H
+E,MATHEMATICS,Science of numbers,,H
+E,GEOMETRY,Branch of mathematics,,H
+E,HEMISPHERE,Half of a globe,,H
+E,EQUINOX,Moment in the year,,H
+E,SOLSTICE,Moment in the year,,H
+E,DROUGHT,Lack of rain,,H
+E,AVALANCHE,Natural disaster,,H
+E,TSUNAMI,Natural disaster,,H
+E,HERITAGE,Inheritance,,H
+E,SOLIDARITY,Unity,,H
+E,DIGNITY,Quality,,H
+E,AMBITION,Strong desire,,H
+E,CURIOSITY,Desire to know,,H
+E,ELOQUENCE,Fluent speech,,H
+E,MYSTERY,Something unexplained,,H
+E,PRAGMATIC,Practical,,H
+E,AMBIVALENT,Having mixed feelings,,H
+E,BENEFICIARY,Receiver of something,,H
+E,COLLABORATE,Work together,,H
+E,DILIGENT,Hardworking,,H
+E,FRUGAL,Careful with money,,H
+E,HUMBLE,Modest,,H
+E,INGENIOUS,Clever,,H
+E,LUCID,Clear,,H
+E,MERIDIAN,Imaginary line,,H
+E,NOSTALGIC,Longing,,H
+E,OBSOLETE,No longer used,,H
+E,PHILANTHROPY,Charity,,H
+E,QUARANTINE,Isolation,,H
+E,RELUCTANT,Unwilling,,H
+E,SKEPTICAL,Doubtful,,H
+E,TENACIOUS,Persistent,,H
+E,UNANIMOUS,All in agreement,,H
+E,VERSATILE,Adaptable,,H
+E,WHIMSICAL,Playful,,H
+E,ZENITH,Highest point,,H
+E,CAT,Pet,Meows,E
+E,DOG,Pet,Barks,E
+E,COW,Farm animal,Milk,E
+E,PIG,Farm animal,Mud,E
+E,DUCK,Bird,Pond,E
+E,GOOSE,Bird,Honk,E
+E,BEAR,Wild animal,Honey,E
+E,DEER,Wild animal,Antlers,E
+E,FOX,Wild animal,Clever,E
+E,OWL,Bird,Night,E
+E,BAT,Animal,Cave,E
+E,BEE,Insect,Honey,E
+E,ANT,Insect,Colony,E
+E,FLY,Insect,Buzz,E
+E,WORM,Creature,Soil,E
+E,CRAB,Sea animal,Claws,E
+E,SEAL,Sea animal,Ice,E
+E,TOAD,Animal,Pond,E
+E,BIRD,Animal,Wings,E
+E,HEN,Farm animal,Eggs,E
+E,LAMB,Young sheep,Wool,E
+E,CALF,Young cow,Farm,E
+E,FOAL,Young horse,Farm,E
+E,PUPPY,Young dog,Cute,E
+E,KITTEN,Young cat,Cute,E
+E,RAT,Small animal,Cheese,E
+E,RICE,Food,Grain,E
+E,SOUP,Hot food,Spoon,E
+E,CAKE,Dessert,Birthday,E
+E,PIE,Dessert,Crust,E
+E,EGG,Food,Hen,E
+E,MEAT,Food,Butcher,E
+E,HAM,Food,Pig,E
+E,BACON,Food,Breakfast,E
+E,SUGAR,Food,Sweet,E
+E,HONEY,Food,Bees,E
+E,BUTTER,Food,Toast,E
+E,JAM,Food,Toast,E
+E,COOKIE,Snack,Crunchy,E
+E,CANDY,Sweet,Sugar,E
+E,PIZZA,Food,Italy,E
+E,PASTA,Food,Italy,E
+E,SALAD,Food,Lettuce,E
+E,BURGER,Food,Bun,E
+E,SANDWICH,Food,Bread,E
+E,NOODLES,Food,Asia,E
+E,CEREAL,Breakfast,Milk,E
+E,YOGURT,Food,Milk,E
+E,COFFEE,Drink,Caffeine,E
+E,TEA,Drink,Cup,E
+E,FRUIT,Food,Tree,E
+E,MANGO,Fruit,Tropical,E
+E,MELON,Fruit,Summer,E
+E,PLUM,Fruit,Purple,E
+E,CHERRY,Fruit,Pit,E
+E,BERRY,Fruit,Small,E
+E,COCONUT,Fruit,Palm,E
+E,LIME,Fruit,Green,E
+E,NUT,Food,Shell,E
+E,PEPPER,Spice,Spicy,E
+E,CORN,Vegetable,Cob,E
+E,PEA,Vegetable,Pod,E
+E,LETTUCE,Vegetable,Salad,E
+E,CABBAGE,Vegetable,Leaves,E
+E,CUCUMBER,Vegetable,Green,E
+E,BROCCOLI,Vegetable,Green,E
+E,GARLIC,Vegetable,Smell,E
+E,MUSHROOM,Food,Fungus,E
+E,SPINACH,Vegetable,Green,E
+E,PUMPKIN,Vegetable,Halloween,E
+E,STRAWBERRY,Fruit,Red,E
+E,WATERMELON,Fruit,Seeds,E
+E,PINEAPPLE,Fruit,Tropical,E
+E,HEAD,Body part,Hair,E
+E,HAND,Body part,Fingers,E
+E,FOOT,Body part,Shoe,E
+E,ARM,Body part,Elbow,E
+E,LEG,Body part,Knee,E
+E,KNEE,Body part,Joint,E
+E,ELBOW,Body part,Joint,E
+E,FINGER,Body part,Hand,E
+E,THUMB,Body part,Hand,E
+E,TOE,Body part,Foot,E
+E,NECK,Body part,Head,E
+E,BACK,Body part,Spine,E
+E,CHEST,Body part,Ribs,E
+E,STOMACH,Body part,Hunger,E
+E,EYE,Body part,See,E
+E,EAR,Body part,Listen,E
+E,NOSE,Body part,Smell,E
+E,MOUTH,Body part,Speak,E
+E,TOOTH,Body part,Bite,E
+E,TONGUE,Body part,Taste,E
+E,HAIR,Body part,Comb,E
+E,SKIN,Body part,Touch,E
+E,BONE,Body part,Skeleton,E
+E,HEART,Body part,Beat,E
+E,BRAIN,Body part,Think,E
+E,FACE,Body part,Smile,E
+E,LIP,Body part,Kiss,E
+E,CHIN,Body part,Face,E
+E,CHEEK,Body part,Face,E
+E,SHIRT,Clothing,Buttons,E
+E,SOCKS,Clothing,Feet,E
+E,SHOES,Clothing,Feet,E
+E,BOOTS,Clothing,Rain,E
+E,HAT,Clothing,Head,E
+E,CAP,Clothing,Head,E
+E,COAT,Clothing,Cold,E
+E,JACKET,Clothing,Zipper,E
+E,SCARF,Clothing,Neck,E
+E,GLOVES,Clothing,Hands,E
+E,BELT,Clothing,Waist,E
+E,SKIRT,Clothing,Girl,E
+E,SWEATER,Clothing,Wool,E
+E,PANTS,Clothing,Legs,E
+E,SHORTS,Clothing,Summer,E
+E,SANDAL,Footwear,Beach,E
+E,RING,Jewelry,Finger,E
+E,NECKLACE,Jewelry,Neck,E
+E,ROOF,House part,Tiles,E
+E,WALL,House part,Bricks,E
+E,FLOOR,House part,Walk,E
+E,STAIRS,House part,Steps,E
+E,GARDEN,Place,Flowers,E
+E,GARAGE,Place,Car,E
+E,SOFA,Furniture,Living room,E
+E,BED,Furniture,Sleep,E
+E,SHELF,Furniture,Books,E
+E,CUP,Object,Tea,E
+E,PLATE,Object,Dinner,E
+E,BOWL,Object,Soup,E
+E,SINK,Kitchen item,Water,E
+E,STOVE,Kitchen item,Cooking,E
+E,OVEN,Kitchen item,Baking,E
+E,FRIDGE,Kitchen item,Cold,E
+E,SOAP,Product,Bubbles,E
+E,COMB,Tool,Hair,E
+E,BRUSH,Tool,Hair,E
+E,LOCK,Object,Key,E
+E,ROPE,Object,Tie,E
+E,NAIL,Object,Hammer,E
+E,SCREW,Object,Thread,E
+E,RULER,Tool,Measure,E
+E,ERASER,Tool,Mistakes,E
+E,MARKER,Tool,Whiteboard,E
+E,CHALK,Tool,Blackboard,E
+E,BOARD,Object,Classroom,E
+E,LESSON,School,Learn,E
+E,EXAM,School,Test,E
+E,HOMEWORK,School,Evening,E
+E,PUPIL,Person,School,E
+E,STUDENT,Person,Learn,E
+E,NOTEBOOK,Object,Write,E
+E,BACKPACK,Object,School,E
+E,PAPER,Material,Write,E
+E,GLUE,Product,Stick,E
+E,BUS,Vehicle,Passengers,E
+E,TRUCK,Vehicle,Cargo,E
+E,TAXI,Vehicle,Fare,E
+E,SHIP,Vehicle,Sea,E
+E,SUBWAY,Vehicle,Underground,E
+E,TRAM,Vehicle,Rails,E
+E,SCOOTER,Vehicle,Two wheels,E
+E,WHEEL,Part,Round,E
+E,ROAD,Path,Cars,E
+E,STREET,Path,City,E
+E,STATION,Place,Trains,E
+E,PORT,Place,Ships,E
+E,LAKE,Water,Fish,E
+E,POND,Water,Ducks,E
+E,OCEAN,Water,Salty,E
+E,SEA,Water,Salty,E
+E,WAVE,Water,Surf,E
+E,HILL,Landform,Small,E
+E,VALLEY,Landform,Mountains,E
+E,CAVE,Place,Dark,E
+E,ROCK,Material,Hard,E
+E,STONE,Material,Hard,E
+E,SAND,Material,Beach,E
+E,GRASS,Plant,Green,E
+E,LEAF,Plant,Tree,E
+E,BRANCH,Plant,Tree,E
+E,ROOT,Plant,Soil,E
+E,SEED,Plant,Sow,E
+E,TREE,Plant,Trunk,E
+E,ROSE,Flower,Thorns,E
+E,TULIP,Flower,Holland,E
+E,WIND,Weather,Blow,E
+E,STORM,Weather,Thunder,E
+E,FOG,Weather,Mist,E
+E,ICE,Frozen water,Cold,E
+E,THUNDER,Weather,Lightning,E
+E,RAINBOW,Sky,Colors,E
+E,SKY,Above,Blue,E
+E,EARTH,Planet,Home,E
+E,NIGHT,Time,Dark,E
+E,ABOLISH,Put an end to,,H
+E,ACCOLADE,Praise or honor,,H
+E,ADVERSITY,Hardship,,H
+E,AESTHETIC,Concerned with beauty,,H
+E,ALTRUISM,Concern for others,,H
+E,AMBIGUITY,Uncertainty of meaning,,H
+E,ANACHRONISM,Out of its time,,H
+E,ANALOGY,Comparison,,H
+E,ANOMALY,Irregularity,,H
+E,ANTAGONIST,Opponent,,H
+E,APATHY,Lack of interest,,H
+E,ARBITRARY,Based on whim,,H
+E,ARCHAIC,Very old,,H
+E,ARDENT,Passionate,,H
+E,ASCETIC,Strictly self-disciplined,,H
+E,AUDACIOUS,Bold,,H
+E,AUSTERE,Severe,,H
+E,BELLIGERENT,Hostile,,H
+E,BENIGN,Harmless,,H
+E,BOMBASTIC,Pompous,,H
+E,CACOPHONY,Harsh noise,,H
+E,CANDID,Frank,,H
+E,CAPRICIOUS,Unpredictable,,H
+E,CATHARSIS,Emotional release,,H
+E,CIRCUMSPECT,Cautious,,H
+E,CLEMENCY,Mercy,,H
+E,COHERENT,Logical,,H
+E,COMPLACENT,Self-satisfied,,H
+E,CONCILIATE,Make peace,,H
+E,CONSENSUS,General agreement,,H
+E,CONTEMPT,Scorn,,H
+E,CORROBORATE,Confirm,,H
+E,CREDULOUS,Too trusting,,H
+E,DECADENCE,Decline,,H
+E,DEFERENCE,Respect,,H
+E,DELETERIOUS,Harmful,,H
+E,DEMURE,Modest,,H
+E,DIAPHANOUS,Sheer,,H
+E,DICHOTOMY,Division in two,,H
+E,DILEMMA,Difficult choice,,H
+E,DISSONANCE,Discord,,H
+E,DOGMATIC,Inflexible in opinion,,H
+E,DUPLICITY,Deceit,,H
+E,ECLECTIC,Varied,,H
+E,EDIFYING,Morally uplifting,,H
+E,EFFERVESCENT,Bubbly,,H
+E,EGALITARIAN,Believing in equality,,H
+E,EMINENT,Distinguished,,H
+E,EMPATHY,Sharing feelings,,H
+E,EPIPHANY,Sudden insight,,H
+E,EPITOME,Perfect example,,H
+E,EQUANIMITY,Calmness,,H
+E,ERUDITE,Very learned,,H
+E,ETHEREAL,Delicate,,H
+E,EUPHORIA,Intense joy,,H
+E,EXEMPLARY,Worthy of imitation,,H
+E,EXHAUSTIVE,Complete,,H
+E,EXUBERANT,Overflowing,,H
+E,FALLACY,Mistaken belief,,H
+E,FASTIDIOUS,Hard to please,,H
+E,FECUND,Fertile,,H
+E,FLAMBOYANT,Showy,,H
+E,FLEETING,Very brief,,H
+E,FORTUITOUS,By chance,,H
+E,GARRULOUS,Talkative,,H
+E,GRANDILOQUENT,Pompous in speech,,H
+E,HEDONISM,Pursuit of pleasure,,H
+E,HEGEMONY,Dominance,,H
+E,HETEROGENEOUS,Diverse,,H
+E,HUMILITY,Modesty,,H
+E,ICONOCLAST,Challenger of tradition,,H
+E,IDYLLIC,Perfect,,H
+E,IMMACULATE,Spotless,,H
+E,IMPASSIVE,Showing no emotion,,H
+E,IMPETUOUS,Hasty,,H
+E,IMPLACABLE,Unrelenting,,H
+E,INCONGRUOUS,Out of place,,H
+E,INDELIBLE,Cannot be erased,,H
+E,INEVITABLE,Unavoidable,,H
+E,INFLEXIBLE,Rigid,,H
+E,INGENUOUS,Innocent,,H
+E,INNOVATION,New idea,,H
+E,INTREPID,Fearless,,H
+E,INVETERATE,Deep-rooted,,H
+E,IRREVOCABLE,Final,,H
+E,JUXTAPOSE,Place side by side,,H
+E,LACONIC,Using few words,,H
+E,LETHARGY,Sluggishness,,H
+E,LUGUBRIOUS,Gloomy,,H
+E,MAGNANIMOUS,Generous,,H
+E,MALLEABLE,Easily shaped,,H
+E,MEDIOCRE,Average,,H
+E,METICULOUS,Very careful,,H
+E,MORBID,Gloomy,,H
+E,MUNIFICENT,Very generous,,H
+E,NEFARIOUS,Wicked,,H
+E,NONCHALANT,Casually calm,,H
+E,OBSEQUIOUS,Overly eager,,H
+E,OPULENT,Lavish,,H
+E,OSTENSIBLE,Apparent,,H
+E,PANACEA,Cure-all,,H
+E,PERENNIAL,Lasting,,H
+E,PEREMPTORY,Commanding,,H
+E,PERTINENT,Relevant,,H
+E,PHILANTHROPIST,Donor,,H
+E,PLETHORA,Excess,,H
+E,POLYGLOT,Speaks many languages,,H
+E,PRODIGAL,Wastefully spending,,H
+E,PROLIFIC,Highly productive,,H
+E,PROSPEROUS,Thriving,,H
+E,PROTEAN,Changeable,,H
+E,QUINTESSENCE,Pure essence,,H
+E,RANCOR,Bitterness,,H
+E,RECALCITRANT,Stubbornly resistant,,H
+E,RECTITUDE,Moral correctness,,H
+E,REMINISCE,Recall the past,,H
+E,SAGACITY,Wisdom,,H
+E,SALUBRIOUS,Healthy,,H
+E,SERENITY,Peacefulness,,H
+E,SINISTER,Threatening,,H
+E,SOMBER,Dark and serious,,H
+E,SPLENDOR,Magnificence,,H
+E,STOIC,Enduring without complaint,,H
+E,SUBTLE,Delicate,,H
+E,SUCCINCT,Brief,,H
+E,SYNERGY,Combined effect,,H
+E,TEMERITY,Recklessness,,H
+E,TRANSIENT,Short-lived,,H
+E,TRIVIAL,Unimportant,,H
+E,TUMULT,Commotion,,H
+E,UTOPIA,Perfect place,,H
+E,VEHEMENT,Intense,,H
+E,VENERABLE,Respected,,H
+E,VERBOSE,Wordy,,H
+E,VESTIGE,Trace,,H
+E,VIRTUOSO,Skilled performer,,H
+E,VORACIOUS,Greedy,,H
+E,VULNERABLE,Exposed,,H
+E,ASTRONOMY,Science,,H
+E,BOTANY,Science,,H
+E,ZOOLOGY,Science,,H
+E,GEOLOGY,Science,,H
+E,METEOROLOGY,Science,,H
+E,GENETICS,Science,,H
+E,ECOLOGY,Science,,H
+E,SEISMOLOGY,Science,,H
+E,ENTOMOLOGY,Science,,H
+E,PHYSIOLOGY,Science,,H
+E,ANATOMY,Science,,H
+E,PSYCHOLOGY,Science,,H
+E,SOCIOLOGY,Science,,H
+E,LINGUISTICS,Science,,H
+E,JUNGLE,Region,Vines,N
+E,SAVANNA,Region,Lions,N
+E,PRAIRIE,Region,Grass,N
+E,SWAMP,Region,Stagnant water,N
+E,REEF,Landform,Coral,N
+E,CLIFF,Landform,Edge,N
+E,GLACIER,Landform,Ice,N
+E,ICEBERG,Ice,Ocean,N
+E,CANYON,Landform,River,N
+E,OASIS,Place,Desert,N
+E,DUNE,Landform,Sand,N
+E,TORNADO,Weather,Twister,N
+E,HURRICANE,Weather,Cyclone,N
+E,EARTHQUAKE,Disaster,Tremor,N
+E,CLIMATE,Weather,Region,N
+E,ENERGY,Force,Power,N
+E,GRAVITY,Force,Apple,N
+E,ATOM,Particle,Tiny,N
+E,BUFFALO,Animal,Horns,N
+E,ANTELOPE,Animal,Savanna,N
+E,HIPPOPOTAMUS,Animal,River,N
+E,CHIMPANZEE,Animal,Primate,N
+E,KOALA,Animal,Eucalyptus,N
+E,LLAMA,Animal,Andes,N
+E,ALPACA,Animal,Wool,N
+E,MOOSE,Animal,Antlers,N
+E,BOAR,Animal,Forest,N
+E,BADGER,Animal,Burrow,N
+E,OTTER,Animal,River,N
+E,BEAVER,Animal,Dam,N
+E,FERRET,Animal,Pet,N
+E,SWALLOW,Bird,Spring,N
+E,NIGHTINGALE,Bird,Song,N
+E,SKYLARK,Bird,Field,N
+E,FLAMINGO,Bird,Pink,N
+E,SEAGULL,Bird,Coast,N
+E,SALAMANDER,Animal,Damp,N
+E,TROUT,Fish,River,N
+E,COD,Fish,Atlantic,N
+E,ANCHOVY,Fish,Pizza,N
+E,LOBSTER,Sea animal,Claws,N
+E,SHRIMP,Sea animal,Small,N
+E,CRICKET,Insect,Chirp,N
+E,LADYBUG,Insect,Spots,N
+E,DRAGONFLY,Insect,Pond,N
+E,SLUG,Animal,Slime,N
+E,JEWELER,Job,Gold,N
+E,FLORIST,Job,Bouquets,N
+E,LIBRARIAN,Job,Books,N
+E,WAITER,Job,Tray,N
+E,ELECTRICIAN,Job,Wires,N
+E,MASON,Job,Bricks,N
+E,SCULPTOR,Job,Statues,N
+E,MUSICIAN,Job,Instrument,N
+E,SINGER,Job,Voice,N
+E,ACTOR,Job,Film,N
+E,DANCER,Job,Stage,N
+E,ARCHITECT,Job,Plans,N
+E,DENTIST,Job,Teeth,N
+E,VETERINARIAN,Job,Animals,N
+E,PHARMACIST,Job,Medicine,N
+E,SAILOR,Job,Ship,N
+E,ASTRONAUT,Job,Space,N
+E,PROFESSOR,Job,University,N
+E,LAWYER,Job,Court,N
+E,JUDGE,Job,Court,N
+E,SOLDIER,Job,Army,N
+E,POLICEMAN,Job,Safety,N
+E,PILOT,Job,Aircraft,N
+E,CHEF,Job,Kitchen,N
+E,TAILOR,Job,Clothes,N
+E,BARBER,Job,Haircut,N
+E,DRIVER,Job,Wheel,N
+E,CASHIER,Job,Register,N
+E,STADIUM,Place,Match,N
+E,POOL,Place,Swimming,N
+E,CIRCUS,Show,Clown,N
+E,AQUARIUM,Place,Fish,N
+E,HOTEL,Place,Rooms,N
+E,RESTAURANT,Place,Menu,N
+E,CAFE,Place,Coffee,N
+E,BOOKSTORE,Shop,Novels,N
+E,SUPERMARKET,Shop,Cart,N
+E,BANK,Institution,Money,N
+E,MARKET,Place,Stalls,N
+E,FACTORY,Place,Machines,N
+E,CHURCH,Building,Bells,N
+E,MOSQUE,Building,Minaret,N
+E,PALACE,Building,King,N
+E,TOWER,Building,Tall,N
+E,VILLAGE,Place,Small,N
+E,CITY,Place,Large,N
+E,FARM,Place,Animals,N
+E,PRISON,Place,Bars,N
+E,LOVE,Feeling,Heart,N
+E,JOY,Feeling,Smile,N
+E,SADNESS,Feeling,Tears,N
+E,ANGER,Feeling,Red face,N
+E,SURPRISE,Feeling,Gift,N
+E,SHAME,Feeling,Blush,N
+E,PRIDE,Feeling,Achievement,N
+E,TRUST,Feeling,Friend,N
+E,HOPE,Feeling,Future,N
+E,WISDOM,Quality,Age,N
+E,KINDNESS,Quality,Help,N
+E,TALENT,Gift,Artist,N
+E,LUCK,Chance,Clover,N
+E,DESTINY,Future,Written,N
+E,HONESTY,Quality,Truth,N
+E,LOYALTY,Quality,Friend,N
+E,FREEDOM,Value,Chains,N
+E,PANCAKE,Food,Syrup,N
+E,WAFFLE,Food,Grid,N
+E,MUFFIN,Pastry,Blueberry,N
+E,CUPCAKE,Pastry,Frosting,N
+E,LASAGNA,Dish,Layers,N
+E,SPAGHETTI,Dish,Long,N
+E,OMELETTE,Dish,Eggs,N
+E,SUSHI,Dish,Japan,N
+E,KEBAB,Dish,Skewer,N
+E,HAMBURGER,Food,Bun,N
+E,MAYONNAISE,Sauce,Egg,N
+E,MUSTARD,Condiment,Yellow,N
+E,VINEGAR,Condiment,Sour,N
+E,CINNAMON,Spice,Stick,N
+E,VANILLA,Spice,Pod,N

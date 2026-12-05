@@ -24,8 +24,7 @@
     <div class="row">
         <div class="col-2 px-0">
             <!-- * Bouton du son -->
-            <button class="btn btn-outline-dark btn-rounded ms-3 py-1 px-2" onclick="changerSon()"
-                    style="float: left;">
+            <button class="btn btn-outline-dark btn-rounded ms-3 py-1 px-2 float-start" onclick="changerSon()">
                 <span id="bouton-son" class="bi bi-bell-fill bouton-nav"></span>
             </button>
             <!-- <a href="" style="float: left;" class="btn btn-outline-dark btn-rounded ms-3 py-1 px-2" role="button" onclick="changerSon()" data-bs-toggle="tooltip" data-bs-placement="bottom"
@@ -37,6 +36,8 @@
             <div class="div_enfant">
                 {% if langue == 'F' %}
                 <h3 class="titreJeu">LE PENDU<span id="niveauJeuChoisi"></span></h3>
+                {% elif langue == 'A' %}
+                <h3 class="titreJeu">المشنوق<span id="niveauJeuChoisi"></span></h3>
                 {% else %}
                 <h3 class="titreJeu">HANGMAN<span id="niveauJeuChoisi"></span></h3>
                 {% endif %}
@@ -44,15 +45,15 @@
         </div>
         <div class="col-2 px-0">
             <!-- *Navigateur* start -->
-            <a href="{% url 'dashboard' %}" style="float: right;" class="btn btn-outline-dark btn-rounded ms-3 py-1 px-2" role="button" data-bs-toggle="tooltip" data-bs-placement="bottom"
-               data-bs-original-title="{% if langue == 'F' %}Accueil{% else %}Home{% endif %}">
+            <a href="{% url 'dashboard' %}" class="btn btn-outline-dark btn-rounded ms-3 py-1 px-2 float-end" role="button" data-bs-toggle="tooltip" data-bs-placement="bottom"
+               data-bs-original-title="{% if langue == 'F' %}Accueil{% elif langue == 'A' %}الرئيسية{% else %}Home{% endif %}">
                 <span class="bi bi-house-fill bouton-nav"></span>
-                <!-- <p class="m-0 p-0">{% if langue == 'F' %}Accueil{% else %}Home{% endif %}</p> -->
+                <!-- <p class="m-0 p-0">{% if langue == 'F' %}Accueil{% elif langue == 'A' %}الرئيسية{% else %}Home{% endif %}</p> -->
             </a>
-            <a href="{% url 'hangman' langue %}" style="float: right;" class="btn btn-outline-dark btn-rounded py-1 px-2" role="button" data-bs-toggle="tooltip" data-bs-placement="bottom"
-               data-bs-original-title="{% if langue == 'F' %}Annuler{% else %}Cancel{% endif %}">
+            <a href="{% url 'hangman' langue %}" class="btn btn-outline-dark btn-rounded py-1 px-2 float-end" role="button" data-bs-toggle="tooltip" data-bs-placement="bottom"
+               data-bs-original-title="{% if langue == 'F' %}Annuler{% elif langue == 'A' %}إلغاء{% else %}Cancel{% endif %}">
                 <span class="bi bi-x-circle-fill bouton-nav"></span>
-                <!-- <p class="m-0 p-0">{% if langue == 'F' %}Annuler{% else %}Cancel{% endif %}</p> -->
+                <!-- <p class="m-0 p-0">{% if langue == 'F' %}Annuler{% elif langue == 'A' %}إلغاء{% else %}Cancel{% endif %}</p> -->
             </a>
             <!-- *Navigateur* end -->
         </div>
@@ -76,11 +77,16 @@
         <p id="p-indication">
             <span id="definition" data="false"></span>
             <span id="texteAide" data="false"></span>
-            <button id="boutonAide" data="false" onclick="afficherAide()">{% if langue == 'F' %}Aide{% else %}Help{% endif %} ?</button>
-            <button id="boutonEnlever5Lettres" data="false" onclick="enleverDesLettres()">{% if langue == 'F' %}Enlever 4 lettres{% else %}Remove 4 letters{% endif %} ?</button>
+            <button id="boutonAide" data="false" onclick="afficherAide()">{% if langue == 'F' %}Aide{% elif langue == 'A' %}مساعدة{% else %}Help{% endif %}{% if langue == 'A' %}؟{% else %} ?{% endif %}</button>
+            <button id="boutonEnlever5Lettres" data="false" onclick="enleverDesLettres()">{% if langue == 'F' %}Enlever 4 lettres{% elif langue == 'A' %}حذف 4 أحرف{% else %}Remove 4 letters{% endif %}{% if langue == 'A' %}؟{% else %} ?{% endif %}</button>
         </p>
 
         <!-- Loading animation (connecting to server) -->
+        {% if langue == 'A' %}
+        <div id="loading" data="false">
+            <span class="fw-bold loading-ar">جارٍ التحميل ...</span>
+        </div>
+        {% else %}
         <div id="loading" data="false">
             <!-- class="d-block d-sm-inline-block" -->
             <span class="fw-bold letter-anim" style="--i: 1">L</span>
@@ -94,12 +100,13 @@
             <span class="fw-bold letter-anim" style="--i: 9">.</span>
             <span class="fw-bold letter-anim" style="--i: 10">.</span>
         </div>
+        {% endif %}
 
         <!-- link to google and wikipedia -->
         <div id="div-ref-externes" data="false">
-            <a href="https://fr.wikipedia.org/wiki/word" target="_blank" id="a-wikipedia" class="my-1 py-1">{% if langue == 'F' %}Voir le mot dans{% else %}See the word in{% endif %} Wikipedia <img class="img-ref-externes" src="{% static 'wikipedia.png' %}" alt=""></a>
+            <a href="https://fr.wikipedia.org/wiki/word" target="_blank" id="a-wikipedia" class="my-1 py-1">{% if langue == 'F' %}Voir le mot dans{% elif langue == 'A' %}عرض الكلمة في{% else %}See the word in{% endif %} Wikipedia <img class="img-ref-externes" src="{% static 'wikipedia.png' %}" alt=""></a>
 
-            <a href="https://www.google.com/search?q=word" target="_blank" id="a-google" class="my-1 py-1">{% if langue == 'F' %}Chercher le mot dans{% else %}Search the word in{% endif %} Google <img class="img-ref-externes" src="{% static 'google.png' %}" alt=""></a>
+            <a href="https://www.google.com/search?q=word" target="_blank" id="a-google" class="my-1 py-1">{% if langue == 'F' %}Chercher le mot dans{% elif langue == 'A' %}البحث عن الكلمة في{% else %}Search the word in{% endif %} Google <img class="img-ref-externes" src="{% static 'google.png' %}" alt=""></a>
         </div>
     </div>
 
@@ -110,7 +117,7 @@
 
     <div class="div_enfant" id="div-boutonJouer">
         <bouton id="boutonJouer" data="true" onclick="demarrerJeu('{{langue}}')">
-            {% if langue == 'F' %}Jouer{% else %}Play{% endif %}
+            {% if langue == 'F' %}Jouer{% elif langue == 'A' %}ابدأ اللعب{% else %}Play{% endif %}
         </bouton>
     </div>
 
@@ -118,16 +125,16 @@
     <div class="div_enfant" id="niveauDeJeu" data="true">
         <label class="pe-3 ps-1" for="facile">
             <input class="ps-5" type="radio" name="niveauJeu" id="facile" value="E"
-                   onclick="libelleEnleverDesLettres('{{langue}}','E')"> {% if langue == 'F' %}Facile{% else %}Easy{% endif %}
+                   onclick="libelleEnleverDesLettres('{{langue}}','E')"> {% if langue == 'F' %}Facile{% elif langue == 'A' %}سهل{% else %}Easy{% endif %}
         </label>
         <label class="pe-3 ps-1" for="normal">
             <input class="ps-5" type="radio" name="niveauJeu" id="normal" value="N"
                    onclick="libelleEnleverDesLettres('{{langue}}','N')" checked>
-            {% if langue == 'F' %}Moyen{% else %}Medium{% endif %}
+            {% if langue == 'F' %}Moyen{% elif langue == 'A' %}متوسط{% else %}Medium{% endif %}
         </label>
         <label class="ps-1" for="difficile">
             <input class="ps-5" type="radio" name="niveauJeu" id="difficile" value="H"
-                   onclick="libelleEnleverDesLettres('{{langue}}','H')"> {% if langue == 'F' %}Difficile{% else %}Hard{% endif %}
+                   onclick="libelleEnleverDesLettres('{{langue}}','H')"> {% if langue == 'F' %}Difficile{% elif langue == 'A' %}صعب{% else %}Hard{% endif %}
         </label>
     </div>
 
@@ -135,18 +142,18 @@
     <div class="div_enfant" id="assistanceAuJeu" data="true">
         <!-- indication -->
         <label class="pe-3 ps-1" for="indicationJeu" data-bs-toggle="tooltip" data-bs-placement="top"
-               data-bs-original-title="{% if langue == 'F' %}Afficher une définition (indication) du mot{% else %}Display a definition (indication) of the word{% endif %}">
-            <input class="ps-5" type="checkbox" id="indicationJeu" onclick="desactiverAideSiNecessaire()" value="I" checked> Indication</label>
+               data-bs-original-title="{% if langue == 'F' %}Afficher une définition (indication) du mot{% elif langue == 'A' %}عرض تعريف (تلميح) للكلمة{% else %}Display a definition (indication) of the word{% endif %}">
+            <input class="ps-5" type="checkbox" id="indicationJeu" onclick="desactiverAideSiNecessaire()" value="I" checked> {% if langue == 'A' %}تلميح{% else %}Indication{% endif %}</label>
 
         <!-- Aide -->
         <label class="pe-3 ps-1" for="aideJeu" data-bs-toggle="tooltip" data-bs-placement="top"
-               data-bs-original-title="{% if langue == 'F' %}Proposer d'afficher une aide (indice) après 5 erreurs{% else %}Propose to show help (hint) after 5 errors{% endif %}">
-            <input type="checkbox" id="aideJeu" value="A" onclick="desactiverAideSiNecessaire()" checked> {% if langue == 'F' %}Aide{% else %}Help{% endif %}</label>
+               data-bs-original-title="{% if langue == 'F' %}Proposer d'afficher une aide (indice) après 5 erreurs{% elif langue == 'A' %}اقتراح عرض مساعدة (دليل) بعد 5 أخطاء{% else %}Propose to show help (hint) after 5 errors{% endif %}">
+            <input type="checkbox" id="aideJeu" value="A" onclick="desactiverAideSiNecessaire()" checked> {% if langue == 'F' %}Aide{% elif langue == 'A' %}مساعدة{% else %}Help{% endif %}</label>
 
         <!-- Enlever 5 lettres -->
         <label class="ps-1" for="supp5Jeu" id="lib-supp5Jeu" data-bs-toggle="tooltip" data-bs-placement="top"
-               data-bs-original-title="{% if langue == 'F' %}Proposer d'enlever 4 lettres après 8 erreurs{% else %}Propose to remove 4 letters after 8 errors{% endif %}">
-            <input type="checkbox" id="supp5Jeu" value="H" checked> <label for="supp5Jeu" id="lib2-supp5Jeu">{% if langue == 'F' %}Enlever 4 lettres{% else %}Remove 4 letters{% endif %}</label></label>
+               data-bs-original-title="{% if langue == 'F' %}Proposer d'enlever 4 lettres après 8 erreurs{% elif langue == 'A' %}اقتراح حذف 4 أحرف بعد 8 أخطاء{% else %}Propose to remove 4 letters after 8 errors{% endif %}">
+            <input type="checkbox" id="supp5Jeu" value="H" checked> <label for="supp5Jeu" id="lib2-supp5Jeu">{% if langue == 'F' %}Enlever 4 lettres{% elif langue == 'A' %}حذف 4 أحرف{% else %}Remove 4 letters{% endif %}</label></label>
         <!-- <input type="checkbox" id="supp5Jeu" value="H" checked><label class="ps-1" for="supp5Jeu" data-bs-toggle="tooltip" data-bs-placement="top"
                data-bs-original-title="{% if langue == 'F' %}Proposer d'enlever 5 lettres après 8 erreurs{% else %}Propose to remove 5 letters after 8 errors{% endif %}"> {% if langue == 'F' %}Enlever 5 lettres{% else %}Remove 5 letters{% endif %}</label> -->
 

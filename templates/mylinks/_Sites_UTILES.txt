@@ -85,3 +85,6 @@ ok-chat.qwen.ai
 
 ok- filehippo.com
 Télécharger les softwares.
+
+- turboscribe.ai/dashboard
+extraire le texte d'une vidéo ou audio

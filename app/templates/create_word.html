@@ -27,6 +27,12 @@
                 {% else %}
                 <option value="F">French</option>
                 {% endif %}
+
+                {% if langue == 'A' %}
+                <option value="A" selected>Arabic</option>
+                {% else %}
+                <option value="A">Arabic</option>
+                {% endif %}
             </select>
         </div>
 
@@ -37,7 +43,7 @@
                 <label class="my-label" for="word" accesskey="w"><u>W</u>ord:</label>
             </div>
             <div class="col">
-                <input type="text" name="word" id="word" value="{{ form.word.value|default_if_none:'' }}" placeholder="Word" class="form-control my-form-control-50 fw-bold" style="text-transform: uppercase;" maxlength="20" autofocus>
+                <input type="text" name="word" id="word" value="{{ form.word.value|default_if_none:'' }}" placeholder="Word" dir="auto" class="form-control my-form-control-50 fw-bold" style="text-transform: uppercase;" maxlength="20" autofocus>
                 <!-- value="{{ request.form['word'] } }" maxlength="20" focused> -->
             </div>
         </div>
@@ -48,7 +54,7 @@
                 <label class="my-label" for="definition" accesskey="d"><u>D</u>efinition:</label>
             </div>
             <div class="col">
-                <input type="text" name="definition" id="definition" placeholder="Definition"
+                <input type="text" name="definition" id="definition" placeholder="Definition" dir="auto"
                        value="{{ form.definition.value|default_if_none:'' }}"
                        class="form-control" maxlength="50"
                        onchange="premiereLettreMajuscule(this)">
@@ -62,7 +68,7 @@
                 <label class="my-label" for="hint" accesskey="h"><u>H</u>int:</label>
             </div>
             <div class="col">
-                <input name="hint" id="hint" placeholder="Hint" value="{{ form.hint.value|default_if_none:'' }}"
+                <input name="hint" id="hint" placeholder="Hint" dir="auto" value="{{ form.hint.value|default_if_none:'' }}"
                        class="form-control" maxlength="50"
                        onchange="premiereLettreMajuscule(this)">
                 <!-- class="form-control" maxlength="50" value="{ { request.form['hint'] } }"> -->

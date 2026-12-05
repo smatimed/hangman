@@ -18,6 +18,103 @@ const audioJeuSucces = document.getElementById('jeu_succes');
 const audioNotification = document.getElementById('notification');
 
 
+// ============================================================================
+//  LANGUES : textes du jeu, claviers, normalisation des lettres
+//  E = English, F = Français, A = العربية
+// ============================================================================
+const TOUCHES_LATIN = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+// Clavier arabe : ordre alphabétique (أبجدي هجائي) + hamza
+const TOUCHES_ARABE = "ابتثجحخدذرزسشصضطظعغفقكلمنهويء";
+
+const TEXTES = {
+    E: {
+        gagneTitre: "You won !",
+        gagneCorps: "Congratulations, you found the word.",
+        perduTitre: "You lost !",
+        perduCorps: (mot) => 'The word is <b>"' + mot + '"</b><br>Good luck next time.',
+        rejouer: "Replay",
+        erreurServeur: "*** Problem with the server ***",
+        niveaux: { E: "Easy", N: "Medium", H: "Hard" },
+        enlever: (n) => ` Remove ${n} letters`,
+        boutonEnlever: (n) => `Remove ${n} letters`,
+        tooltipEnlever: (n) => `Propose to remove ${n} letters after 8 errors`,
+        wikipedia: "https://en.wikipedia.org/wiki/"
+    },
+    F: {
+        gagneTitre: "Gagné !",
+        gagneCorps: "Bravo, vous avez trouvé le mot.",
+        perduTitre: "Perdu !",
+        perduCorps: (mot) => 'Le mot est <b>"' + mot + '"</b><br>Bonne chance pour la prochaine fois.',
+        rejouer: "Rejouer",
+        erreurServeur: "*** Problème avec le serveur ***",
+        niveaux: { E: "Facile", N: "Moyen", H: "Difficile" },
+        enlever: (n) => ` Enlever ${n} lettres`,
+        boutonEnlever: (n) => `Enlever ${n} lettres`,
+        tooltipEnlever: (n) => `Proposer d'enlever ${n} lettres après 8 erreurs`,
+        wikipedia: "https://fr.wikipedia.org/wiki/"
+    },
+    A: {
+        gagneTitre: "فزت !",
+        gagneCorps: "أحسنت، لقد وجدت الكلمة.",
+        perduTitre: "خسرت !",
+        perduCorps: (mot) => 'الكلمة هي <b>"' + mot + '"</b><br>حظًا موفقًا في المرة القادمة.',
+        rejouer: "إعادة اللعب",
+        erreurServeur: "*** مشكلة في الخادم ***",
+        niveaux: { E: "سهل", N: "متوسط", H: "صعب" },
+        enlever: (n) => ` حذف ${n} أحرف`,
+        boutonEnlever: (n) => `حذف ${n} أحرف`,
+        tooltipEnlever: (n) => `اقتراح حذف ${n} أحرف بعد 8 أخطاء`,
+        wikipedia: "https://ar.wikipedia.org/wiki/"
+    }
+};
+
+function T() {
+    // Textes de la langue courante (anglais par défaut)
+    return TEXTES[laLangue] || TEXTES.E;
+};
+
+// --- Arabe : nettoyage du mot --------------------------------------------------
+// On enlève les voyelles brèves (tashkeel), les signes coraniques et le tatweel,
+// pour qu'1 caractère = 1 lettre.
+const ARABE_SIGNES = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+
+function nettoyerArabe(mot) {
+    return mot.normalize('NFC').replace(ARABE_SIGNES, '');
+};
+
+// --- Arabe : variantes de lettres regroupées sur une même touche ---------------
+// (modifiez ce tableau si vous préférez d'autres regroupements)
+const ARABE_NORMALISATION = {
+    'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا',   // alif avec hamza / madda  -> ا
+    'ؤ': 'و',                                   // waw avec hamza           -> و
+    'ئ': 'ي', 'ى': 'ي',                         // yaa hamza / alif maqsura -> ي
+    'ة': 'ه'                                    // taa marbuta              -> ه
+};
+
+// --- Arabe : forme de la lettre selon sa position dans le mot ------------------
+// Pour qu'une lettre affichée seule dans sa case garde sa forme "liée"
+// (début / milieu / fin), on l'entoure du caractère ZWJ (U+200D) :
+//   début : lettre+ZWJ    milieu : ZWJ+lettre+ZWJ    fin : ZWJ+lettre    isolée : lettre
+const ZWJ = '\u200D';
+const ARABE_SANS_LIAISON_APRES = 'ءاأإآٱدذرزوؤة';   // ne se lient jamais à la lettre suivante
+const ARABE_SANS_LIAISON_AVANT = 'ء';               // ne se lie jamais à la lettre précédente
+
+function estLettreArabe(c) {
+    return c !== undefined && c !== '' && c >= '\u0621' && c <= '\u064A';
+};
+
+function formeArabe(mot, i) {
+    const c = mot[i];
+    const prec = i > 0 ? mot[i - 1] : '';
+    const suiv = i < mot.length - 1 ? mot[i + 1] : '';
+    const liePrec = estLettreArabe(prec) && !ARABE_SANS_LIAISON_APRES.includes(prec)
+        && !ARABE_SANS_LIAISON_AVANT.includes(c);
+    const lieSuiv = estLettreArabe(suiv) && !ARABE_SANS_LIAISON_APRES.includes(c)
+        && !ARABE_SANS_LIAISON_AVANT.includes(suiv);
+    return (liePrec ? ZWJ : '') + c + (lieSuiv ? ZWJ : '');
+};
+
+
 function lireHistWordsHangman() {
     // console.log('laLangue=',laLangue,' niveauJeu=',niveauJeu);
     let histhangman = localStorage.getItem('histhangman_'+laLangue+'_'+niveauJeu);   // Une liste par langue et par niveau
@@ -162,7 +259,7 @@ function ajouterMot_a_HistWordsHangman(leMot_a_ajouter) {
 function jouerAvecCeMot (motAJouer) {
     document.getElementById("loading").setAttribute("data","false");
     document.getElementById("definition").innerHTML = motAJouer['definition'];
-    leMot[0] = motAJouer['word'];
+    leMot[0] = (laLangue == 'A') ? nettoyerArabe(motAJouer['word']) : motAJouer['word'];
     leMot[1] = motAJouer['hint'];
     ajouterMot_a_HistWordsHangman(leMot[0]);
     creerEspaceMot();
@@ -226,11 +323,7 @@ async function demanderUnMot(laLangue, laDifficulte, nbTiragesExistantDans_Today
         .catch(erreur => {
             console.log('error=',erreur);
             document.getElementById("loading").setAttribute("data","false");
-            if (laLangue == 'F') {
-                document.getElementById("definition").innerHTML = '*** Problème avec le serveur ***';
-            } else {
-                document.getElementById("definition").innerHTML = '*** Problem with the server ***';
-            };
+            document.getElementById("definition").innerHTML = T().erreurServeur;
             leMot[0] = 'X';
             leMot[1] = 'X';
             document.getElementById("clavier").setAttribute("data", "false");
@@ -276,51 +369,46 @@ async function demanderUnMot(laLangue, laDifficulte, nbTiragesExistantDans_Today
 // };
 
 
+function normaliserLettre(lettre) {
+    // Lettre "jouable" correspondant à un caractère du mot (accents, variantes arabes...)
+    lettre = lettre.toUpperCase();
+    if (laLangue == 'F') return transformerAccent(lettre);
+    if (laLangue == 'A') return ARABE_NORMALISATION[lettre] || lettre;
+    return lettre;
+};
+
 function creerEspaceMot() {
     var lesLettresOuJour = document.getElementById("lettersEspaceJeu");
     lesLettresOuJour.innerHTML = "";
 
     for (i = 0; i < leMot[0].length; i++) {
-        var lTexte = leMot[0][i].toUpperCase();
-        if (laLangue == 'F') {
-            lTexte = transformerAccent(lTexte)
-        };
+        var lTexte = normaliserLettre(leMot[0][i]);
         var lettre = document.createElement("span");
-        if (lTexte == " ") { lettre.className = "lettreEspace" }
-        else { lettre.className = "lettre" };
-        lettre.innerHTML = "&nbsp"
         lettre.id = "lettre_" + i;
-        lesLettresOuJour.appendChild(lettre);
 
-        if (lTexte != " ") {
+        if (lTexte == " ") {
+            lettre.className = "lettreEspace";
+            lettre.innerHTML = "&nbsp";
+        } else if (lesTouches.indexOf(lTexte) == -1) {
+            // Caractère qui n'a pas de touche (tiret, apostrophe...) : affiché d'emblée
+            lettre.className = "lettre lettreFixe";
+            lettre.textContent = leMot[0][i];
+        } else {
+            lettre.className = "lettre";
+            lettre.innerHTML = "&nbsp";
             if (motRestant.indexOf(lTexte) == -1) {
                 motRestant.push(lTexte);
             }
         }
+        lesLettresOuJour.appendChild(lettre);
     }
     // console.log('motRestant:',motRestant);
 };
 
 function transformerAccent(lettre) {
-    // pour le FRANCAIS
-    if ((lettre == 'É') || (lettre == 'È') || (lettre == 'Ê')) {
-        return 'E'
-    } else {
-        if ((lettre == 'À') || (lettre == 'Â')) {
-            return 'A';
-        } else {
-            if (lettre == 'Ô') {
-                return 'O';
-            } else {
-                if ((lettre == 'Ù') || (lettre == 'Û')) {
-                    return 'U';
-                } else {
-                    return lettre;
-                }
-            }
-        }
-    }
-}
+    // pour le FRANCAIS : enlève les accents (É È Ê -> E, À Â -> A, Ô -> O, Ù Û -> U, Ç -> C, Î Ï -> I ...)
+    return lettre.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+};
 
 
 function creerClavier() {
@@ -398,13 +486,13 @@ function verifierJeu(laTouche) {
 
 function afficherLettre(laLettre) {
     for (i = 0; i < leMot[0].length; i++) {
-        if (leMot[0][i].toUpperCase() == laLettre) {
-            document.getElementById("lettre_" + i).innerText = laLettre;
-        } else {
-            if (laLangue == 'F') {
-                if (transformerAccent(leMot[0][i]).toUpperCase() == laLettre) {
-                    document.getElementById("lettre_" + i).innerText = leMot[0][i].toUpperCase();
-                }
+        if (normaliserLettre(leMot[0][i]) == laLettre) {
+            var elem = document.getElementById("lettre_" + i);
+            if (laLangue == 'A') {
+                // lettre arabe avec la forme correspondant à sa position dans le mot
+                elem.textContent = formeArabe(leMot[0], i);
+            } else {
+                elem.innerText = leMot[0][i].toUpperCase();
             }
         }
     }
@@ -494,25 +582,15 @@ function finDuJeu(lOk) {
     if (lOk) {
         // * ----------------------------------------------- SUCCES
         if (jouerSon) audioJeuSucces.play();
-        if (laLangue == 'F') {
-            document.getElementById("resultatTitre").innerText = "Gagné !";
-            document.getElementById("resultatCorps").innerHTML = "Bravo, vous avez trouvé le mot.";
-        } else {
-            document.getElementById("resultatTitre").innerText = "You won !";
-            document.getElementById("resultatCorps").innerHTML = "Congratulations, you found the word.";
-        };
+        document.getElementById("resultatTitre").innerText = T().gagneTitre;
+        document.getElementById("resultatCorps").innerHTML = T().gagneCorps;
         // document.getElementsByTagName("body")[0].style.backgroundColor = "rgba(83, 234, 83, 0.5)";
         document.getElementsByTagName("body")[0].setAttribute("data","succes");
     } else {
         // * ----------------------------------------------- ECHEC
         // Le son JeuEchec est joué à la 10e erreur (donc il est déjà joué lorsqu'on arrive ici)
-        if (laLangue == 'F') {
-            document.getElementById("resultatTitre").innerText = "Perdu !";
-            document.getElementById("resultatCorps").innerHTML = "Le mot est <b>\"" + leMot[0].toUpperCase() + "\"</b><br>Bonne chance pour la prochaine fois.";
-        } else {
-            document.getElementById("resultatTitre").innerText = "You lost !";
-            document.getElementById("resultatCorps").innerHTML = "The word is <b>\"" + leMot[0].toUpperCase() + "\"</b><br>Good luck next time.";
-        };
+        document.getElementById("resultatTitre").innerText = T().perduTitre;
+        document.getElementById("resultatCorps").innerHTML = T().perduCorps(leMot[0].toUpperCase());
 
         // document.getElementById("pendu").setAttribute("data","false");
         document.getElementById("pendu2").setAttribute("data","true");
@@ -527,21 +605,13 @@ function finDuJeu(lOk) {
 
 
     // --- links to Wikipedia and Google
-    if (laLangue == 'F') {
-        document.getElementById('a-wikipedia').setAttribute('href','https://fr.wikipedia.org/wiki/'+leMot[0].toLowerCase());
-    } else {
-        document.getElementById('a-wikipedia').setAttribute('href','https://en.wikipedia.org/wiki/'+leMot[0].toLowerCase());
-    };
-    document.getElementById('a-google').setAttribute('href','https://www.google.com/search?q='+leMot[0].toLowerCase());
+    document.getElementById('a-wikipedia').setAttribute('href', T().wikipedia + encodeURIComponent(leMot[0].toLowerCase()));
+    document.getElementById('a-google').setAttribute('href','https://www.google.com/search?q=' + encodeURIComponent(leMot[0].toLowerCase()));
     document.getElementById("div-ref-externes").setAttribute("data","true");
 
 
     document.getElementById("clavier").setAttribute("data", "false");
-    if (laLangue == 'F') {
-        document.getElementById("boutonJouer").innerHTML = "Rejouer";
-    } else {
-        document.getElementById("boutonJouer").innerHTML = "Replay";
-    };
+    document.getElementById("boutonJouer").innerHTML = T().rejouer;
 
     document.getElementById("boutonJouer").setAttribute("data", "true");
     document.getElementById("niveauDeJeu").setAttribute("data", "true");
@@ -578,6 +648,7 @@ function retirerDesLettres(nbreToRemove) {
     }
 
     for (let i = 0; i < nbreToRemove; i++) {
+        if (lettresNonUtilisees_Et_NonPartieDuMot.length == 0) break;   // plus de touche à retirer
         // On choisit un nombre aléatoire parmis les indices des touches non utilisées et qui ne font pas partie du mot.
         // Ce nombre aléatoire représente l'indice de la touche à désactiver (comme aide).
         let pos = nombreAleatoire(lettresNonUtilisees_Et_NonPartieDuMot.length);
@@ -605,29 +676,17 @@ function initJeu() {
 
     // console.log('langue (initJeu)',laLangue);
 
-    var libNiveauJeu;
+    // clavier de la langue
+    lesTouches = (laLangue == 'A') ? TOUCHES_ARABE : TOUCHES_LATIN;
+
     if (document.getElementById("facile").checked) {
         niveauJeu = document.getElementById("facile").value;
-        if (laLangue == 'F') {
-            libNiveauJeu = "Facile";
-        } else {
-            libNiveauJeu = "Easy";
-        }
     } else if (document.getElementById("normal").checked) {
         niveauJeu = document.getElementById("normal").value;
-        if (laLangue == 'F') {
-            libNiveauJeu = "Moyen";
-        } else {
-            libNiveauJeu = "Medium";
-        }
     } else {
-        niveauJeu = document.getElementById("difficile").value
-        if (laLangue == 'F') {
-            libNiveauJeu = "Difficile";
-        } else {
-            libNiveauJeu = "Hard";
-        }
+        niveauJeu = document.getElementById("difficile").value;
     };
+    var libNiveauJeu = T().niveaux[niveauJeu];
     document.getElementById("niveauJeuChoisi").innerHTML = " ("+libNiveauJeu+")";
 
     // options du jeu
@@ -694,14 +753,9 @@ function libelleEnleverDesLettres(langueDuJeu, niveauSelect) {
     let nbLettres = (niveauSelect=='E' ? 5 : (niveauSelect=='N' ? 4 : 3));
     // console.log('nbLettres=',nbLettres);
     // console.log('laLangue=',laLangue);
-    if (langueDuJeu == 'F') {
-        elemLib2Option5Lettres.innerText = ` Enlever ${nbLettres} lettres`;
-        elemLibOption5Lettres.setAttribute('data-bs-original-title',`Proposer d'enlever ${nbLettres} lettres après 8 erreurs`);
-        elemBoutonEnlever5Lettres.innerHTML = `Enlever ${nbLettres} lettres`;
-    } else {
-        elemLib2Option5Lettres.innerText = ` Remove ${nbLettres} letters`; 
-        elemLibOption5Lettres.setAttribute('data-bs-original-title',`Propose to remove ${nbLettres} letters after 8 errors`);
-        elemBoutonEnlever5Lettres.innerHTML = `Remove ${nbLettres} letters`; 
-    };
+    const textes = TEXTES[langueDuJeu] || TEXTES.E;
+    elemLib2Option5Lettres.innerText = textes.enlever(nbLettres);
+    elemLibOption5Lettres.setAttribute('data-bs-original-title', textes.tooltipEnlever(nbLettres));
+    elemBoutonEnlever5Lettres.innerHTML = textes.boutonEnlever(nbLettres);
 };
 

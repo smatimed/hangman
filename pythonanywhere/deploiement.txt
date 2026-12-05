@@ -1,11 +1,22 @@
 - attention à la base de données qui peut etre différente
+- > python manage.py collectstatic
 - copy 'static' into 'static_production'
-- compress all files (in zip)
-- upload the zip file to pythonanywhere
-- enter in bash and decompress the zip (unzip <filename.zip>)
-- delete the zip
 
-- enter configuration and click on "Reload smatimed.pythonanywhere.com"
-(click on "Web" to enter configuration)
+- compress all files (in zip):
+* folders:
+app 
+hangman
+static
+static_production
+templates
+* files:
+db.sqlite3
+manage.py
+
+- upload the zip file to pythonanywhere in the root folder (using the menu "Files")
+- enter in bash (using "Consoles / Bash" and decompress the zip (unzip <filename.zip>)
+- delete the zip (using the menu "Files").
+
+- enter configuration (using "Web") and click on "Reload smatimed.pythonanywhere.com"
 
 - click on "Run until 3 months from today"
