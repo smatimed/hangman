@@ -23,4 +23,6 @@ urlpatterns = [
     path('', include('app.urls')),
     # projet "mylinks"
     path("mylinks/", TemplateView.as_view(template_name="mylinks/index.html")),
+    path("wilayas/", TemplateView.as_view(template_name="cartes/wilayas-algerie.html")),
+    path("pays/", TemplateView.as_view(template_name="cartes/pays-monde.html")),
 ]

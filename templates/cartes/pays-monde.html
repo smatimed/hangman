@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jeu des pays du Monde</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #183027;
+      --muted: #687a72;
+      --green: #16734a;
+      --paper: #f3f7f4;
+      --line: #dce7df
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif
+    }
+
+    .topbar {
+      background: #123c2d;
+      color: white;
+      padding: 16px 0;
+      box-shadow: 0 4px 18px #123c2d22
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .header-controls select {
+      min-width: 190px
+    }
+
+    #language {
+      width: 135px !important
+    }
+
+    .country-label {
+      transition: opacity .08s ease
+    }
+
+    @media(max-width:767px) {
+      .topbar .container-fluid {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        align-items: flex-start !important
+      }
+
+      .header-controls {
+        width: 100%;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 120px;
+        gap: 8px
+      }
+
+      .header-controls select {
+        min-width: 0;
+        width: 100%;
+        font-size: .88rem
+      }
+
+      .header-copy h1 {
+        font-size: 1.25rem
+      }
+
+      main {
+        padding: 14px 10px 28px
+      }
+
+      .game-panel {
+        padding: 16px
+      }
+
+      .map-panel {
+        min-height: 420px;
+        padding: 10px
+      }
+
+      .map-head {
+        align-items: flex-start
+      }
+
+      #mapWrap {
+        min-height: 390px
+      }
+
+      #europeMap {
+        min-height: 390px
+      }
+
+      .legend {
+        gap: 8px;
+        font-size: .72rem
+      }
+
+      .score-card {
+        min-width: 76px;
+        padding: 9px
+      }
+
+      .target-box {
+        margin: 15px 0;
+        padding: 15px 8px
+      }
+    }
+
+    main {
+      max-width: 1450px;
+      margin: auto;
+      padding: 24px 16px 40px
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 8px 30px #1d46300a
+    }
+
+    .game-panel {
+      padding: 22px;
+      height: 100%
+    }
+
+    .map-panel {
+      padding: 14px;
+      height: 100%;
+      min-height: 580px;
+      display: flex;
+      flex-direction: column
+    }
+
+    .kicker {
+      font-size: .72rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--green)
+    }
+
+    .score-card {
+      background: #f1f7f3;
+      border: 1px solid #e1eee5;
+      border-radius: 14px;
+      padding: 12px 16px;
+      min-width: 100px
+    }
+
+    .score-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--green);
+      line-height: 1.1
+    }
+
+    .score-label {
+      font-size: .76rem;
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    .target-box {
+      background: #f7faf8;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 12px;
+      margin: 22px 0
+    }
+
+    .target-name {
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-weight: 800;
+      min-height: 2.5rem
+    }
+
+    .target-code {
+      font-size: .8rem;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: .12em
+    }
+
+    .btn-play {
+      background: var(--green);
+      color: white;
+      font-weight: 700;
+      padding: 12px;
+      border: 0
+    }
+
+    .btn-play:hover {
+      background: #10583a;
+      color: white
+    }
+
+    .btn-soft {
+      border: 1px solid #cbdacf;
+      color: #24533e;
+      font-weight: 650
+    }
+
+    .stat-line {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      font-size: .9rem
+    }
+
+    .progress {
+      height: 10px;
+      border-radius: 20px;
+      background: #eaf0eb
+    }
+
+    .progress-bar {
+      background: #23945e
+    }
+
+    .tries {
+      display: flex;
+      gap: 8px;
+      margin-top: 9px
+    }
+
+    .try-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #e3a72f
+    }
+
+    .try-dot.used {
+      background: #d7ded9
+    }
+
+    .status {
+      border-radius: 12px;
+      background: #f2f6f3;
+      padding: 12px;
+      margin-top: 20px;
+      min-height: 54px;
+      font-size: .9rem
+    }
+
+    .status.good {
+      background: #e8f6ed;
+      color: #17643b
+    }
+
+    .status.bad {
+      background: #fff0f0;
+      color: #a92b35
+    }
+
+    .map-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 5px 5px 12px
+    }
+
+    .map-caption {
+      font-size: .86rem;
+      color: var(--muted)
+    }
+
+    #mapWrap {
+      position: relative;
+      flex: 1;
+      min-height: 500px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #eaf2ed, #f8faf8);
+      border: 1px solid #e3ebe5
+    }
+
+    #europeMap {
+      width: 100%;
+      height: 100%;
+      min-height: 500px;
+      display: block;
+      touch-action: none;
+      cursor: grab
+    }
+
+    #europeMap.dragging {
+      cursor: grabbing
+    }
+
+    .country {
+      fill: #dce9df;
+      stroke: #789184;
+      stroke-width: .65;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+      cursor: pointer
+    }
+
+    .country:hover {
+      fill: #b9d8c4
+    }
+
+    .country.found {
+      fill: #35a66c;
+      stroke: #17633d
+    }
+
+    .country.missed {
+      fill: #f2c45c;
+      stroke: #9a6b0b
+    }
+
+    .country.wrong {
+      fill: #e34d59;
+      stroke: #982d37
+    }
+
+    .country-label {
+      font-size: 12px;
+      font-weight: 800;
+      fill: #153b2b;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      paint-order: stroke;
+      stroke: #fff;
+      stroke-width: 3px;
+      stroke-linejoin: round;
+      pointer-events: none
+    }
+
+    .map-controls {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px
+    }
+
+    .map-controls button {
+      width: 38px;
+      height: 38px;
+      border: 1px solid #d4dfd7;
+      background: #fff;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      box-shadow: 0 2px 8px #193b2818
+    }
+
+    .loading {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #61756a;
+      font-weight: 600;
+      text-align: center;
+      padding: 20px;
+      z-index: 2
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 12px 4px 0;
+      font-size: .78rem;
+      color: var(--muted)
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: -1px
+    }
+
+    .footer {
+      font-size: .76rem;
+      color: #75847c;
+      text-align: center;
+      margin-top: 18px
+    }
+
+    @media(max-width:991px) {
+      .map-panel {
+        min-height: 520px
+      }
+
+      #mapWrap,
+      #europeMap {
+        min-height: 460px
+      }
+    }
+
+    .byline {
+      font-size: .68rem;
+      color: #c3d9cd;
+      margin-top: 3px;
+      font-weight: 500;
+      letter-spacing: .01em
+    }
+
+    .bg-country {
+      fill: #e0e5e2;
+      stroke: #e0e5e2;
+      stroke-width: 1;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+      pointer-events: none
+    }
+
+    /* Boîte de confirmation */
+    .confirm-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #10231b99;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .15s, visibility .15s
+    }
+
+    .confirm-overlay.open {
+      opacity: 1;
+      visibility: visible
+    }
+
+    .confirm-box {
+      background: #fff;
+      border-radius: 18px;
+      padding: 22px 22px 18px;
+      max-width: 390px;
+      width: 100%;
+      box-shadow: 0 20px 50px #0004;
+      transform: translateY(10px);
+      transition: transform .15s
+    }
+
+    .confirm-overlay.open .confirm-box {
+      transform: none
+    }
+
+    .confirm-box h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0 0 8px
+    }
+
+    .confirm-box p {
+      color: var(--muted);
+      font-size: .95rem;
+      margin: 0 0 18px;
+      line-height: 1.45
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 10px
+    }
+
+    .confirm-actions .btn {
+      flex: 1;
+      font-weight: 650;
+      border-radius: 12px;
+      padding: 10px 12px
+    }
+
+    .btn-danger-soft {
+      background: #dc3545;
+      border: 1px solid #dc3545;
+      color: #fff;
+      font-weight: 700
+    }
+
+    .btn-danger-soft:hover,
+    .btn-danger-soft:focus {
+      background: #b82a38;
+      border-color: #b82a38;
+      color: #fff
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container-fluid px-4 d-flex justify-content-between align-items-center gap-3 flex-wrap">
+      <div class="header-copy">
+        <div class="small text-uppercase fw-bold opacity-75">Jeu géographique</div>
+        <h1 class="h3 fw-bold mb-0" id="pageTitle">Les pays du Monde</h1>
+        <div class="byline">Par Mohamed SMATI (avec IA), version 1 du 16/12/2026</div>
+      </div>
+      <div class="header-controls">
+        <div class="header-field"><label for="countrySet" id="countrySetLabel">Choisir les pays</label><select id="countrySet" class="form-select">
+            <option value="world">Pays du Monde</option>
+            <option value="africa">Pays d’Afrique</option>
+            <option value="asia">Pays d’Asie</option>
+            <option value="europe">Pays d’Europe</option>
+            <option value="america">Pays d’Amérique</option>
+            <option value="oceania">Pays d’Océanie</option>
+            <option value="arab">Pays Arabes</option>
+            <option value="muslim">Pays Musulmans</option>
+          </select></div>
+        <div class="header-field"><label for="language" id="languageLabel">Langue</label><select id="language" class="form-select" style="width:135px" aria-label="Langue">
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+          </select></div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="row g-3">
+      <section class="col-lg-4 col-xl-3">
+        <div class="panel game-panel">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <div>
+              <div class="kicker" id="challengeLabel">Le défi</div>
+              <div class="fw-bold fs-5" id="findLabel">Trouvez le pays</div>
+            </div>
+            <div class="score-card text-center">
+              <div class="score-number" id="score">0</div>
+              <div class="score-label" id="scoreLabel">Score</div>
+            </div>
+          </div>
+          <div class="target-box text-center">
+            <div class="small text-secondary fw-semibold mb-2" id="targetLabel">Pays à trouver</div>
+            <div class="target-code" id="targetCode">—</div>
+            <div class="target-name" id="targetName">Appuyez sur Jouer</div>
+            <div class="small text-secondary mt-2" id="instruction">Repérez ce pays sur la carte.</div>
+          </div>
+          <button id="playBtn" class="btn btn-play w-100">▶ Jouer</button>
+          <button id="restartBtn" class="btn btn-soft w-100 mt-2 d-none">↻ Recommencer</button>
+          <div class="stat-line"><span id="progressLabel">Progression</span><strong id="progressText">0 / 0</strong></div>
+          <div class="progress mt-2">
+            <div class="progress-bar" id="progressBar" style="width:0%"></div>
+          </div>
+          <div class="stat-line"><span id="attemptLabel">Essais restants</span><strong id="attemptText">— / 3</strong></div>
+          <div class="tries"><i class="try-dot"></i><i class="try-dot"></i><i class="try-dot"></i></div>
+          <div class="status" id="status" role="status">Cliquez sur « Jouer » pour commencer.</div>
+          <p class="small text-secondary mt-3 mb-0" id="rules">Chaque pays apparaît une seule fois. Vous disposez de trois essais par pays.</p>
+        </div>
+      </section>
+      <section class="col-lg-8 col-xl-9">
+        <div class="panel map-panel">
+          <div class="map-head">
+            <div>
+              <div class="kicker" id="mapTitle">Carte interactive</div>
+              <div class="map-caption" id="mapSub">Cliquez sur le pays correspondant au nom affiché.</div>
+            </div><span class="badge rounded-pill text-bg-light border" id="mapCount">Pays d’Europe</span>
+          </div>
+          <div id="mapWrap">
+            <div class="loading" id="loading">Chargement de la carte…</div>
+            <div class="map-controls"><button id="zoomIn" title="Zoom +">+</button><button id="zoomOut" title="Zoom −">−</button><button id="zoomReset" title="Réinitialiser">⟲</button></div><svg id="europeMap" viewBox="0 0 1000 720" role="img" aria-label="Carte interactive de l’Europe" style="display:none">
+              <g id="bgLayer"></g>
+              <g id="mapLayer"></g>
+            </svg>
+          </div>
+          <div class="legend"><span><i class="swatch" style="background:#dce9df"></i><span id="legendToFind">À trouver</span></span><span><i class="swatch" style="background:#35a66c"></i><span id="legendFound">Trouvé</span></span><span><i class="swatch" style="background:#e34d59"></i><span id="legendWrong">Mauvais choix</span></span><span><i class="swatch" style="background:#f2c45c"></i><span id="legendMissed">Révélé après 3 erreurs</span></span></div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">Frontières : Natural Earth · Données géographiques dans le domaine public · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> · <a href="https://github.com/datasets/geo-countries" target="_blank" rel="noopener">GeoJSON</a></div>
+  </main>
+  <div id="confirmOverlay" class="confirm-overlay" aria-hidden="true">
+    <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+      <h2 id="confirmTitle"></h2>
+      <p id="confirmText"></p>
+      <div class="confirm-actions"><button type="button" id="confirmNo" class="btn btn-soft"></button><button type="button" id="confirmYes" class="btn btn-danger-soft"></button></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      'use strict';
+      const GEO_URL = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson';
+      const I18N = {
+        fr: { title: 'Les pays du Monde', challenge: 'Le défi', find: 'Trouvez le pays', score: 'Score', target: 'Pays à trouver', press: 'Appuyez sur Jouer', instruction: 'Repérez ce pays sur la carte.', play: '▶ Jouer', next: 'Question suivante', restart: '↻ Recommencer', progress: 'Progression', attempts: 'Essais restants', welcome: 'Cliquez sur « Jouer » pour commencer.', rules: 'Chaque pays apparaît une seule fois. Vous disposez de trois essais par pays.', map: 'Carte interactive', mapSub: 'Cliquez sur le pays correspondant au nom affiché.', loading: 'Chargement de la carte…', toFind: 'À trouver', found: 'Trouvé', wrongLegend: 'Mauvais choix', missed: 'Révélé après 3 erreurs', correct: 'Bravo ! Bonne réponse.', wrong: 'Ce n’est pas le bon pays. Réessayez.', remaining: 'Il vous reste {n} essai(s).', failed: 'Les trois essais sont épuisés. Le pays reste non identifié.', complete: 'Partie terminée !', final: 'Votre score : {score} / {total}', again: 'Rejouer', mapError: 'Impossible de charger la carte. Vérifiez votre connexion Internet puis actualisez la page.', already: 'Ce pays a déjà été trouvé ou révélé.', mapCount: '{n} pays', attemptFmt: '{n} / 3' },
+        en: { title: 'Countries of the World', challenge: 'The challenge', find: 'Find the country', score: 'Score', target: 'Country to find', press: 'Press Play', instruction: 'Locate this country on the map.', play: '▶ Play', next: 'Next question', restart: '↻ Restart', progress: 'Progress', attempts: 'Attempts left', welcome: 'Click “Play” to start.', rules: 'Each country appears only once. You have three attempts per country.', map: 'Interactive map', mapSub: 'Click the country matching the name shown.', loading: 'Loading map…', toFind: 'To find', found: 'Found', wrongLegend: 'Wrong choice', missed: 'Revealed after 3 errors', correct: 'Well done! Correct answer.', wrong: 'That is not the right country. Try again.', remaining: 'You have {n} attempt(s) left.', failed: 'All three attempts used. The country remains unidentified.', complete: 'Game completed!', final: 'Your score: {score} / {total}', again: 'Play again', mapError: 'Unable to load the map. Check your Internet connection and refresh the page.', already: 'This country has already been found or revealed.', mapCount: '{n} countries', attemptFmt: '{n} / 3' },
+        ar: { title: 'دول العالم', challenge: 'التحدي', find: 'ابحث عن الدولة', score: 'النتيجة', target: 'الدولة المطلوبة', press: 'اضغط على ابدأ', instruction: 'حدد موقع هذه الدولة على الخريطة.', play: '▶ ابدأ اللعب', next: 'السؤال التالي', restart: '↻ أعد اللعب', progress: 'التقدم', attempts: 'المحاولات المتبقية', welcome: 'اضغط على «ابدأ اللعب» لبدء اللعبة.', rules: 'تظهر كل دولة مرة واحدة. لديك ثلاث محاولات لكل دولة.', map: 'خريطة تفاعلية', mapSub: 'انقر على الدولة المطابقة للاسم المعروض.', loading: 'جار تحميل الخريطة…', toFind: 'لم يتم العثور عليها', found: 'تم العثور عليها', wrongLegend: 'اختيار خاطئ', missed: 'كُشفت بعد 3 أخطاء', correct: 'أحسنت! إجابة صحيحة.', wrong: 'هذه ليست الدولة الصحيحة. حاول مجدداً.', remaining: 'بقيت لك {n} محاولة.', failed: 'انتهت المحاولات الثلاث. لم يتم تحديد الدولة.', complete: 'انتهت اللعبة!', final: 'نتيجتك: {score} من {total}', again: 'العب مجدداً', mapError: 'تعذر تحميل الخريطة. تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة.', already: 'تم العثور على هذه الدولة أو كشفها من قبل.', mapCount: '{n} دولة', attemptFmt: '{n} / 3' }
+      };
+      Object.assign(I18N.fr, { cRestartTitle: 'Recommencer la partie ?', cRestartText: 'La partie en cours sera perdue : le score et la progression repartiront de zéro.', cRestartYes: 'Recommencer', cSetTitle: 'Changer de liste de pays ?', cSetText: 'La partie en cours sera perdue. Une nouvelle partie sera préparée avec la liste choisie.', cSetYes: 'Changer de liste', cNo: 'Continuer la partie' });
+      Object.assign(I18N.en, { cRestartTitle: 'Restart the game?', cRestartText: 'The current game will be lost: your score and progress will be reset to zero.', cRestartYes: 'Restart', cSetTitle: 'Change the country list?', cSetText: 'The current game will be lost. A new game will be prepared with the chosen list.', cSetYes: 'Change list', cNo: 'Keep playing' });
+      Object.assign(I18N.ar, { cRestartTitle: 'هل تريد إعادة اللعبة؟', cRestartText: 'ستضيع اللعبة الحالية: ستعود النقاط والتقدم إلى الصفر.', cRestartYes: 'أعد اللعب', cSetTitle: 'هل تريد تغيير قائمة الدول؟', cSetText: 'ستضيع اللعبة الحالية، وستبدأ لعبة جديدة بالقائمة المختارة.', cSetYes: 'غيّر القائمة', cNo: 'متابعة اللعب' });
+      // Contour fusionné de la Palestine (lon,lat). Gaza, absente des données 110 m, est tracée de façon approximative.
+      const PALESTINE_FULL = [[[[34.215, 31.325], [34.265, 31.219], [34.823, 29.761], [34.923, 29.501], [35.421, 31.1], [35.398, 31.489], [35.545, 31.783], [35.546, 32.394], [35.72, 32.709], [35.701, 32.716], [35.836, 32.868], [35.821, 33.277], [35.553, 33.264], [35.461, 33.089], [35.126, 33.091], [35.098, 33.081], [34.955, 32.827], [34.753, 32.073], [34.488, 31.606], [34.44, 31.54], [34.37, 31.47], [34.29, 31.385], [34.215, 31.325]]]];
+      Object.assign(I18N.fr, { sets: { world: 'Pays du Monde', africa: 'Pays d’Afrique', asia: 'Pays d’Asie', europe: 'Pays d’Europe', america: 'Pays d’Amérique', oceania: 'Pays d’Océanie', arab: 'Pays Arabes', muslim: 'Pays Musulmans' } });
+      Object.assign(I18N.en, { sets: { world: 'Countries of the World', africa: 'Countries of Africa', asia: 'Countries of Asia', europe: 'Countries of Europe', america: 'Countries of the Americas', oceania: 'Countries of Oceania', arab: 'Arab countries', muslim: 'Muslim-majority countries' } });
+      Object.assign(I18N.ar, { sets: { world: 'دول العالم', africa: 'دول أفريقيا', asia: 'دول آسيا', europe: 'دول أوروبا', america: 'دول الأمريكتين', oceania: 'دول أوقيانوسيا', arab: 'الدول العربية', muslim: 'الدول الإسلامية' } });
+      const names = {
+        'ALB': { fr: 'Albanie', en: 'Albania', ar: 'ألبانيا' }, 'AND': { fr: 'Andorre', en: 'Andorra', ar: 'أندورا' }, 'AUT': { fr: 'Autriche', en: 'Austria', ar: 'النمسا' }, 'BLR': { fr: 'Biélorussie', en: 'Belarus', ar: 'بيلاروسيا' }, 'BEL': { fr: 'Belgique', en: 'Belgium', ar: 'بلجيكا' }, 'BIH': { fr: 'Bosnie-Herzégovine', en: 'Bosnia and Herzegovina', ar: 'البوسنة والهرسك' }, 'BGR': { fr: 'Bulgarie', en: 'Bulgaria', ar: 'بلغاريا' }, 'HRV': { fr: 'Croatie', en: 'Croatia', ar: 'كرواتيا' }, 'CZE': { fr: 'Tchéquie', en: 'Czechia', ar: 'التشيك' }, 'DNK': { fr: 'Danemark', en: 'Denmark', ar: 'الدنمارك' }, 'EST': { fr: 'Estonie', en: 'Estonia', ar: 'إستونيا' }, 'FIN': { fr: 'Finlande', en: 'Finland', ar: 'فنلندا' }, 'FRA': { fr: 'France', en: 'France', ar: 'فرنسا' }, 'DEU': { fr: 'Allemagne', en: 'Germany', ar: 'ألمانيا' }, 'GRC': { fr: 'Grèce', en: 'Greece', ar: 'اليونان' }, 'HUN': { fr: 'Hongrie', en: 'Hungary', ar: 'المجر' }, 'ISL': { fr: 'Islande', en: 'Iceland', ar: 'آيسلندا' }, 'IRL': { fr: 'Irlande', en: 'Ireland', ar: 'أيرلندا' }, 'ITA': { fr: 'Italie', en: 'Italy', ar: 'إيطاليا' }, 'LVA': { fr: 'Lettonie', en: 'Latvia', ar: 'لاتفيا' }, 'LIE': { fr: 'Liechtenstein', en: 'Liechtenstein', ar: 'ليختنشتاين' }, 'LTU': { fr: 'Lituanie', en: 'Lithuania', ar: 'ليتوانيا' }, 'LUX': { fr: 'Luxembourg', en: 'Luxembourg', ar: 'لوكسمبورغ' }, 'MLT': { fr: 'Malte', en: 'Malta', ar: 'مالطا' }, 'MDA': { fr: 'Moldavie', en: 'Moldova', ar: 'مولدوفا' }, 'MCO': { fr: 'Monaco', en: 'Monaco', ar: 'موناكو' }, 'MNE': { fr: 'Monténégro', en: 'Montenegro', ar: 'الجبل الأسود' }, 'NLD': { fr: 'Pays-Bas', en: 'Netherlands', ar: 'هولندا' }, 'MKD': { fr: 'Macédoine du Nord', en: 'North Macedonia', ar: 'مقدونيا الشمالية' }, 'NOR': { fr: 'Norvège', en: 'Norway', ar: 'النرويج' }, 'POL': { fr: 'Pologne', en: 'Poland', ar: 'بولندا' }, 'PRT': { fr: 'Portugal', en: 'Portugal', ar: 'البرتغال' }, 'ROU': { fr: 'Roumanie', en: 'Romania', ar: 'رومانيا' }, 'RUS': { fr: 'Russie', en: 'Russia', ar: 'روسيا' }, 'SMR': { fr: 'Saint-Marin', en: 'San Marino', ar: 'سان مارينو' }, 'SRB': { fr: 'Serbie', en: 'Serbia', ar: 'صربيا' }, 'SVK': { fr: 'Slovaquie', en: 'Slovakia', ar: 'سلوفاكيا' }, 'SVN': { fr: 'Slovénie', en: 'Slovenia', ar: 'سلوفينيا' }, 'ESP': { fr: 'Espagne', en: 'Spain', ar: 'إسبانيا' }, 'SWE': { fr: 'Suède', en: 'Sweden', ar: 'السويد' }, 'CHE': { fr: 'Suisse', en: 'Switzerland', ar: 'سويسرا' }, 'UKR': { fr: 'Ukraine', en: 'Ukraine', ar: 'أوكرانيا' }, 'GBR': { fr: 'Royaume-Uni', en: 'United Kingdom', ar: 'المملكة المتحدة' }, 'VAT': { fr: 'Vatican', en: 'Vatican City', ar: 'الفاتيكان' }, 'KOS': { fr: 'Kosovo', en: 'Kosovo', ar: 'كوسوفو' }, 'ZAF': { fr: 'Afrique du Sud', en: 'South Africa', ar: 'جنوب أفريقيا' }, 'DZA': { fr: 'Algérie', en: 'Algeria', ar: 'الجزائر' }, 'AGO': { fr: 'Angola', en: 'Angola', ar: 'أنغولا' }, 'BEN': { fr: 'Bénin', en: 'Benin', ar: 'بنين' }, 'BWA': { fr: 'Botswana', en: 'Botswana', ar: 'بوتسوانا' }, 'BFA': { fr: 'Burkina Faso', en: 'Burkina Faso', ar: 'بوركينا فاسو' }, 'BDI': { fr: 'Burundi', en: 'Burundi', ar: 'بوروندي' }, 'CMR': { fr: 'Cameroun', en: 'Cameroon', ar: 'الكاميرون' }, 'CPV': { fr: 'Cap-Vert', en: 'Cape Verde', ar: 'الرأس الأخضر' }, 'COM': { fr: 'Comores', en: 'Comoros', ar: 'جزر القمر' }, 'COG': { fr: 'Congo', en: 'Republic of the Congo', ar: 'الكونغو' }, 'CIV': { fr: 'Côte d’Ivoire', en: 'Ivory Coast', ar: 'ساحل العاج' }, 'DJI': { fr: 'Djibouti', en: 'Djibouti', ar: 'جيبوتي' }, 'EGY': { fr: 'Égypte', en: 'Egypt', ar: 'مصر' }, 'ERI': { fr: 'Érythrée', en: 'Eritrea', ar: 'إريتريا' }, 'SWZ': { fr: 'Eswatini', en: 'Eswatini', ar: 'إسواتيني' }, 'ETH': { fr: 'Éthiopie', en: 'Ethiopia', ar: 'إثيوبيا' }, 'GAB': { fr: 'Gabon', en: 'Gabon', ar: 'الغابون' }, 'GMB': { fr: 'Gambie', en: 'The Gambia', ar: 'غامبيا' }, 'GHA': { fr: 'Ghana', en: 'Ghana', ar: 'غانا' }, 'GIN': { fr: 'Guinée', en: 'Guinea', ar: 'غينيا' }, 'GNB': { fr: 'Guinée-Bissau', en: 'Guinea-Bissau', ar: 'غينيا بيساو' }, 'GNQ': { fr: 'Guinée équatoriale', en: 'Equatorial Guinea', ar: 'غينيا الاستوائية' }, 'KEN': { fr: 'Kenya', en: 'Kenya', ar: 'كينيا' }, 'LSO': { fr: 'Lesotho', en: 'Lesotho', ar: 'ليسوتو' }, 'LBR': { fr: 'Liberia', en: 'Liberia', ar: 'ليبيريا' }, 'LBY': { fr: 'Libye', en: 'Libya', ar: 'ليبيا' }, 'MDG': { fr: 'Madagascar', en: 'Madagascar', ar: 'مدغشقر' }, 'MWI': { fr: 'Malawi', en: 'Malawi', ar: 'ملاوي' }, 'MLI': { fr: 'Mali', en: 'Mali', ar: 'مالي' }, 'MAR': { fr: 'Maroc', en: 'Morocco', ar: 'المغرب' }, 'MUS': { fr: 'Maurice', en: 'Mauritius', ar: 'موريشيوس' }, 'MRT': { fr: 'Mauritanie', en: 'Mauritania', ar: 'موريتانيا' }, 'MOZ': { fr: 'Mozambique', en: 'Mozambique', ar: 'موزمبيق' }, 'NAM': { fr: 'Namibie', en: 'Namibia', ar: 'ناميبيا' }, 'NER': { fr: 'Niger', en: 'Niger', ar: 'النيجر' }, 'NGA': { fr: 'Nigeria', en: 'Nigeria', ar: 'نيجيريا' }, 'UGA': { fr: 'Ouganda', en: 'Uganda', ar: 'أوغندا' }, 'CAF': { fr: 'République centrafricaine', en: 'Central African Republic', ar: 'جمهورية أفريقيا الوسطى' }, 'COD': { fr: 'République démocratique du Congo', en: 'Democratic Republic of the Congo', ar: 'جمهورية الكونغو الديمقراطية' }, 'RWA': { fr: 'Rwanda', en: 'Rwanda', ar: 'رواندا' }, 'STP': { fr: 'Sao Tomé-et-Principe', en: 'São Tomé and Príncipe', ar: 'ساو تومي وبرينسيبي' }, 'SEN': { fr: 'Sénégal', en: 'Senegal', ar: 'السنغال' }, 'SYC': { fr: 'Seychelles', en: 'Seychelles', ar: 'سيشل' }, 'SLE': { fr: 'Sierra Leone', en: 'Sierra Leone', ar: 'سيراليون' }, 'SOM': { fr: 'Somalie', en: 'Somalia', ar: 'الصومال' }, 'SDN': { fr: 'Soudan', en: 'Sudan', ar: 'السودان' }, 'SSD': { fr: 'Soudan du Sud', en: 'South Sudan', ar: 'جنوب السودان' }, 'TZA': { fr: 'Tanzanie', en: 'Tanzania', ar: 'تنزانيا' }, 'TCD': { fr: 'Tchad', en: 'Chad', ar: 'تشاد' }, 'TGO': { fr: 'Togo', en: 'Togo', ar: 'توغو' }, 'TUN': { fr: 'Tunisie', en: 'Tunisia', ar: 'تونس' }, 'ZMB': { fr: 'Zambie', en: 'Zambia', ar: 'زامبيا' }, 'ZWE': { fr: 'Zimbabwe', en: 'Zimbabwe', ar: 'زيمبابوي' }, 'AFG': { fr: 'Afghanistan', en: 'Afghanistan', ar: 'أفغانستان' }, 'SAU': { fr: 'Arabie saoudite', en: 'Saudi Arabia', ar: 'المملكة العربية السعودية' }, 'ARM': { fr: 'Arménie', en: 'Armenia', ar: 'أرمينيا' }, 'AZE': { fr: 'Azerbaïdjan', en: 'Azerbaijan', ar: 'أذربيجان' }, 'BHR': { fr: 'Bahreïn', en: 'Bahrain', ar: 'البحرين' }, 'BGD': { fr: 'Bangladesh', en: 'Bangladesh', ar: 'بنغلاديش' }, 'BTN': { fr: 'Bhoutan', en: 'Bhutan', ar: 'بوتان' }, 'MMR': { fr: 'Birmanie (Myanmar)', en: 'Myanmar (Burma)', ar: 'ميانمار' }, 'BRN': { fr: 'Brunei', en: 'Brunei', ar: 'بروناي' }, 'KHM': { fr: 'Cambodge', en: 'Cambodia', ar: 'كمبوديا' }, 'CHN': { fr: 'Chine', en: 'China', ar: 'الصين' }, 'CYP': { fr: 'Chypre', en: 'Cyprus', ar: 'قبرص' }, 'PRK': { fr: 'Corée du Nord', en: 'North Korea', ar: 'كوريا الشمالية' }, 'KOR': { fr: 'Corée du Sud', en: 'South Korea', ar: 'كوريا الجنوبية' }, 'ARE': { fr: 'Émirats arabes unis', en: 'United Arab Emirates', ar: 'الإمارات العربية المتحدة' }, 'GEO': { fr: 'Géorgie', en: 'Georgia', ar: 'جورجيا' }, 'IND': { fr: 'Inde', en: 'India', ar: 'الهند' }, 'IDN': { fr: 'Indonésie', en: 'Indonesia', ar: 'إندونيسيا' }, 'IRQ': { fr: 'Irak', en: 'Iraq', ar: 'العراق' }, 'IRN': { fr: 'Iran', en: 'Iran', ar: 'إيران' }, 'JPN': { fr: 'Japon', en: 'Japan', ar: 'اليابان' }, 'JOR': { fr: 'Jordanie', en: 'Jordan', ar: 'الأردن' }, 'KAZ': { fr: 'Kazakhstan', en: 'Kazakhstan', ar: 'كازاخستان' }, 'KGZ': { fr: 'Kirghizistan', en: 'Kyrgyzstan', ar: 'قيرغيزستان' }, 'KWT': { fr: 'Koweït', en: 'Kuwait', ar: 'الكويت' }, 'LAO': { fr: 'Laos', en: 'Laos', ar: 'لاوس' }, 'LBN': { fr: 'Liban', en: 'Lebanon', ar: 'لبنان' }, 'MYS': { fr: 'Malaisie', en: 'Malaysia', ar: 'ماليزيا' }, 'MDV': { fr: 'Maldives', en: 'Maldives', ar: 'جزر المالديف' }, 'MNG': { fr: 'Mongolie', en: 'Mongolia', ar: 'منغوليا' }, 'NPL': { fr: 'Népal', en: 'Nepal', ar: 'نيبال' }, 'OMN': { fr: 'Oman', en: 'Oman', ar: 'سلطنة عمان' }, 'UZB': { fr: 'Ouzbékistan', en: 'Uzbekistan', ar: 'أوزبكستان' }, 'PAK': { fr: 'Pakistan', en: 'Pakistan', ar: 'باكستان' }, 'PSE': { fr: 'Palestine', en: 'Palestine', ar: 'فلسطين' }, 'PHL': { fr: 'Philippines', en: 'Philippines', ar: 'الفلبين' }, 'QAT': { fr: 'Qatar', en: 'Qatar', ar: 'قطر' }, 'SGP': { fr: 'Singapour', en: 'Singapore', ar: 'سنغافورة' }, 'LKA': { fr: 'Sri Lanka', en: 'Sri Lanka', ar: 'سريلانكا' }, 'SYR': { fr: 'Syrie', en: 'Syria', ar: 'سوريا' }, 'TJK': { fr: 'Tadjikistan', en: 'Tajikistan', ar: 'طاجيكستان' }, 'THA': { fr: 'Thaïlande', en: 'Thailand', ar: 'تايلاند' }, 'TLS': { fr: 'Timor oriental', en: 'Timor-Leste', ar: 'تيمور الشرقية' }, 'TKM': { fr: 'Turkménistan', en: 'Turkmenistan', ar: 'تركمانستان' }, 'TUR': { fr: 'Turquie', en: 'Turkey', ar: 'تركيا' }, 'VNM': { fr: 'Viêt Nam', en: 'Vietnam', ar: 'فيتنام' }, 'YEM': { fr: 'Yémen', en: 'Yemen', ar: 'اليمن' }, 'ATG': { fr: 'Antigua-et-Barbuda', en: 'Antigua and Barbuda', ar: 'أنتيغوا وبربودا' }, 'ARG': { fr: 'Argentine', en: 'Argentina', ar: 'الأرجنتين' }, 'BHS': { fr: 'Bahamas', en: 'Bahamas', ar: 'جزر البهاما' }, 'BRB': { fr: 'Barbade', en: 'Barbados', ar: 'بربادوس' }, 'BLZ': { fr: 'Belize', en: 'Belize', ar: 'بليز' }, 'BOL': { fr: 'Bolivie', en: 'Bolivia', ar: 'بوليفيا' }, 'BRA': { fr: 'Brésil', en: 'Brazil', ar: 'البرازيل' }, 'CAN': { fr: 'Canada', en: 'Canada', ar: 'كندا' }, 'CHL': { fr: 'Chili', en: 'Chile', ar: 'تشيلي' }, 'COL': { fr: 'Colombie', en: 'Colombia', ar: 'كولومبيا' }, 'CRI': { fr: 'Costa Rica', en: 'Costa Rica', ar: 'كوستاريكا' }, 'CUB': { fr: 'Cuba', en: 'Cuba', ar: 'كوبا' }, 'DMA': { fr: 'Dominique', en: 'Dominica', ar: 'دومينيكا' }, 'SLV': { fr: 'El Salvador', en: 'El Salvador', ar: 'السلفادور' }, 'ECU': { fr: 'Équateur', en: 'Ecuador', ar: 'الإكوادور' }, 'USA': { fr: 'États-Unis', en: 'United States', ar: 'الولايات المتحدة' }, 'GRD': { fr: 'Grenade', en: 'Grenada', ar: 'غرينادا' }, 'GTM': { fr: 'Guatemala', en: 'Guatemala', ar: 'غواتيمالا' }, 'GUY': { fr: 'Guyana', en: 'Guyana', ar: 'غيانا' }, 'HTI': { fr: 'Haïti', en: 'Haiti', ar: 'هايتي' }, 'HND': { fr: 'Honduras', en: 'Honduras', ar: 'هندوراس' }, 'JAM': { fr: 'Jamaïque', en: 'Jamaica', ar: 'جامايكا' }, 'MEX': { fr: 'Mexique', en: 'Mexico', ar: 'المكسيك' }, 'NIC': { fr: 'Nicaragua', en: 'Nicaragua', ar: 'نيكاراغوا' }, 'PAN': { fr: 'Panama', en: 'Panama', ar: 'بنما' }, 'PRY': { fr: 'Paraguay', en: 'Paraguay', ar: 'باراغواي' }, 'PER': { fr: 'Pérou', en: 'Peru', ar: 'بيرو' }, 'DOM': { fr: 'République dominicaine', en: 'Dominican Republic', ar: 'جمهورية الدومينيكان' }, 'KNA': { fr: 'Saint-Kitts-et-Nevis', en: 'Saint Kitts and Nevis', ar: 'سانت كيتس ونيفيس' }, 'VCT': { fr: 'Saint-Vincent-et-les-Grenadines', en: 'Saint Vincent and the Grenadines', ar: 'سانت فينسنت والغرينادين' }, 'LCA': { fr: 'Sainte-Lucie', en: 'Saint Lucia', ar: 'سانت لوسيا' }, 'SUR': { fr: 'Suriname', en: 'Suriname', ar: 'سورينام' }, 'TTO': { fr: 'Trinité-et-Tobago', en: 'Trinidad and Tobago', ar: 'ترينيداد وتوباغو' }, 'URY': { fr: 'Uruguay', en: 'Uruguay', ar: 'الأوروغواي' }, 'VEN': { fr: 'Venezuela', en: 'Venezuela', ar: 'فنزويلا' }, 'AUS': { fr: 'Australie', en: 'Australia', ar: 'أستراليا' }, 'FJI': { fr: 'Fidji', en: 'Fiji', ar: 'فيجي' }, 'COK': { fr: 'Îles Cook', en: 'Cook Islands', ar: 'جزر كوك' }, 'MHL': { fr: 'Îles Marshall', en: 'Marshall Islands', ar: 'جزر مارشال' }, 'SLB': { fr: 'Îles Salomon', en: 'Solomon Islands', ar: 'جزر سليمان' }, 'KIR': { fr: 'Kiribati', en: 'Kiribati', ar: 'كيريباتي' }, 'FSM': { fr: 'Micronésie', en: 'Micronesia', ar: 'ميكرونيزيا' }, 'NRU': { fr: 'Nauru', en: 'Nauru', ar: 'ناورو' }, 'NIU': { fr: 'Niue', en: 'Niue', ar: 'نيوي' }, 'NZL': { fr: 'Nouvelle-Zélande', en: 'New Zealand', ar: 'نيوزيلندا' }, 'PLW': { fr: 'Palaos', en: 'Palau', ar: 'بالاو' }, 'PNG': { fr: 'Papouasie-Nouvelle-Guinée', en: 'Papua New Guinea', ar: 'بابوا غينيا الجديدة' }, 'WSM': { fr: 'Samoa', en: 'Samoa', ar: 'ساموا' }, 'TON': { fr: 'Tonga', en: 'Tonga', ar: 'تونغا' }, 'TUV': { fr: 'Tuvalu', en: 'Tuvalu', ar: 'توفالو' }, 'VUT': { fr: 'Vanuatu', en: 'Vanuatu', ar: 'فانواتو' }
+      };
+      const countrySets = { africa: ['ZAF', 'DZA', 'AGO', 'BEN', 'BWA', 'BFA', 'BDI', 'CMR', 'CPV', 'COM', 'COG', 'CIV', 'DJI', 'EGY', 'ERI', 'SWZ', 'ETH', 'GAB', 'GMB', 'GHA', 'GIN', 'GNB', 'GNQ', 'KEN', 'LSO', 'LBR', 'LBY', 'MDG', 'MWI', 'MLI', 'MAR', 'MUS', 'MRT', 'MOZ', 'NAM', 'NER', 'NGA', 'UGA', 'CAF', 'COD', 'RWA', 'STP', 'SEN', 'SYC', 'SLE', 'SOM', 'SDN', 'SSD', 'TZA', 'TCD', 'TGO', 'TUN', 'ZMB', 'ZWE'], asia: ['AFG', 'SAU', 'ARM', 'AZE', 'BHR', 'BGD', 'BTN', 'MMR', 'BRN', 'KHM', 'CHN', 'CYP', 'PRK', 'KOR', 'ARE', 'GEO', 'IND', 'IDN', 'IRQ', 'IRN', 'JPN', 'JOR', 'KAZ', 'KGZ', 'KWT', 'LAO', 'LBN', 'MYS', 'MDV', 'MNG', 'NPL', 'OMN', 'UZB', 'PAK', 'PSE', 'PHL', 'QAT', 'SGP', 'LKA', 'SYR', 'TJK', 'THA', 'TLS', 'TKM', 'TUR', 'VNM', 'YEM'], europe: ['ALB', 'DEU', 'AND', 'AUT', 'BEL', 'BLR', 'BIH', 'BGR', 'HRV', 'DNK', 'ESP', 'EST', 'FIN', 'FRA', 'GRC', 'HUN', 'IRL', 'ISL', 'ITA', 'LVA', 'LIE', 'LTU', 'LUX', 'MKD', 'MLT', 'MDA', 'MCO', 'MNE', 'NOR', 'NLD', 'POL', 'PRT', 'ROU', 'GBR', 'RUS', 'SMR', 'SRB', 'SVK', 'SVN', 'SWE', 'CHE', 'CZE', 'UKR', 'VAT'], america: ['ATG', 'ARG', 'BHS', 'BRB', 'BLZ', 'BOL', 'BRA', 'CAN', 'CHL', 'COL', 'CRI', 'CUB', 'DMA', 'SLV', 'ECU', 'USA', 'GRD', 'GTM', 'GUY', 'HTI', 'HND', 'JAM', 'MEX', 'NIC', 'PAN', 'PRY', 'PER', 'DOM', 'KNA', 'VCT', 'LCA', 'SUR', 'TTO', 'URY', 'VEN'], oceania: ['AUS', 'FJI', 'COK', 'MHL', 'SLB', 'KIR', 'FSM', 'NRU', 'NIU', 'NZL', 'PLW', 'PNG', 'WSM', 'TON', 'TUV', 'VUT'], arab: ['DZA', 'COM', 'DJI', 'EGY', 'LBY', 'MAR', 'MRT', 'SOM', 'SDN', 'TUN', 'SAU', 'BHR', 'ARE', 'IRQ', 'JOR', 'KWT', 'LBN', 'OMN', 'PSE', 'QAT', 'SYR', 'YEM'], muslim: ['AFG', 'SAU', 'AZE', 'BHR', 'BGD', 'BRN', 'ARE', 'IDN', 'IRQ', 'IRN', 'JOR', 'KAZ', 'KGZ', 'KWT', 'LBN', 'MYS', 'MDV', 'OMN', 'UZB', 'PAK', 'PSE', 'QAT', 'SYR', 'TJK', 'TKM', 'TUR', 'YEM', 'DZA', 'BFA', 'COM', 'DJI', 'EGY', 'GMB', 'GIN', 'LBY', 'MLI', 'MAR', 'MRT', 'NER', 'NGA', 'SEN', 'SLE', 'SOM', 'SDN', 'TCD', 'TUN', 'ALB', 'BIH', 'KOS'], world: ['ZAF', 'DZA', 'AGO', 'BEN', 'BWA', 'BFA', 'BDI', 'CMR', 'CPV', 'COM', 'COG', 'CIV', 'DJI', 'EGY', 'ERI', 'SWZ', 'ETH', 'GAB', 'GMB', 'GHA', 'GIN', 'GNB', 'GNQ', 'KEN', 'LSO', 'LBR', 'LBY', 'MDG', 'MWI', 'MLI', 'MAR', 'MUS', 'MRT', 'MOZ', 'NAM', 'NER', 'NGA', 'UGA', 'CAF', 'COD', 'RWA', 'STP', 'SEN', 'SYC', 'SLE', 'SOM', 'SDN', 'SSD', 'TZA', 'TCD', 'TGO', 'TUN', 'ZMB', 'ZWE', 'AFG', 'SAU', 'ARM', 'AZE', 'BHR', 'BGD', 'BTN', 'MMR', 'BRN', 'KHM', 'CHN', 'CYP', 'PRK', 'KOR', 'ARE', 'GEO', 'IND', 'IDN', 'IRQ', 'IRN', 'JPN', 'JOR', 'KAZ', 'KGZ', 'KWT', 'LAO', 'LBN', 'MYS', 'MDV', 'MNG', 'NPL', 'OMN', 'UZB', 'PAK', 'PSE', 'PHL', 'QAT', 'SGP', 'LKA', 'SYR', 'TJK', 'THA', 'TLS', 'TKM', 'TUR', 'VNM', 'YEM', 'ALB', 'DEU', 'AND', 'AUT', 'BEL', 'BLR', 'BIH', 'BGR', 'HRV', 'DNK', 'ESP', 'EST', 'FIN', 'FRA', 'GRC', 'HUN', 'IRL', 'ISL', 'ITA', 'LVA', 'LIE', 'LTU', 'LUX', 'MKD', 'MLT', 'MDA', 'MCO', 'MNE', 'NOR', 'NLD', 'POL', 'PRT', 'ROU', 'GBR', 'RUS', 'SMR', 'SRB', 'SVK', 'SVN', 'SWE', 'CHE', 'CZE', 'UKR', 'VAT', 'ATG', 'ARG', 'BHS', 'BRB', 'BLZ', 'BOL', 'BRA', 'CAN', 'CHL', 'COL', 'CRI', 'CUB', 'DMA', 'SLV', 'ECU', 'USA', 'GRD', 'GTM', 'GUY', 'HTI', 'HND', 'JAM', 'MEX', 'NIC', 'PAN', 'PRY', 'PER', 'DOM', 'KNA', 'VCT', 'LCA', 'SUR', 'TTO', 'URY', 'VEN', 'AUS', 'FJI', 'COK', 'MHL', 'SLB', 'KIR', 'FSM', 'NRU', 'NIU', 'NZL', 'PLW', 'PNG', 'WSM', 'TON', 'TUV', 'VUT', 'KOS'] };
+      let selectedSet = 'world';
+      let allowed = new Set(countrySets[selectedSet]);
+      let geoFeatures = [], timers = [];
+      const later = (f, ms) => { const id = setTimeout(() => { timers = timers.filter(x => x !== id); f() }, ms); timers.push(id) };
+      let lang = 'fr', features = [], byCode = new Map(), geoNames = new Map(), remaining = [], current = null, attempts = 3, score = 0, done = 0, locked = false, started = false;
+      const $ = id => document.getElementById(id), t = (k, v = {}) => Object.entries(v).reduce((s, [a, b]) => s.replaceAll('{' + a + '}', b), I18N[lang][k] || k);
+      const codeOf = f => {
+        const p = f.properties || {};
+        for (const key of ['ADM0_A3', 'ISO_A3', 'SOV_A3', 'GU_A3']) {
+          const value = String(p[key] || '').toUpperCase();
+          if (value && value !== '-99') return value === 'PSX' ? 'PSE' : value;
+        }
+        return '';
+      };
+      function countryName(code) { return names[code]?.[lang] || (lang === 'en' ? geoNames.get(code) : null) || names[code]?.fr || code }
+      function applyLanguage() {
+        document.documentElement.lang = lang; document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        const setLabel = lang === 'en' ? 'Choose countries' : lang === 'ar' ? 'اختر البلدان' : 'Choisir les pays';
+        $('countrySetLabel').textContent = setLabel; $('countrySet').setAttribute('aria-label', setLabel);
+        $('languageLabel').textContent = lang === 'en' ? 'Language' : lang === 'ar' ? 'اللغة' : 'Langue';
+        const map = { pageTitle: 'title', challengeLabel: 'challenge', findLabel: 'find', scoreLabel: 'score', targetLabel: 'target', instruction: 'instruction', progressLabel: 'progress', attemptLabel: 'attempts', mapTitle: 'map', mapSub: 'mapSub', legendToFind: 'toFind', legendFound: 'found', legendWrong: 'wrongLegend', legendMissed: 'missed' };
+        for (const [id, key] of Object.entries(map)) $(id).textContent = I18N[lang][key];
+        $('playBtn').textContent = started ? t('next') : t('play'); $('restartBtn').textContent = t('restart'); $('rules').textContent = t('rules'); $('mapCount').textContent = t('mapCount', { n: features.length }); $('europeMap').setAttribute('aria-label', t('map'));
+        if (current) { $('targetName').textContent = countryName(current); $('targetCode').textContent = current; } else $('targetName').textContent = t('press');
+        document.querySelectorAll('.country-label').forEach(el => { el.textContent = countryName(el.dataset.code) });
+        document.querySelectorAll('.country').forEach(el => el.setAttribute('aria-label', countryName(el.dataset.code)));
+        $('countrySet').querySelectorAll('option').forEach(o => { o.textContent = I18N[lang].sets[o.value] || o.textContent });
+        updateStats();
+      }
+      function status(msg, type = '') { $('status').textContent = msg; $('status').className = 'status' + (type ? ' ' + type : '') }
+      function updateStats() {
+        $('score').textContent = score; $('progressText').textContent = done + ' / ' + features.length; $('progressBar').style.width = (features.length ? done / features.length * 100 : 0) + '%';
+        $('attemptText').textContent = current ? t('attemptFmt', { n: attempts }) : '— / 3';
+        document.querySelectorAll('.try-dot').forEach((d, i) => d.classList.toggle('used', current ? i >= attempts : true));
+      }
+      function codeOfFeature(f) { let c = codeOf(f); if (c === '-99') c = ''; return c }
+      function randomQuestion() {
+        if (!remaining.length) { finish(); return }
+        const idx = Math.floor(Math.random() * remaining.length); current = remaining.splice(idx, 1)[0]; attempts = 3; locked = false;
+        $('targetCode').textContent = current; $('targetName').textContent = countryName(current); $('playBtn').textContent = t('next'); $('restartBtn').classList.remove('d-none');
+        updateStats(); status(t('instruction'));
+      }
+      function finish() { current = null; locked = true; $('targetCode').textContent = '✓'; $('targetName').textContent = t('complete'); $('instruction').textContent = t('final', { score, total: features.length }); $('playBtn').textContent = t('again'); $('playBtn').dataset.finished = '1'; status(t('final', { score, total: features.length }), 'good'); updateStats() }
+      function start() { if ($('playBtn').dataset.finished === '1') { reset(); return } if (!started) { started = true; $('playBtn').textContent = t('next') } randomQuestion() }
+      function reset() {
+        timers.forEach(clearTimeout); timers = [];
+        score = 0; done = 0; attempts = 3; locked = false; started = false; current = null; remaining = features.map(f => codeOfFeature(f)).filter(c => c && byCode.has(c));
+        document.querySelectorAll('.country').forEach(p => p.classList.remove('found', 'missed', 'wrong')); document.querySelectorAll('.country-label').forEach(el => el.remove());
+        $('targetCode').textContent = '—'; $('targetName').textContent = t('press'); $('instruction').textContent = t('instruction'); $('playBtn').dataset.finished = ''; $('playBtn').textContent = t('play'); $('restartBtn').classList.add('d-none'); status(t('welcome')); updateStats();
+      }
+      function showCountryLabel(code, path) {
+        const layer = $('mapLayer'); const old = layer.querySelector('.country-label[data-code="' + code + '"]'); if (old) old.remove();
+        const b = path.getBBox(); const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        label.setAttribute('class', 'country-label'); label.setAttribute('data-code', code); label.setAttribute('x', b.x + b.width / 2); label.setAttribute('y', b.y + b.height / 2);
+        const name = countryName(code); label.textContent = name;
+        const size = Math.max(8, Math.min(13, b.width / Math.max(4, name.length) * 1.55)); label.setAttribute('font-size', size);
+        layer.appendChild(label);
+      }
+      function clicked(code, path) {
+        if (!started || !current || locked) return;
+        if (path.classList.contains('found') || path.classList.contains('missed')) { status(t('already')); return }
+        if (code === current) {
+          path.classList.add('found'); showCountryLabel(code, path); score++; done++; locked = true; status(t('correct'), 'good'); updateStats();
+          later(() => { if (done === features.length) finish(); else randomQuestion() }, 850);
+        } else {
+          attempts--; path.classList.add('wrong'); status(attempts ? t('remaining', { n: attempts }) : t('failed'), 'bad'); updateStats();
+          setTimeout(() => path.classList.remove('wrong'), 1500);
+          if (attempts === 0) { const target = byCode.get(current); if (target) { target.classList.add('missed'); } done++; locked = true; updateStats(); later(() => { if (done === features.length) finish(); else randomQuestion() }, 1400) }
+        }
+      }
+      let base = { x: 0, y: 0, w: 1000, h: 720 }, view = { ...base }, drag = null;
+      function setView() { const svg = $('europeMap'); svg.setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.h}`) }
+      function zoom(f, cx = view.x + view.w / 2, cy = view.y + view.h / 2) { const nw = Math.max(base.w / 12, Math.min(base.w * 3, view.w * f)), nh = nw * base.h / base.w; const rx = (cx - view.x) / view.w, ry = (cy - view.y) / view.h; view = { x: cx - rx * nw, y: cy - ry * nh, w: nw, h: nh }; setView() }
+      function setupZoom() {
+        const svg = $('europeMap'); $('zoomIn').onclick = () => zoom(.72); $('zoomOut').onclick = () => zoom(1.38); $('zoomReset').onclick = () => { view = { ...base }; setView() };
+        svg.addEventListener('wheel', e => { e.preventDefault(); const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * view.w + view.x, y = (e.clientY - r.top) / r.height * view.h + view.y; zoom(e.deltaY < 0 ? .82 : 1.22, x, y) }, { passive: false });
+        svg.addEventListener('pointerdown', e => { if (e.target.classList.contains('country')) return; drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y }; svg.classList.add('dragging'); svg.setPointerCapture(e.pointerId) });
+        svg.addEventListener('pointermove', e => { if (!drag) return; const r = svg.getBoundingClientRect(); view.x = drag.vx - (e.clientX - drag.x) / r.width * view.w; view.y = drag.vy - (e.clientY - drag.y) / r.height * view.h; setView() });
+        const end = () => { drag = null; svg.classList.remove('dragging') }; svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+      }
+      function coords(geom, cb) { function walk(v) { if (!Array.isArray(v)) return; if (typeof v[0] === 'number' && typeof v[1] === 'number') cb(v); else v.forEach(walk) } walk(geom.coordinates) }
+      // Cadrage de chaque liste : [lon min, lon max, lat min, lat max]
+      const setViews = { world: [-180, 180, -57, 84], africa: [-20, 52, -36, 38], asia: [25, 146, -11, 56], europe: [-26, 64, 34, 72], america: [-170, -34, -56, 76], oceania: [110, 183, -48, -1], arab: [-18, 61, -4, 38], muslim: [-19, 142, -11, 56] };
+      // Pour ces listes, les continents concernés sont tracés en fond (sans frontières, non cliquables)
+      const bgContinents = { arab: ['Africa', 'Asia'], muslim: ['Africa', 'Asia', 'Europe'] };
+      function drawMap() {
+        const svg = $('europeMap'), layer = $('mapLayer'), bg = $('bgLayer'), W = 1000, H = 720;
+        const selected = geoFeatures.filter(f => allowed.has(codeOfFeature(f)));
+        if (!selected.length) throw Error('No countries found for this selection');
+        const v = setViews[selectedSet] || setViews.world;
+        const merc = lat => Math.log(Math.tan(Math.PI / 4 + Math.max(-85, Math.min(85, lat)) * Math.PI / 360));
+        const bx0 = v[0] * Math.PI / 180, bx1 = v[1] * Math.PI / 180, by0 = merc(v[2]), by1 = merc(v[3]);
+        const scale = Math.min((W - 35) / (bx1 - bx0), (H - 35) / (by1 - by0));
+        const ox = (W - (bx1 - bx0) * scale) / 2, oy = (H - (by1 - by0) * scale) / 2;   // centre la zone de la liste dans l'affichage
+        const wrap = lon => (selectedSet === 'oceania' && lon < -100) ? lon + 360 : lon; // Fidji & co. à cheval sur la ligne de changement de date
+        const project = c => [ox + (wrap(c[0]) * Math.PI / 180 - bx0) * scale, H - (oy + (merc(c[1]) - by0) * scale)];
+        function keepPoly(f, poly) { // écarte les territoires lointains (ex. Guyane française, extrême-est russe) pour l'Europe
+          if (f.properties && f.properties.CONTINENT === 'Europe') { let maxLat = -90, minLon = 180; poly[0].forEach(c => { if (c[1] > maxLat) maxLat = c[1]; if (c[0] < minLon) minLon = c[0] }); return maxLat >= 30 && minLon > -100 }
+          return true;
+        }
+        function pathFor(f) {
+          const g = f.geometry, out = []; function ring(a) { const p = a.map(project); if (p.length < 3) return; out.push('M' + p.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join('L') + 'Z') }
+          function poly(p) { if (keepPoly(f, p)) p.forEach(ring) } if (g.type === 'Polygon') poly(g.coordinates); else if (g.type === 'MultiPolygon') g.coordinates.forEach(poly); return out.join('');
+        }
+        layer.innerHTML = ''; bg.innerHTML = ''; byCode.clear();
+        const ns = 'http://www.w3.org/2000/svg';
+        const conts = bgContinents[selectedSet];
+        if (conts) {
+          geoFeatures.forEach(f => {
+            if (allowed.has(codeOfFeature(f)) || !conts.includes(f.properties && f.properties.CONTINENT)) return;
+            const d = pathFor(f); if (!d) return;
+            const p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); p.setAttribute('class', 'bg-country'); p.setAttribute('fill-rule', 'evenodd'); bg.appendChild(p);
+          });
+        }
+        selected.forEach(f => {
+          const code = codeOfFeature(f); if (!code || byCode.has(code)) return;
+          const d = pathFor(f); if (!d) return;
+          const p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); p.setAttribute('class', 'country'); p.setAttribute('data-code', code); p.setAttribute('fill-rule', 'evenodd'); p.setAttribute('aria-label', countryName(code));
+          p.addEventListener('click', () => clicked(code, p));
+          p.addEventListener('pointerenter', () => { const label = layer.querySelector('.country-label[data-code="' + code + '"]'); if (label) label.style.opacity = '0' });
+          p.addEventListener('pointerleave', () => { const label = layer.querySelector('.country-label[data-code="' + code + '"]'); if (label) label.style.opacity = '1' });
+          layer.appendChild(p); byCode.set(code, p);
+        });
+        features = selected.filter(f => byCode.has(codeOfFeature(f)));
+        if (!features.length) throw Error('No countries found for this selection');
+        svg.style.display = 'block'; $('loading').style.display = 'none'; $('mapCount').textContent = t('mapCount', { n: features.length });
+      }
+      async function init() {
+        try {
+          const res = await fetch(GEO_URL); if (!res.ok) throw Error('HTTP ' + res.status); const geo = await res.json();
+          // Palestine = territoire complet (anciens polygones « Israël » + « Cisjordanie » + Gaza) : on remplace les deux polygones d'origine par un contour unique.
+          geoFeatures = geo.features.filter(f => f.geometry && !['ISR', 'PSE'].includes(codeOfFeature(f)));
+          geoFeatures.push({ type: 'Feature', properties: { ADM0_A3: 'PSE', NAME: 'Palestine', CONTINENT: 'Asia' }, geometry: { type: 'MultiPolygon', coordinates: PALESTINE_FULL } });
+          $('countrySet').value = selectedSet;
+          drawMap(); reset(); applyLanguage(); setupZoom();
+          $('countrySet').addEventListener('change', e => {
+            const next = e.target.value;
+            const apply = () => { selectedSet = next; allowed = new Set(countrySets[next]); view = { ...base }; setView(); drawMap(); reset(); applyLanguage(); };
+            if (gameInProgress()) askConfirm('Set', apply, () => { $('countrySet').value = selectedSet }); else apply();
+          });
+        } catch (e) { console.error(e); $('loading').textContent = I18N[lang].mapError }
+      }
+      const gameInProgress = () => started && $('playBtn').dataset.finished !== '1';
+      let pendingYes = null, pendingNo = null;
+      function askConfirm(kind, onYes, onNo) {
+        pendingYes = onYes; pendingNo = onNo || null;
+        $('confirmTitle').textContent = t('c' + kind + 'Title'); $('confirmText').textContent = t('c' + kind + 'Text'); $('confirmYes').textContent = t('c' + kind + 'Yes'); $('confirmNo').textContent = t('cNo');
+        const o = $('confirmOverlay'); o.classList.add('open'); o.setAttribute('aria-hidden', 'false'); $('confirmNo').focus();
+      }
+      function closeConfirm(yes) {
+        const o = $('confirmOverlay'); if (!o.classList.contains('open')) return;
+        o.classList.remove('open'); o.setAttribute('aria-hidden', 'true');
+        const fn = yes ? pendingYes : pendingNo; pendingYes = pendingNo = null; if (fn) fn();
+        if (!yes && !$('restartBtn').classList.contains('d-none')) $('restartBtn').focus();
+      }
+      $('confirmYes').addEventListener('click', () => closeConfirm(true));
+      $('confirmNo').addEventListener('click', () => closeConfirm(false));
+      $('confirmOverlay').addEventListener('click', e => { if (e.target === $('confirmOverlay')) closeConfirm(false) });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeConfirm(false) });
+      $('playBtn').addEventListener('click', start);
+      $('restartBtn').addEventListener('click', () => { if (gameInProgress()) askConfirm('Restart', reset); else reset() });
+      $('language').addEventListener('change', e => { lang = e.target.value; applyLanguage(); if (!started) status(t('welcome')) });
+      init();
+    })();
+  </script>
+</body>
+
+</html>
