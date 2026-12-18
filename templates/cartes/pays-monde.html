@@ -324,22 +324,22 @@
       cursor: pointer
     }
 
-    .country.found+.country-dot {
+    .country-dot.found {
       fill: #35a66c;
       stroke: #17633d
     }
 
-    .country.missed+.country-dot {
+    .country-dot.missed {
       fill: #f2c45c;
       stroke: #9a6b0b
     }
 
-    .country.wrong+.country-dot {
+    .country-dot.wrong {
       fill: #e34d59;
       stroke: #982d37
     }
 
-    .country.selected+.country-dot {
+    .country-dot.selected {
       stroke: #0b2f1f;
       stroke-width: 3.2
     }
@@ -1576,7 +1576,7 @@
       <div class="header-copy">
         <div class="small text-uppercase fw-bold opacity-75">Jeu géographique</div>
         <h1 class="h3 fw-bold mb-0" id="pageTitle">Les pays du Monde</h1>
-        <div class="byline">Par Mohamed SMATI (via IA) · version 1 du 18/12/2026</div>
+        <div class="byline">Par Mohamed SMATI (via IA) · version 1 du 19/12/2026</div>
       </div>
       <div class="header-controls">
         <div class="header-field"><label for="countrySet" id="countrySetLabel">Choisir les pays</label><select id="countrySet" class="form-select">
@@ -1652,6 +1652,7 @@
             <div class="map-controls"><button id="zoomIn" title="Zoom +">+</button><button id="zoomOut" title="Zoom −">−</button><button id="zoomReset" title="Réinitialiser">⟲</button><button id="infoToggle" class="foot-btn" title="Sources et crédits" aria-label="Sources et crédits" aria-expanded="false" aria-controls="footerBox">▾</button></div><svg id="europeMap" viewBox="0 0 1000 720" role="img" aria-label="Carte interactive de l’Europe" style="display:none">
               <g id="bgLayer"></g>
               <g id="mapLayer"></g>
+              <g id="dotLayer"></g>
             </svg>
           </div>
           <div class="legend"><span><i class="swatch" style="background:#dce9df"></i><span id="legendToFind">À trouver</span></span><span><i class="swatch" style="background:#35a66c"></i><span id="legendFound">Trouvé</span></span><span><i class="swatch" style="background:#e34d59"></i><span id="legendWrong">Mauvais choix</span></span><span><i class="swatch" style="background:#f2c45c"></i><span id="legendMissed">Révélé après 3 erreurs</span></span></div>
@@ -1769,8 +1770,32 @@
         } else {
           attempts--; path.classList.add('wrong'); status(attempts ? t('remaining', { n: attempts }) : t('failed'), 'bad'); updateStats();
           setTimeout(() => path.classList.remove('wrong'), 1500);
-          if (attempts === 0) { const target = byCode.get(current); if (target) { target.classList.add('missed'); } done++; locked = true; updateStats(); later(() => { if (done === features.length) finish(); else randomQuestion() }, 1400) }
+          if (attempts === 0) { const target = byCode.get(current); if (target) { target.classList.add('missed'); revealOnMap(current); } done++; locked = true; updateStats(); later(() => { if (done === features.length) finish(); else randomQuestion() }, 1400) }
         }
+      }
+      let animId = 0, dotObs = null;
+      // Les repères (cercles) vivent dans une couche placée AU-DESSUS de tout le reste ; leur couleur suit celle du pays
+      function syncDots() {
+        document.querySelectorAll('#dotLayer .country-dot').forEach(d => {
+          const p = byCode.get(d.dataset.code); if (!p) return;
+          d.setAttribute('class', 'country-dot' + ['found', 'missed', 'wrong', 'selected'].filter(c => p.classList.contains(c)).map(c => ' ' + c).join(''));
+        });
+      }
+      // Pays révélé après 3 erreurs : si la carte n'est pas entièrement visible, on la recentre (animation) sur lui
+      function revealOnMap(code) {
+        const p = byCode.get(code); if (!p) return;
+        const whole = view.x <= base.x + 1 && view.y <= base.y + 1 && view.x + view.w >= base.x + base.w - 1 && view.y + view.h >= base.y + base.h - 1;
+        if (whole) return;
+        let cx, cy, bw = 0, bh = 0;
+        if (p.dataset.mx) { cx = +p.dataset.mx; cy = +p.dataset.my } else { const b = p.getBBox(); cx = b.x + b.width / 2; cy = b.y + b.height / 2; bw = b.width; bh = b.height }
+        let nw = view.w; const need = Math.max(bw / .8, bh / .8 * base.w / base.h); if (need > nw) nw = Math.min(base.w * 3, need);   // pays plus grand que la vue : on dézoome pour le voir en entier
+        const nh = nw * base.h / base.w, from = { ...view }, to = { x: cx - nw / 2, y: cy - nh / 2, w: nw, h: nh };
+        cancelAnimationFrame(animId); const t0 = performance.now(), D = 450;
+        (function step(now) {
+          const k = Math.min(1, ((now || performance.now()) - t0) / D), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+          view = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, w: from.w + (to.w - from.w) * e, h: from.h + (to.h - from.h) * e };
+          setView(); if (k < 1) animId = requestAnimationFrame(step);
+        })(t0);
       }
       let base = { x: 0, y: 0, w: 1000, h: 720 }, view = { ...base };
       function metrics(vw) { const r = $('europeMap').getBoundingClientRect(); const k = Math.min(r.width / vw.w, r.height / vw.h) || 1; return { r, s: k, ox: (r.width - vw.w * k) / 2, oy: (r.height - vw.h * k) / 2 } }
@@ -1778,7 +1803,7 @@
       function labelK() { return Math.max(1, Math.min(2.6, 9 / (10 * metrics(view).s))) }   // garde des noms lisibles à l'écran (petits écrans, dézoom)
       function setView() {
         $('europeMap').setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.h}`);
-        const sc = metrics(view).s, k = Math.max(1, Math.min(2.6, 9 / (10 * sc))), rU = (isApp() ? (window.innerWidth < 420 ? 5 : 6.5) : 7) / sc;   // taille des repères (en pixels écran constants)
+        const sc = metrics(view).s, k = Math.max(1, Math.min(2.6, 9 / (10 * sc))), rU = (isApp() ? (window.innerWidth < 420 ? 6.5 : 8) : 9) / sc;   // taille des repères (en pixels écran constants)
         document.querySelectorAll('.country-dot').forEach(d => d.setAttribute('r', rU.toFixed(2)));
         document.querySelectorAll('.country-label').forEach(l => { const fs = (+l.dataset.bs || 10) * k; l.setAttribute('font-size', fs); if (l.dataset.mx) { l.setAttribute('x', l.dataset.mx); l.setAttribute('y', (+l.dataset.my + rU + fs * .95).toFixed(1)) } });
       }
@@ -1794,6 +1819,7 @@
         const startPan = (x, y, moved) => { g = { t: 'pan', x, y, vx: view.x, vy: view.y, moved } };
         const startPinch = () => { const [a, b] = [...pts.values()]; g = { t: 'pinch', d: Math.hypot(a.x - b.x, a.y - b.y) || 1, w: view.w, anchor: clientToSvg((a.x + b.x) / 2, (a.y + b.y) / 2) }; svg.classList.add('dragging') };
         svg.addEventListener('pointerdown', e => {
+          cancelAnimationFrame(animId);
           if (e.pointerType === 'mouse' && e.button !== 0) return;
           pts.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
           if (pts.size === 1) startPan(e.clientX, e.clientY, false); else if (pts.size === 2) { startPinch(); suppressUntil = Date.now() + 400 }
@@ -1855,11 +1881,11 @@
       }
       function coords(geom, cb) { function walk(v) { if (!Array.isArray(v)) return; if (typeof v[0] === 'number' && typeof v[1] === 'number') cb(v); else v.forEach(walk) } walk(geom.coordinates) }
       // Cadrage de chaque liste : [lon min, lon max, lat min, lat max]
-      const setViews = { world: [-180, 180, -57, 84], africa: [-27, 60, -36, 38], asia: [25, 146, -11, 56], europe: [-32, 64, 34, 72], america: [-170, -34, -56, 76], oceania: [110, 206, -48, 12], arab: [-18, 61, -14, 38], muslim: [-19, 142, -14, 56] };
+      const setViews = { world: [-180, 180, -57, 84], africa: [-27, 60, -36, 38], asia: [25, 146, -11, 62], europe: [-32, 64, 34, 72], america: [-170, -34, -56, 76], oceania: [110, 206, -48, 12], arab: [-18, 61, -14, 38], muslim: [-19, 142, -14, 56] };
       // Pour ces listes, les continents concernés sont tracés en fond (sans frontières, non cliquables)
       const bgContinents = { arab: ['Africa', 'Asia'], muslim: ['Africa', 'Asia', 'Europe'] };
       // Pays transcontinentaux : la Russie est classée en Europe, mais sa partie asiatique doit aussi être tracée pour l'Asie
-      const bgCountries = { arab: ['RUS'], muslim: ['RUS'] };
+      const bgCountries = { asia: ['RUS'], arab: ['RUS'], muslim: ['RUS'] };
       // Territoires hors liste dont l'absence laisserait un « trou » au milieu de la carte
       const fillCountries = { world: ['KOS', 'SAH'], europe: ['KOS'], africa: ['SAH'] };
       let region = { x: 0, y: 0, w: 1000, h: 720 };
@@ -1898,7 +1924,8 @@
           pl.forEach(p => { const e = ext(p), sz = Math.max(e.maxLon - e.minLon, e.maxLat - e.minLat); if (sz > best) { best = sz; bb = e } });
           return best < .7 ? project([(bb.minLon + bb.maxLon) / 2, (bb.minLat + bb.maxLat) / 2]) : null;
         }
-        layer.innerHTML = ''; bg.innerHTML = ''; byCode.clear();
+        cancelAnimationFrame(animId); layer.innerHTML = ''; bg.innerHTML = ''; $('dotLayer').innerHTML = ''; byCode.clear();
+        if (!dotObs) { dotObs = new MutationObserver(syncDots); dotObs.observe(layer, { subtree: true, attributes: true, attributeFilter: ['class'] }) }
         const ns = 'http://www.w3.org/2000/svg';
         const addBg = d => { if (!d) return; const q = document.createElementNS(ns, 'path'); q.setAttribute('d', d); q.setAttribute('class', 'bg-country'); q.setAttribute('fill-rule', 'evenodd'); bg.appendChild(q) };
         const conts = bgContinents[selectedSet] || [], extraBg = (bgCountries[selectedSet] || []).concat(fillCountries[selectedSet] || []);
@@ -1922,7 +1949,7 @@
           if (mc) { // le repère suit l'état du pays grâce au sélecteur CSS « .country.found + .country-dot »
             const dot = document.createElementNS(ns, 'circle'); dot.setAttribute('class', 'country-dot'); dot.setAttribute('cx', mc[0].toFixed(1)); dot.setAttribute('cy', mc[1].toFixed(1)); dot.setAttribute('r', 8);
             dot.setAttribute('data-code', code); dot.setAttribute('aria-label', countryName(code)); dot.addEventListener('click', () => clicked(code, p));
-            p.dataset.mx = mc[0].toFixed(1); p.dataset.my = mc[1].toFixed(1); layer.appendChild(dot);
+            p.dataset.mx = mc[0].toFixed(1); p.dataset.my = mc[1].toFixed(1); $('dotLayer').appendChild(dot);
           }
         });
         features = selected.filter(f => byCode.has(codeOfFeature(f)));
