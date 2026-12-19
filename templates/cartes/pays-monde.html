@@ -1567,6 +1567,24 @@
         left: 282px
       }
     }
+
+    /* ===== PC : la hauteur de la carte ne dépend plus de la colonne de gauche (qui change de taille pendant le jeu) ===== */
+    @media (min-width:992px) and (min-height:521px) {
+      html {
+        overflow-y: scroll
+      }
+
+      .map-col {
+        align-self: flex-start;
+        position: sticky;
+        top: 12px
+      }
+
+      .map-panel {
+        height: max(640px, calc(100vh - 150px));
+        min-height: 0
+      }
+    }
   </style>
 </head>
 
@@ -1576,7 +1594,7 @@
       <div class="header-copy">
         <div class="small text-uppercase fw-bold opacity-75">Jeu géographique</div>
         <h1 class="h3 fw-bold mb-0" id="pageTitle">Les pays du Monde</h1>
-        <div class="byline">Par Mohamed SMATI (via IA) · version 1 du 19/12/2026</div>
+        <div class="byline">Par Mohamed SMATI (via IA) · version 1 du 18/12/2026</div>
       </div>
       <div class="header-controls">
         <div class="header-field"><label for="countrySet" id="countrySetLabel">Choisir les pays</label><select id="countrySet" class="form-select">
@@ -1838,7 +1856,8 @@
           try { svg.releasePointerCapture(e.pointerId) } catch (_) { }
         };
         svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
-        if ('ResizeObserver' in window) new ResizeObserver(() => { const ratio = view.w / base.w, cx = view.x + view.w / 2, cy = view.y + view.h / 2; fitBase(); view.w = base.w * ratio; view.h = base.h * ratio; view.x = cx - view.w / 2; view.y = cy - view.h / 2; clampView(); setView() }).observe($('mapWrap'));
+        let lastW = 0, lastH = 0;
+        if ('ResizeObserver' in window) new ResizeObserver(entries => { const cr = entries[0].contentRect; if (Math.abs(cr.width - lastW) < 2 && Math.abs(cr.height - lastH) < 2) return; lastW = cr.width; lastH = cr.height; const ratio = view.w / base.w, cx = view.x + view.w / 2, cy = view.y + view.h / 2; fitBase(); view.w = base.w * ratio; view.h = base.h * ratio; view.x = cx - view.w / 2; view.y = cy - view.h / 2; clampView(); setView() }).observe($('mapWrap'));
       }
       // ===== Fiche du pays =====
       const LI = { fr: 0, en: 1, ar: 2 }, cap1 = x => x ? x.charAt(0).toUpperCase() + x.slice(1) : x;
