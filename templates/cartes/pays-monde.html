@@ -144,7 +144,7 @@
     .score-number {
       font-size: 1.8rem;
       font-weight: 800;
-      color: var(--green);
+      color: #8b4513;
       line-height: 1.1
     }
 
@@ -1585,6 +1585,9 @@
         min-height: 0
       }
     }
+    .country-label.missed-label {
+      fill: #7a3e00
+    }
   </style>
 </head>
 
@@ -1594,7 +1597,7 @@
       <div class="header-copy">
         <div class="small text-uppercase fw-bold opacity-75">Jeu géographique</div>
         <h1 class="h3 fw-bold mb-0" id="pageTitle">Les pays du Monde</h1>
-        <div class="byline">Par Mohamed SMATI (via IA) · version 1 du 18/12/2026</div>
+        <div class="byline">Par Mohamed SMATI (via IA) · version 1 du 20/12/2026</div>
       </div>
       <div class="header-controls">
         <div class="header-field"><label for="countrySet" id="countrySetLabel">Choisir les pays</label><select id="countrySet" class="form-select">
@@ -1667,7 +1670,7 @@
           </div>
           <div id="mapWrap">
             <div class="loading" id="loading">Chargement de la carte…</div>
-            <div class="map-controls"><button id="zoomIn" title="Zoom +">+</button><button id="zoomOut" title="Zoom −">−</button><button id="zoomReset" title="Réinitialiser">⟲</button><button id="infoToggle" class="foot-btn" title="Sources et crédits" aria-label="Sources et crédits" aria-expanded="false" aria-controls="footerBox">▾</button></div><svg id="europeMap" viewBox="0 0 1000 720" role="img" aria-label="Carte interactive de l’Europe" style="display:none">
+            <div class="map-controls"><button id="zoomIn" title="Zoom +">+</button><button id="zoomOut" title="Zoom −">−</button><button id="zoomReset" title="Réinitialiser">⟲</button><button type="button" id="soundBtn" aria-pressed="true">🔊</button><button id="infoToggle" class="foot-btn" title="Sources et crédits" aria-label="Sources et crédits" aria-expanded="false" aria-controls="footerBox">▾</button></div><svg id="europeMap" viewBox="0 0 1000 720" role="img" aria-label="Carte interactive de l’Europe" style="display:none">
               <g id="bgLayer"></g>
               <g id="mapLayer"></g>
               <g id="dotLayer"></g>
@@ -1769,10 +1772,36 @@
         document.querySelectorAll('.country').forEach(p => p.classList.remove('found', 'missed', 'wrong', 'selected')); document.querySelectorAll('.country-label').forEach(el => el.remove());
         $('targetCode').textContent = '—'; $('targetName').textContent = t('press'); $('instruction').textContent = t('instruction'); $('playBtn').dataset.finished = ''; $('playBtn').textContent = t('play'); $('restartBtn').classList.add('d-none'); status(t('welcome')); renderInfo(); updateStats();
       }
+      
+      // ===== Sons : bip aigu (bonne réponse) / bip grave (erreur) ; une icône (sans texte) permet de couper ou remettre le son =====
+      let audioCtx = null, soundOn = true; const SND = { fr: 'Activer / couper le son', en: 'Sound on / off', ar: 'تشغيل / كتم الصوت' };
+      try { soundOn = localStorage.getItem('geoSound') !== '0' } catch (e) { }
+      function beep(kind) {
+        if (!soundOn) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+          audioCtx = audioCtx || new AC(); if (audioCtx.state === 'suspended') audioCtx.resume();
+          const c = audioCtx, t0 = c.currentTime + .005, good = kind === 'ok';
+          const out = c.createGain(), lp = c.createBiquadFilter();
+          out.gain.value = .8; lp.type = 'lowpass'; lp.frequency.value = good ? 9000 : 1100; out.connect(lp); lp.connect(c.destination);
+          // une « note » = un oscillateur à attaque très courte et déclin exponentiel (évite les clics et le côté « bip d'alarme »)
+          const partial = (type, f0, f1, vol, dur) => {
+            const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t0);
+            if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+            g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .008); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+            o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + dur + .03);
+          };
+          if (good) { partial('sine', 1760, 1760, .30, .55); partial('sine', 3520, 3520, .10, .30); partial('sine', 5274, 5274, .04, .18); }   // aigu : « ding » cristallin (timbre de cloche)
+          else { partial('sine', 165, 105, .42, .38); partial('triangle', 330, 210, .14, .30); }                                                // grave : coup sourd descendant
+        } catch (e) { }
+      }
+      function updateSoundBtn() { const b = $('soundBtn'); b.textContent = soundOn ? '🔊' : '🔇'; b.setAttribute('aria-pressed', String(soundOn)); b.title = SND[lang] || SND.fr; b.setAttribute('aria-label', b.title) }
+      $('soundBtn').addEventListener('click', () => { soundOn = !soundOn; try { localStorage.setItem('geoSound', soundOn ? '1' : '0') } catch (e) { } updateSoundBtn(); if (soundOn) beep('ok') });
+      $('language').addEventListener('change', () => setTimeout(updateSoundBtn, 0)); updateSoundBtn();
       function showCountryLabel(code, path) {
         const layer = $('mapLayer'); const old = layer.querySelector('.country-label[data-code="' + code + '"]'); if (old) old.remove();
         const b = path.getBBox(); const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        label.setAttribute('class', 'country-label'); label.setAttribute('data-code', code); label.setAttribute('x', b.x + b.width / 2); label.setAttribute('y', b.y + b.height / 2);
+        label.setAttribute('class', 'country-label' + (path.classList.contains('missed') ? ' missed-label' : '')); label.setAttribute('data-code', code); label.setAttribute('x', b.x + b.width / 2); label.setAttribute('y', b.y + b.height / 2);
         if (path.dataset.mx) { label.dataset.mx = path.dataset.mx; label.dataset.my = path.dataset.my }
         const name = countryName(code); label.textContent = name;
         const size = Math.max(8, Math.min(13, b.width / Math.max(4, name.length) * 1.55)); label.dataset.bs = size; label.setAttribute('font-size', size * labelK());
@@ -1783,12 +1812,12 @@
         if (path.classList.contains('found') || path.classList.contains('missed')) { showInfo(code); return }
         if (!started || !current || locked) return;
         if (code === current) {
-          path.classList.add('found'); showCountryLabel(code, path); showInfo(code, true); score++; done++; locked = true; status(t('correct'), 'good'); updateStats();
+          beep('ok'); path.classList.add('found'); showCountryLabel(code, path); showInfo(code, true); score++; done++; locked = true; status(t('correct'), 'good'); updateStats();
           later(() => { if (done === features.length) finish(); else randomQuestion() }, 850);
         } else {
-          attempts--; path.classList.add('wrong'); status(attempts ? t('remaining', { n: attempts }) : t('failed'), 'bad'); updateStats();
+          attempts--; beep('bad'); path.classList.add('wrong'); status(attempts ? t('remaining', { n: attempts }) : t('failed'), 'bad'); updateStats();
           setTimeout(() => path.classList.remove('wrong'), 1500);
-          if (attempts === 0) { const target = byCode.get(current); if (target) { target.classList.add('missed'); revealOnMap(current); } done++; locked = true; updateStats(); later(() => { if (done === features.length) finish(); else randomQuestion() }, 1400) }
+          if (attempts === 0) { const target = byCode.get(current); if (target) { target.classList.add('missed'); showCountryLabel(current, target); revealOnMap(current); } done++; locked = true; updateStats(); later(() => { if (done === features.length) finish(); else randomQuestion() }, 1400) }
         }
       }
       let animId = 0, dotObs = null;
