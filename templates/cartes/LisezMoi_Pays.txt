@@ -13,10 +13,18 @@ Remarques:
 * Kosovo a été rajouté malgré qu'il n'est pas reconnu par tous.
 - Possibilité de jouer les pays ou les capitales.
 - Trois langues d'affichage : arabe, français et anglais.
-- Une fiche d'informations pour chaque pays trouvé : drapeau, capitale, superficie, population, monnaie, langues, religions, régime politique et indicatif téléphonique.
+- Une fiche d'informations est affichée pour chaque pays trouvé : drapeau, capitale, superficie, population, monnaie, langues, religions, régime politique et indicatif téléphonique.
+On peut cliquer sur un pays pour afficher ses informations, même s'il a été trouvé bien avant.
 - Une carte facile à explorer : zoom, déplacement, et noms des pays que l'on peut afficher ou masquer.
 - Pour tous les écrans : ordinateur, tablette et smartphone.
 - Possibilité de partager/enregistrer le résultat du jeu sur simple clic d'un bouton.
 
 Un jeu éducatif et gratuit, pour apprendre en s'amusant.
+
+
+Voici le lien du jeu:
+https://smatimed.pythonanywhere.com/pays
+
+
+Voici des captures d'écran qui expliquent brièvement comment l'utiliser.
 
