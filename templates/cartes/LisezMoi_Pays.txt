@@ -1,0 +1,17 @@
+Jeu des pays du Monde
+=====================
+
+Testez votre géographie en retrouvant les pays sur une carte interactive. Un pays s'affiche, à vous de le cliquer : vous avez trois essais par pays, et la solution est révélée après trois erreurs.
+
+- 197 pays, à choisir par liste : Monde, Afrique, Asie, Europe, Amérique, Océanie, Pays arabes ou Pays musulmans.
+Remarques:
+* Israël a été enlevée de la liste des pays
+* Kosovo a été rajouté malgré qu'il n'est pas reconnu par tous.
+- Possibilité de jouer les pays ou les capitales.
+- Trois langues : français, anglais et arabe.
+- Une fiche d'informations pour chaque pays trouvé : drapeau, capitale, superficie, population, monnaie, langues, religions, régime politique et indicatif téléphonique.
+- Une carte facile à explorer : zoom, déplacement, et noms des pays que l'on peut afficher ou masquer.
+- Pour tous les écrans : ordinateur, tablette et smartphone.
+- Possibilité de partager/enregistrer le résultat du jeu sur simple clic d'un bouton.
+
+Un jeu éducatif et gratuit, pour apprendre en s'amusant.
