@@ -144,7 +144,7 @@
     .score-number {
       font-size: 1.8rem;
       font-weight: 800;
-      color: var(--green);
+      color: #8b4513;
       line-height: 1.1
     }
 
@@ -311,11 +311,6 @@
       stroke: #982d37
     }
 
-    .country.selected {
-      stroke: #0b2f1f;
-      stroke-width: 2.4
-    }
-
     .country-dot {
       fill: #dce9df;
       stroke: #4f6f5d;
@@ -337,11 +332,6 @@
     .country-dot.wrong {
       fill: #e34d59;
       stroke: #982d37
-    }
-
-    .country-dot.selected {
-      stroke: #0b2f1f;
-      stroke-width: 3.2
     }
 
     .map-controls .foot-btn {
@@ -1585,6 +1575,78 @@
         min-height: 0
       }
     }
+    .country-label.missed-label {
+      fill: #7a3e00
+    }
+
+    /* ===== Boutons de fin de partie côte à côte sur petit écran ===== */
+    @media (max-width:991.98px),(max-height:520px) and (orientation:landscape) {
+      .actions {
+        display: flex;
+        gap: 8px
+      }
+
+      .actions .btn {
+        flex: 1 1 0;
+        width: auto !important;
+        margin: 0 !important
+      }
+    }
+
+    /* ===== Chronomètre ===== */
+    .timer {
+      font-size: .74rem;
+      font-weight: 700;
+      color: #5b7568;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap
+    }
+
+    @media (max-width:420px) {
+      .timer {
+        font-size: .62rem;
+        margin-top: 0
+      }
+    }
+
+    /* ===== Options de jeu regroupées dans l'en-tête ===== */
+    .header-toggles {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    @media (max-width:991.98px),(max-height:520px) and (orientation:landscape) {
+      .header-toggles {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px
+      }
+    }
+
+    @media (max-height:520px) and (orientation:landscape) {
+      .header-toggles {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px
+      }
+    }
+
+    /* ===== Étiquettes en mode capitales : capitale en gras, pays dessous ===== */
+    .cap-main {
+      font-weight: 800
+    }
+
+    .cap-sub {
+      font-size: .78em;
+      font-weight: 600;
+      fill: #35594a
+    }
+
+    .missed-label .cap-sub {
+      fill: #7a3e00
+    }
   </style>
 </head>
 
@@ -1594,7 +1656,7 @@
       <div class="header-copy">
         <div class="small text-uppercase fw-bold opacity-75">Jeu géographique</div>
         <h1 class="h3 fw-bold mb-0" id="pageTitle">Les pays du Monde</h1>
-        <div class="byline">Par Mohamed SMATI (via IA) · version 1 du 18/12/2026</div>
+        <div class="byline">Par Mohamed SMATI (via IA) · version 1 du 21/12/2026</div>
       </div>
       <div class="header-controls">
         <div class="header-field"><label for="countrySet" id="countrySetLabel">Choisir les pays</label><select id="countrySet" class="form-select">
@@ -1612,7 +1674,10 @@
             <option value="en">English</option>
             <option value="ar">العربية</option>
           </select></div>
-        <label class="names-toggle" for="showNames"><input type="checkbox" id="showNames" checked><span id="showNamesLabel">Afficher les noms</span></label>
+        <div class="header-toggles">
+          <label class="names-toggle" for="showNames"><input type="checkbox" id="showNames" checked><span id="showNamesLabel">Afficher les noms</span></label>
+          <label class="names-toggle" for="capsMode"><input type="checkbox" id="capsMode"><span id="capsLabel">Jouer les capitales</span></label>
+        </div>
       </div>
     </div>
   </header>
@@ -1627,6 +1692,7 @@
           <div class="score-card text-center">
             <div class="score-number" id="score">0</div>
             <div class="score-label" id="scoreLabel">Score</div>
+            <div class="timer" id="timer">⏱ 00:00</div>
           </div>
           <div class="target-box text-center">
             <div class="target-label small text-secondary fw-semibold mb-2" id="targetLabel">Pays à trouver</div>
@@ -1636,6 +1702,7 @@
           </div>
           <div class="actions"><button id="playBtn" class="btn btn-play w-100">▶ Jouer</button>
             <button id="restartBtn" class="btn btn-soft w-100 mt-2 d-none">↻ Recommencer</button>
+            <button id="shareBtn" class="btn btn-soft w-100 mt-2 d-none">📤 Partager</button>
           </div>
           <div class="progress-block">
             <div class="stat-line"><span id="progressLabel">Progression</span><strong id="progressText">0 / 0</strong></div>
@@ -1667,7 +1734,7 @@
           </div>
           <div id="mapWrap">
             <div class="loading" id="loading">Chargement de la carte…</div>
-            <div class="map-controls"><button id="zoomIn" title="Zoom +">+</button><button id="zoomOut" title="Zoom −">−</button><button id="zoomReset" title="Réinitialiser">⟲</button><button id="infoToggle" class="foot-btn" title="Sources et crédits" aria-label="Sources et crédits" aria-expanded="false" aria-controls="footerBox">▾</button></div><svg id="europeMap" viewBox="0 0 1000 720" role="img" aria-label="Carte interactive de l’Europe" style="display:none">
+            <div class="map-controls"><button id="zoomIn" title="Zoom +">+</button><button id="zoomOut" title="Zoom −">−</button><button id="zoomReset" title="Réinitialiser">⟲</button><button type="button" id="soundBtn" aria-pressed="true">🔊</button><button id="infoToggle" class="foot-btn" title="Sources et crédits" aria-label="Sources et crédits" aria-expanded="false" aria-controls="footerBox">▾</button></div><svg id="europeMap" viewBox="0 0 1000 720" role="img" aria-label="Carte interactive de l’Europe" style="display:none">
               <g id="bgLayer"></g>
               <g id="mapLayer"></g>
               <g id="dotLayer"></g>
@@ -1718,7 +1785,7 @@
       const CUR_N = { "AED": ["dirham des Émirats arabes unis", "UAE dirham", "درهم إماراتي"], "AFN": ["afghani", "Afghan afghani", "أفغاني"], "ALL": ["lek albanais", "Albanian lek", "ليك ألباني"], "AMD": ["dram arménien", "Armenian dram", "درام أرميني"], "AOA": ["kwanza angolais", "Angolan kwanza", "كوانزا أنغولي"], "ARS": ["peso argentin", "Argentine peso", "بيزو أرجنتيني"], "AUD": ["dollar australien", "Australian dollar", "دولار أسترالي"], "AZN": ["manat azerbaïdjanais", "Azerbaijani manat", "مانات أذربيجاني"], "BAM": ["mark convertible bosnien", "Bosnia-Herzegovina convertible mark", "مارك قابل للتحويل"], "BBD": ["dollar barbadien", "Barbadian dollar", "دولار بربادوسي"], "BDT": ["taka bangladais", "Bangladeshi taka", "تاكا بنغلاديشي"], "BHD": ["dinar bahreïni", "Bahraini dinar", "دينار بحريني"], "BIF": ["franc burundais", "Burundian franc", "فرنك بوروندي"], "BND": ["dollar de Brunei", "Brunei dollar", "دولار بروناي"], "BOB": ["boliviano", "Bolivian boliviano", "بوليفيانو بوليفي"], "BRL": ["réal brésilien", "Brazilian real", "ريال برازيلي"], "BSD": ["dollar bahaméen", "Bahamian dollar", "دولار بهامي"], "BTN": ["ngultrum bhoutanais", "Bhutanese ngultrum", "نغولترم بوتاني"], "BWP": ["pula botswanais", "Botswana pula", "بولا بوتسواني"], "BYN": ["rouble biélorusse", "Belarusian ruble", "روبل بيلاروسي"], "BZD": ["dollar bélizéen", "Belize dollar", "دولار بليزي"], "CAD": ["dollar canadien", "Canadian dollar", "دولار كندي"], "CDF": ["franc congolais", "Congolese franc", "فرنك كونغولي"], "CHF": ["franc suisse", "Swiss franc", "فرنك سويسري"], "CLP": ["peso chilien", "Chilean peso", "بيزو تشيلي"], "CNY": ["yuan renminbi", "Chinese yuan (renminbi)", "يوان صيني"], "COP": ["peso colombien", "Colombian peso", "بيزو كولومبي"], "CRC": ["colón costaricien", "Costa Rican colón", "كولون كوستاريكي"], "CUP": ["peso cubain", "Cuban peso", "بيزو كوبي"], "CVE": ["escudo cap-verdien", "Cape Verdean escudo", "إسكودو الرأس الأخضر"], "CZK": ["couronne tchèque", "Czech koruna", "كورونا تشيكية"], "DJF": ["franc djiboutien", "Djiboutian franc", "فرنك جيبوتي"], "DKK": ["couronne danoise", "Danish krone", "كرونة دنماركية"], "DOP": ["peso dominicain", "Dominican peso", "بيزو دومينيكي"], "DZD": ["dinar algérien", "Algerian dinar", "دينار جزائري"], "EGP": ["livre égyptienne", "Egyptian pound", "جنيه مصري"], "ERN": ["nakfa érythréen", "Eritrean nakfa", "ناكفا إريتري"], "ETB": ["birr éthiopien", "Ethiopian birr", "بير إثيوبي"], "EUR": ["euro", "Euro", "يورو"], "FJD": ["dollar fidjien", "Fijian dollar", "دولار فيجي"], "GBP": ["livre sterling", "Pound sterling", "جنيه إسترليني"], "GEL": ["lari géorgien", "Georgian lari", "لاري جورجي"], "GHS": ["cédi ghanéen", "Ghanaian cedi", "سيدي غاني"], "GMD": ["dalasi gambien", "Gambian dalasi", "دالاسي غامبي"], "GNF": ["franc guinéen", "Guinean franc", "فرنك غيني"], "GTQ": ["quetzal guatémaltèque", "Guatemalan quetzal", "كيتزال غواتيمالي"], "GYD": ["dollar guyanien", "Guyanese dollar", "دولار غياني"], "HNL": ["lempira hondurien", "Honduran lempira", "لمبيرة هندوراسية"], "HTG": ["gourde haïtienne", "Haitian gourde", "غورد هايتي"], "HUF": ["forint hongrois", "Hungarian forint", "فورنت مجري"], "IDR": ["roupie indonésienne", "Indonesian rupiah", "روبية إندونيسية"], "ILS": ["shekel israélien", "Israeli shekel", "شيكل إسرائيلي"], "INR": ["roupie indienne", "Indian rupee", "روبية هندية"], "IQD": ["dinar irakien", "Iraqi dinar", "دينار عراقي"], "IRR": ["rial iranien", "Iranian rial", "ريال إيراني"], "ISK": ["couronne islandaise", "Icelandic króna", "كرونة آيسلندية"], "JMD": ["dollar jamaïcain", "Jamaican dollar", "دولار جامايكي"], "JOD": ["dinar jordanien", "Jordanian dinar", "دينار أردني"], "JPY": ["yen", "Japanese yen", "ين ياباني"], "KES": ["shilling kényan", "Kenyan shilling", "شلن كيني"], "KGS": ["som kirghize", "Kyrgyzstani som", "سوم قيرغيزي"], "KHR": ["riel cambodgien", "Cambodian riel", "ريال كمبودي"], "KMF": ["franc comorien", "Comorian franc", "فرنك قمري"], "KPW": ["won nord-coréen", "North Korean won", "وون كوري شمالي"], "KRW": ["won sud-coréen", "South Korean won", "وون كوري جنوبي"], "KWD": ["dinar koweïtien", "Kuwaiti dinar", "دينار كويتي"], "KZT": ["tenge kazakh", "Kazakhstani tenge", "تينغي كازاخستاني"], "LAK": ["kip laotien", "Lao kip", "كيب لاوسي"], "LBP": ["livre libanaise", "Lebanese pound", "ليرة لبنانية"], "LKR": ["roupie srilankaise", "Sri Lankan rupee", "روبية سريلانكية"], "LRD": ["dollar libérien", "Liberian dollar", "دولار ليبيري"], "LSL": ["loti lesothan", "Lesotho loti", "لوتي ليسوتو"], "LYD": ["dinar libyen", "Libyan dinar", "دينار ليبي"], "MAD": ["dirham marocain", "Moroccan dirham", "درهم مغربي"], "MDL": ["leu moldave", "Moldovan leu", "ليو مولدوفي"], "MGA": ["ariary malgache", "Malagasy ariary", "أرياري مدغشقري"], "MKD": ["denar macédonien", "Macedonian denar", "دينار مقدوني"], "MMK": ["kyat birman", "Myanmar kyat", "كيات ميانماري"], "MNT": ["tugrik mongol", "Mongolian tögrög", "توغروغ منغولي"], "MRU": ["ouguiya mauritanien", "Mauritanian ouguiya", "أوقية موريتانية"], "MUR": ["roupie mauricienne", "Mauritian rupee", "روبية موريشيوسية"], "MVR": ["rufiyaa maldivienne", "Maldivian rufiyaa", "روفيه مالديفية"], "MWK": ["kwacha malawien", "Malawian kwacha", "كواشا مالاوي"], "MXN": ["peso mexicain", "Mexican peso", "بيزو مكسيكي"], "MYR": ["ringgit malaisien", "Malaysian ringgit", "رينغيت ماليزي"], "MZN": ["metical mozambicain", "Mozambican metical", "متيكال موزمبيقي"], "NAD": ["dollar namibien", "Namibian dollar", "دولار ناميبي"], "NGN": ["naira nigérian", "Nigerian naira", "نايرا نيجيري"], "NIO": ["córdoba nicaraguayen", "Nicaraguan córdoba", "كوردوبا نيكاراغوي"], "NOK": ["couronne norvégienne", "Norwegian krone", "كرونة نرويجية"], "NPR": ["roupie népalaise", "Nepalese rupee", "روبية نيبالية"], "NZD": ["dollar néo-zélandais", "New Zealand dollar", "دولار نيوزيلندي"], "OMR": ["rial omanais", "Omani rial", "ريال عماني"], "PAB": ["balboa panaméen", "Panamanian balboa", "بالبوا بنمي"], "PEN": ["sol péruvien", "Peruvian sol", "سول بيروفي"], "PGK": ["kina papou-néo-guinéen", "Papua New Guinean kina", "كينا بابوا غينيا الجديدة"], "PHP": ["peso philippin", "Philippine peso", "بيزو فلبيني"], "PKR": ["roupie pakistanaise", "Pakistani rupee", "روبية باكستانية"], "PLN": ["złoty polonais", "Polish złoty", "زلوتي بولندي"], "PYG": ["guaraní paraguayen", "Paraguayan guaraní", "غواراني باراغواي"], "QAR": ["riyal qatarien", "Qatari riyal", "ريال قطري"], "RON": ["leu roumain", "Romanian leu", "ليو روماني"], "RSD": ["dinar serbe", "Serbian dinar", "دينار صربي"], "RUB": ["rouble russe", "Russian ruble", "روبل روسي"], "RWF": ["franc rwandais", "Rwandan franc", "فرنك رواندي"], "SAR": ["riyal saoudien", "Saudi riyal", "ريال سعودي"], "SBD": ["dollar des Salomon", "Solomon Islands dollar", "دولار جزر سليمان"], "SCR": ["roupie seychelloise", "Seychellois rupee", "روبية سيشلية"], "SDG": ["livre soudanaise", "Sudanese pound", "جنيه سوداني"], "SEK": ["couronne suédoise", "Swedish krona", "كرونة سويدية"], "SGD": ["dollar de Singapour", "Singapore dollar", "دولار سنغافوري"], "SLE": ["leone sierra-léonais", "Sierra Leonean leone", "ليون سيراليوني"], "SOS": ["shilling somalien", "Somali shilling", "شلن صومالي"], "SRD": ["dollar surinamien", "Surinamese dollar", "دولار سورينامي"], "SSP": ["livre sud-soudanaise", "South Sudanese pound", "جنيه جنوب سوداني"], "STN": ["dobra santoméen", "São Tomé and Príncipe dobra", "دوبرا ساو تومي وبرينسيبي"], "SYP": ["livre syrienne", "Syrian pound", "ليرة سورية"], "SZL": ["lilangeni swazi", "Swazi lilangeni", "ليلانغيني سوازي"], "THB": ["baht thaïlandais", "Thai baht", "بات تايلاندي"], "TJS": ["somoni tadjik", "Tajikistani somoni", "سوموني طاجيكي"], "TMT": ["manat turkmène", "Turkmenistan manat", "مانات تركماني"], "TND": ["dinar tunisien", "Tunisian dinar", "دينار تونسي"], "TOP": ["pa’anga tongien", "Tongan paʻanga", "بانغا تونغي"], "TRY": ["livre turque", "Turkish lira", "ليرة تركية"], "TTD": ["dollar de Trinité-et-Tobago", "Trinidad and Tobago dollar", "دولار ترينيداد وتوباغو"], "TZS": ["shilling tanzanien", "Tanzanian shilling", "شلن تنزاني"], "UAH": ["hryvnia ukrainienne", "Ukrainian hryvnia", "هريفنيا أوكرانية"], "UGX": ["shilling ougandais", "Ugandan shilling", "شلن أوغندي"], "USD": ["dollar américain", "US dollar", "دولار أمريكي"], "UYU": ["peso uruguayen", "Uruguayan peso", "بيزو أوروغواي"], "UZS": ["soum ouzbek", "Uzbekistani som", "سوم أوزبكي"], "VES": ["bolívar vénézuélien", "Venezuelan bolívar", "بوليفار فنزويلي"], "VND": ["dông vietnamien", "Vietnamese đồng", "دونغ فيتنامي"], "VUV": ["vatu vanuatuan", "Vanuatu vatu", "فاتو فانواتي"], "WST": ["tala samoan", "Samoan tālā", "تالا ساموي"], "XAF": ["franc CFA (BEAC)", "Central African CFA franc", "فرنك وسط أفريقيا CFA"], "XCD": ["dollar des Caraïbes orientales", "East Caribbean dollar", "دولار شرق الكاريبي"], "XOF": ["franc CFA (BCEAO)", "West African CFA franc", "فرنك غرب أفريقيا CFA"], "YER": ["rial yéménite", "Yemeni rial", "ريال يمني"], "ZAR": ["rand sud-africain", "South African rand", "راند جنوب أفريقي"], "ZMW": ["kwacha zambien", "Zambian kwacha", "كواشا زامبي"], "ZWG": ["or du Zimbabwe (ZiG)", "Zimbabwe Gold (ZiG)", "ذهب زيمبابوي"] };
       const REL_N = { "Is": ["Islam sunnite", "Sunni Islam", "الإسلام (سنّة)"], "Ish": ["Islam chiite", "Shia Islam", "الإسلام (شيعة)"], "Ib": ["Islam ibadite", "Ibadi Islam", "الإسلام (إباضية)"], "Ca": ["christianisme catholique", "Catholic Christianity", "المسيحية (كاثوليكية)"], "Pr": ["christianisme protestant", "Protestant Christianity", "المسيحية (بروتستانتية)"], "Or": ["christianisme orthodoxe", "Orthodox Christianity", "المسيحية (أرثوذكسية)"], "Ch": ["christianisme", "Christianity", "المسيحية"], "Hi": ["hindouisme", "Hinduism", "الهندوسية"], "Bu": ["bouddhisme", "Buddhism", "البوذية"], "Tr": ["religions traditionnelles", "Traditional religions", "ديانات تقليدية"], "Nr": ["sans religion", "No religion", "لا دينية"], "Sh": ["shintoïsme", "Shinto", "الشنتوية"], "Cf": ["religions populaires chinoises", "Chinese folk religions", "الديانات الشعبية الصينية"], "I": ["islam", "Islam", "الإسلام"] };
       const SYS_N = { "PR": ["république présidentielle", "Presidential republic", "جمهورية رئاسية"], "PA": ["république parlementaire", "Parliamentary republic", "جمهورية برلمانية"], "SP": ["république semi-présidentielle", "Semi-presidential republic", "جمهورية شبه رئاسية"], "FP": ["république fédérale présidentielle", "Federal presidential republic", "جمهورية رئاسية فيدرالية"], "FA": ["république fédérale parlementaire", "Federal parliamentary republic", "جمهورية برلمانية فيدرالية"], "FS": ["république fédérale semi-présidentielle", "Federal semi-presidential republic", "جمهورية شبه رئاسية فيدرالية"], "IR": ["république islamique", "Islamic republic", "جمهورية إسلامية"], "IP": ["république islamique parlementaire fédérale", "Federal parliamentary Islamic republic", "جمهورية إسلامية برلمانية فيدرالية"], "SR": ["république socialiste à parti unique", "One-party socialist republic", "جمهورية اشتراكية بحزب واحد"], "OP": ["république à parti unique", "One-party republic", "جمهورية بحزب واحد"], "CM": ["monarchie constitutionnelle", "Constitutional monarchy", "ملكية دستورية"], "CW": ["monarchie constitutionnelle (royaume du Commonwealth)", "Constitutional monarchy (Commonwealth realm)", "ملكية دستورية (مملكة في الكومنولث)"], "AM": ["monarchie absolue", "Absolute monarchy", "ملكية مطلقة"], "EM": ["monarchie (émirat)", "Monarchy (emirate)", "إمارة (ملكية)"], "FM": ["fédération de monarchies (émirats)", "Federation of monarchies (emirates)", "اتحاد إمارات (ملكية)"], "FC": ["monarchie constitutionnelle fédérale élective", "Federal elective constitutional monarchy", "ملكية دستورية فيدرالية انتخابية"], "TH": ["monarchie élective théocratique", "Elective theocratic monarchy", "ملكية انتخابية ثيوقراطية"], "CF": ["confédération (république fédérale à exécutif collégial)", "Federal republic with collegial executive", "جمهورية اتحادية بمجلس اتحادي"], "MIL": ["régime militaire de transition", "Military transitional government", "حكم عسكري انتقالي"], "TR": ["régime de transition", "Transitional government", "حكومة انتقالية"], "IE": ["émirat islamique", "Islamic emirate", "إمارة إسلامية"], "CP": ["coprincipauté parlementaire", "Parliamentary co-principality", "إمارة مشتركة برلمانية"], "GD": ["grand-duché (monarchie constitutionnelle)", "Grand duchy (constitutional monarchy)", "دوقية كبرى (ملكية دستورية)"], "LA": ["État en libre association avec la Nouvelle-Zélande", "Self-governing state in free association with New Zealand", "دولة ذات حكم ذاتي مرتبطة بنيوزيلندا"] };
-      const countrySets = { africa: ['ZAF', 'DZA', 'AGO', 'BEN', 'BWA', 'BFA', 'BDI', 'CMR', 'CPV', 'COM', 'COG', 'CIV', 'DJI', 'EGY', 'ERI', 'SWZ', 'ETH', 'GAB', 'GMB', 'GHA', 'GIN', 'GNB', 'GNQ', 'KEN', 'LSO', 'LBR', 'LBY', 'MDG', 'MWI', 'MLI', 'MAR', 'MUS', 'MRT', 'MOZ', 'NAM', 'NER', 'NGA', 'UGA', 'CAF', 'COD', 'RWA', 'STP', 'SEN', 'SYC', 'SLE', 'SOM', 'SDN', 'SSD', 'TZA', 'TCD', 'TGO', 'TUN', 'ZMB', 'ZWE'], asia: ['AFG', 'SAU', 'ARM', 'AZE', 'BHR', 'BGD', 'BTN', 'MMR', 'BRN', 'KHM', 'CHN', 'CYP', 'PRK', 'KOR', 'ARE', 'GEO', 'IND', 'IDN', 'IRQ', 'IRN', 'JPN', 'JOR', 'KAZ', 'KGZ', 'KWT', 'LAO', 'LBN', 'MYS', 'MDV', 'MNG', 'NPL', 'OMN', 'UZB', 'PAK', 'PSE', 'PHL', 'QAT', 'SGP', 'LKA', 'SYR', 'TJK', 'THA', 'TLS', 'TKM', 'TUR', 'VNM', 'YEM'], europe: ['ALB', 'DEU', 'AND', 'AUT', 'BEL', 'BLR', 'BIH', 'BGR', 'HRV', 'DNK', 'ESP', 'EST', 'FIN', 'FRA', 'GRC', 'HUN', 'IRL', 'ISL', 'ITA', 'LVA', 'LIE', 'LTU', 'LUX', 'MKD', 'MLT', 'MDA', 'MCO', 'MNE', 'NOR', 'NLD', 'POL', 'PRT', 'ROU', 'GBR', 'RUS', 'SMR', 'SRB', 'SVK', 'SVN', 'SWE', 'CHE', 'CZE', 'UKR', 'VAT'], america: ['ATG', 'ARG', 'BHS', 'BRB', 'BLZ', 'BOL', 'BRA', 'CAN', 'CHL', 'COL', 'CRI', 'CUB', 'DMA', 'SLV', 'ECU', 'USA', 'GRD', 'GTM', 'GUY', 'HTI', 'HND', 'JAM', 'MEX', 'NIC', 'PAN', 'PRY', 'PER', 'DOM', 'KNA', 'VCT', 'LCA', 'SUR', 'TTO', 'URY', 'VEN'], oceania: ['AUS', 'FJI', 'COK', 'MHL', 'SLB', 'KIR', 'FSM', 'NRU', 'NIU', 'NZL', 'PLW', 'PNG', 'WSM', 'TON', 'TUV', 'VUT'], arab: ['DZA', 'COM', 'DJI', 'EGY', 'LBY', 'MAR', 'MRT', 'SOM', 'SDN', 'TUN', 'SAU', 'BHR', 'ARE', 'IRQ', 'JOR', 'KWT', 'LBN', 'OMN', 'PSE', 'QAT', 'SYR', 'YEM'], muslim: ['AFG', 'SAU', 'AZE', 'BHR', 'BGD', 'BRN', 'ARE', 'IDN', 'IRQ', 'IRN', 'JOR', 'KAZ', 'KGZ', 'KWT', 'LBN', 'MYS', 'MDV', 'OMN', 'UZB', 'PAK', 'PSE', 'QAT', 'SYR', 'TJK', 'TKM', 'TUR', 'YEM', 'DZA', 'BFA', 'COM', 'DJI', 'EGY', 'GMB', 'GIN', 'LBY', 'MLI', 'MAR', 'MRT', 'NER', 'NGA', 'SEN', 'SLE', 'SOM', 'SDN', 'TCD', 'TUN', 'ALB', 'BIH', 'KOS'], world: ['ZAF', 'DZA', 'AGO', 'BEN', 'BWA', 'BFA', 'BDI', 'CMR', 'CPV', 'COM', 'COG', 'CIV', 'DJI', 'EGY', 'ERI', 'SWZ', 'ETH', 'GAB', 'GMB', 'GHA', 'GIN', 'GNB', 'GNQ', 'KEN', 'LSO', 'LBR', 'LBY', 'MDG', 'MWI', 'MLI', 'MAR', 'MUS', 'MRT', 'MOZ', 'NAM', 'NER', 'NGA', 'UGA', 'CAF', 'COD', 'RWA', 'STP', 'SEN', 'SYC', 'SLE', 'SOM', 'SDN', 'SSD', 'TZA', 'TCD', 'TGO', 'TUN', 'ZMB', 'ZWE', 'AFG', 'SAU', 'ARM', 'AZE', 'BHR', 'BGD', 'BTN', 'MMR', 'BRN', 'KHM', 'CHN', 'CYP', 'PRK', 'KOR', 'ARE', 'GEO', 'IND', 'IDN', 'IRQ', 'IRN', 'JPN', 'JOR', 'KAZ', 'KGZ', 'KWT', 'LAO', 'LBN', 'MYS', 'MDV', 'MNG', 'NPL', 'OMN', 'UZB', 'PAK', 'PSE', 'PHL', 'QAT', 'SGP', 'LKA', 'SYR', 'TJK', 'THA', 'TLS', 'TKM', 'TUR', 'VNM', 'YEM', 'ALB', 'DEU', 'AND', 'AUT', 'BEL', 'BLR', 'BIH', 'BGR', 'HRV', 'DNK', 'ESP', 'EST', 'FIN', 'FRA', 'GRC', 'HUN', 'IRL', 'ISL', 'ITA', 'LVA', 'LIE', 'LTU', 'LUX', 'MKD', 'MLT', 'MDA', 'MCO', 'MNE', 'NOR', 'NLD', 'POL', 'PRT', 'ROU', 'GBR', 'RUS', 'SMR', 'SRB', 'SVK', 'SVN', 'SWE', 'CHE', 'CZE', 'UKR', 'VAT', 'ATG', 'ARG', 'BHS', 'BRB', 'BLZ', 'BOL', 'BRA', 'CAN', 'CHL', 'COL', 'CRI', 'CUB', 'DMA', 'SLV', 'ECU', 'USA', 'GRD', 'GTM', 'GUY', 'HTI', 'HND', 'JAM', 'MEX', 'NIC', 'PAN', 'PRY', 'PER', 'DOM', 'KNA', 'VCT', 'LCA', 'SUR', 'TTO', 'URY', 'VEN', 'AUS', 'FJI', 'COK', 'MHL', 'SLB', 'KIR', 'FSM', 'NRU', 'NIU', 'NZL', 'PLW', 'PNG', 'WSM', 'TON', 'TUV', 'VUT'] };
+      const countrySets = { africa: ['ZAF', 'DZA', 'AGO', 'BEN', 'BWA', 'BFA', 'BDI', 'CMR', 'CPV', 'COM', 'COG', 'CIV', 'DJI', 'EGY', 'ERI', 'SWZ', 'ETH', 'GAB', 'GMB', 'GHA', 'GIN', 'GNB', 'GNQ', 'KEN', 'LSO', 'LBR', 'LBY', 'MDG', 'MWI', 'MLI', 'MAR', 'MUS', 'MRT', 'MOZ', 'NAM', 'NER', 'NGA', 'UGA', 'CAF', 'COD', 'RWA', 'STP', 'SEN', 'SYC', 'SLE', 'SOM', 'SDN', 'SSD', 'TZA', 'TCD', 'TGO', 'TUN', 'ZMB', 'ZWE'], asia: ['AFG', 'SAU', 'ARM', 'AZE', 'BHR', 'BGD', 'BTN', 'MMR', 'BRN', 'KHM', 'CHN', 'CYP', 'PRK', 'KOR', 'ARE', 'GEO', 'IND', 'IDN', 'IRQ', 'IRN', 'JPN', 'JOR', 'KAZ', 'KGZ', 'KWT', 'LAO', 'LBN', 'MYS', 'MDV', 'MNG', 'NPL', 'OMN', 'UZB', 'PAK', 'PSE', 'PHL', 'QAT', 'SGP', 'LKA', 'SYR', 'TJK', 'THA', 'TLS', 'TKM', 'TUR', 'VNM', 'YEM'], europe: ['ALB', 'DEU', 'AND', 'AUT', 'BEL', 'BLR', 'BIH', 'BGR', 'HRV', 'DNK', 'ESP', 'EST', 'FIN', 'FRA', 'GRC', 'HUN', 'IRL', 'ISL', 'ITA', 'LVA', 'LIE', 'LTU', 'LUX', 'MKD', 'MLT', 'MDA', 'MCO', 'MNE', 'NOR', 'NLD', 'POL', 'PRT', 'ROU', 'GBR', 'RUS', 'SMR', 'SRB', 'SVK', 'SVN', 'SWE', 'CHE', 'CZE', 'UKR', 'VAT', 'KOS'], america: ['ATG', 'ARG', 'BHS', 'BRB', 'BLZ', 'BOL', 'BRA', 'CAN', 'CHL', 'COL', 'CRI', 'CUB', 'DMA', 'SLV', 'ECU', 'USA', 'GRD', 'GTM', 'GUY', 'HTI', 'HND', 'JAM', 'MEX', 'NIC', 'PAN', 'PRY', 'PER', 'DOM', 'KNA', 'VCT', 'LCA', 'SUR', 'TTO', 'URY', 'VEN'], oceania: ['AUS', 'FJI', 'COK', 'MHL', 'SLB', 'KIR', 'FSM', 'NRU', 'NIU', 'NZL', 'PLW', 'PNG', 'WSM', 'TON', 'TUV', 'VUT'], arab: ['DZA', 'COM', 'DJI', 'EGY', 'LBY', 'MAR', 'MRT', 'SOM', 'SDN', 'TUN', 'SAU', 'BHR', 'ARE', 'IRQ', 'JOR', 'KWT', 'LBN', 'OMN', 'PSE', 'QAT', 'SYR', 'YEM'], muslim: ['AFG', 'SAU', 'AZE', 'BHR', 'BGD', 'BRN', 'ARE', 'IDN', 'IRQ', 'IRN', 'JOR', 'KAZ', 'KGZ', 'KWT', 'LBN', 'MYS', 'MDV', 'OMN', 'UZB', 'PAK', 'PSE', 'QAT', 'SYR', 'TJK', 'TKM', 'TUR', 'YEM', 'DZA', 'BFA', 'COM', 'DJI', 'EGY', 'GMB', 'GIN', 'LBY', 'MLI', 'MAR', 'MRT', 'NER', 'NGA', 'SEN', 'SLE', 'SOM', 'SDN', 'TCD', 'TUN', 'ALB', 'BIH', 'KOS'], world: ['ZAF', 'DZA', 'AGO', 'BEN', 'BWA', 'BFA', 'BDI', 'CMR', 'CPV', 'COM', 'COG', 'CIV', 'DJI', 'EGY', 'ERI', 'SWZ', 'ETH', 'GAB', 'GMB', 'GHA', 'GIN', 'GNB', 'GNQ', 'KEN', 'LSO', 'LBR', 'LBY', 'MDG', 'MWI', 'MLI', 'MAR', 'MUS', 'MRT', 'MOZ', 'NAM', 'NER', 'NGA', 'UGA', 'CAF', 'COD', 'RWA', 'STP', 'SEN', 'SYC', 'SLE', 'SOM', 'SDN', 'SSD', 'TZA', 'TCD', 'TGO', 'TUN', 'ZMB', 'ZWE', 'AFG', 'SAU', 'ARM', 'AZE', 'BHR', 'BGD', 'BTN', 'MMR', 'BRN', 'KHM', 'CHN', 'CYP', 'PRK', 'KOR', 'ARE', 'GEO', 'IND', 'IDN', 'IRQ', 'IRN', 'JPN', 'JOR', 'KAZ', 'KGZ', 'KWT', 'LAO', 'LBN', 'MYS', 'MDV', 'MNG', 'NPL', 'OMN', 'UZB', 'PAK', 'PSE', 'PHL', 'QAT', 'SGP', 'LKA', 'SYR', 'TJK', 'THA', 'TLS', 'TKM', 'TUR', 'VNM', 'YEM', 'ALB', 'DEU', 'AND', 'AUT', 'BEL', 'BLR', 'BIH', 'BGR', 'HRV', 'DNK', 'ESP', 'EST', 'FIN', 'FRA', 'GRC', 'HUN', 'IRL', 'ISL', 'ITA', 'LVA', 'LIE', 'LTU', 'LUX', 'MKD', 'MLT', 'MDA', 'MCO', 'MNE', 'NOR', 'NLD', 'POL', 'PRT', 'ROU', 'GBR', 'RUS', 'SMR', 'SRB', 'SVK', 'SVN', 'SWE', 'CHE', 'CZE', 'UKR', 'VAT', 'ATG', 'ARG', 'BHS', 'BRB', 'BLZ', 'BOL', 'BRA', 'CAN', 'CHL', 'COL', 'CRI', 'CUB', 'DMA', 'SLV', 'ECU', 'USA', 'GRD', 'GTM', 'GUY', 'HTI', 'HND', 'JAM', 'MEX', 'NIC', 'PAN', 'PRY', 'PER', 'DOM', 'KNA', 'VCT', 'LCA', 'SUR', 'TTO', 'URY', 'VEN', 'AUS', 'FJI', 'COK', 'MHL', 'SLB', 'KIR', 'FSM', 'NRU', 'NIU', 'NZL', 'PLW', 'PNG', 'WSM', 'TON', 'TUV', 'VUT', 'KOS'] };
       let selectedSet = 'world', shownCode = null, suppressUntil = 0;
       let allowed = new Set(countrySets[selectedSet]);
       let geoFeatures = [], timers = [];
@@ -1739,14 +1806,14 @@
         const setLabel = lang === 'en' ? 'Choose countries' : lang === 'ar' ? 'اختر البلدان' : 'Choisir les pays';
         $('countrySetLabel').textContent = setLabel; $('countrySet').setAttribute('aria-label', setLabel);
         $('languageLabel').textContent = lang === 'en' ? 'Language' : lang === 'ar' ? 'اللغة' : 'Langue';
-        const map = { pageTitle: 'title', challengeLabel: 'challenge', findLabel: 'find', scoreLabel: 'score', targetLabel: 'target', instruction: 'instruction', progressLabel: 'progress', attemptLabel: 'attempts', mapTitle: 'map', mapSub: 'mapSub', legendToFind: 'toFind', legendFound: 'found', legendWrong: 'wrongLegend', legendMissed: 'missed', infoTitle: 'infoTitle', showNamesLabel: 'showNames' };
+        const map = { pageTitle: 'title', challengeLabel: 'challenge', findLabel: 'find', scoreLabel: 'score', targetLabel: 'target', instruction: 'instruction', progressLabel: 'progress', attemptLabel: 'attempts', mapTitle: 'map', mapSub: 'mapSub', legendToFind: 'toFind', legendFound: 'found', legendWrong: 'wrongLegend', legendMissed: 'missed', infoTitle: 'infoTitle', showNamesLabel: 'showNames', shareBtn: 'share' };
         for (const [id, key] of Object.entries(map)) $(id).textContent = I18N[lang][key];
         $('playBtn').textContent = started ? t('next') : t('play'); $('restartBtn').textContent = t('restart'); $('rules').textContent = t('rules'); $('mapCount').textContent = t('mapCount', { n: features.length }); $('europeMap').setAttribute('aria-label', t('map'));
         if (current) { $('targetName').textContent = countryName(current); $('targetCode').textContent = current; } else $('targetName').textContent = t('press');
         document.querySelectorAll('.country-label').forEach(el => { el.textContent = countryName(el.dataset.code) });
         document.querySelectorAll('.country').forEach(el => el.setAttribute('aria-label', countryName(el.dataset.code)));
         $('countrySet').querySelectorAll('option').forEach(o => { o.textContent = I18N[lang].sets[o.value] || o.textContent });
-        $('infoToggle').title = $('infoToggle').ariaLabel = I18N[lang].sources; renderInfo(); updateStats();
+        $('infoToggle').title = $('infoToggle').ariaLabel = I18N[lang].sources; refreshLabels(); applyModeTexts(); renderInfo(); updateStats();
       }
       function status(msg, type = '') { $('status').textContent = msg; $('status').className = 'status' + (type ? ' ' + type : '') }
       function updateStats() {
@@ -1758,37 +1825,205 @@
       function randomQuestion() {
         if (!remaining.length) { finish(); return }
         const idx = Math.floor(Math.random() * remaining.length); current = remaining.splice(idx, 1)[0]; attempts = 3; locked = false;
-        $('targetCode').textContent = current; $('targetName').textContent = countryName(current); $('playBtn').textContent = t('next'); $('restartBtn').classList.remove('d-none');
-        updateStats(); status(t('instruction'));
+        $('targetCode').textContent = capsMode ? '🏛' : current; $('targetName').textContent = questionText(current); $('playBtn').textContent = t('next'); $('restartBtn').classList.remove('d-none');
+        updateStats(); status(qInstr());
       }
-      function finish() { current = null; locked = true; $('targetCode').textContent = '✓'; $('targetName').textContent = t('complete'); $('instruction').textContent = t('final', { score, total: features.length }); $('playBtn').textContent = t('again'); $('playBtn').dataset.finished = '1'; status(t('final', { score, total: features.length }), 'good'); updateStats() }
-      function start() { if ($('playBtn').dataset.finished === '1') { reset(); return } if (!started) { started = true; $('playBtn').textContent = t('next') } randomQuestion() }
+      function finish() { timerStop(); $('restartBtn').classList.add('d-none'); current = null; locked = true; $('targetCode').textContent = '✓'; $('targetName').textContent = t('complete'); $('instruction').textContent = withTime(t('final', { score, total: features.length })); $('playBtn').textContent = t('again'); $('playBtn').dataset.finished = '1'; $('shareBtn').classList.remove('d-none'); status(withTime(t('final', { score, total: features.length })), 'good'); updateStats() }
+      function start() { if ($('playBtn').dataset.finished === '1') reset();   /* « Rejouer » : on relance directement la partie */ if (!started) { started = true; timerStart(); $('playBtn').textContent = t('next') } randomQuestion() }
       function reset() {
-        timers.forEach(clearTimeout); timers = [];
+        timers.forEach(clearTimeout); timers = []; timerReset();
         shownCode = null; closeSheet(); score = 0; done = 0; attempts = 3; locked = false; started = false; current = null; remaining = features.map(f => codeOfFeature(f)).filter(c => c && byCode.has(c));
         document.querySelectorAll('.country').forEach(p => p.classList.remove('found', 'missed', 'wrong', 'selected')); document.querySelectorAll('.country-label').forEach(el => el.remove());
-        $('targetCode').textContent = '—'; $('targetName').textContent = t('press'); $('instruction').textContent = t('instruction'); $('playBtn').dataset.finished = ''; $('playBtn').textContent = t('play'); $('restartBtn').classList.add('d-none'); status(t('welcome')); renderInfo(); updateStats();
+        $('targetCode').textContent = '—'; $('targetName').textContent = t('press'); $('instruction').textContent = t('instruction'); $('playBtn').dataset.finished = ''; $('shareBtn').classList.add('d-none'); $('playBtn').textContent = t('play'); $('restartBtn').classList.add('d-none'); status(t('welcome')); renderInfo(); updateStats();
       }
+      
+      Object.assign(I18N.fr, { share: '📤 Partager', shareFound: 'trouvés', shareMissed: 'révélés', shareDone: 'Image enregistrée.', shareFail: 'Impossible de créer l’image.' });
+      Object.assign(I18N.en, { share: '📤 Share', shareFound: 'found', shareMissed: 'revealed', shareDone: 'Image saved.', shareFail: 'Could not create the image.' });
+      Object.assign(I18N.ar, { share: '📤 مشاركة', shareFound: 'مكتشفة', shareMissed: 'مكشوفة', shareDone: 'تم حفظ الصورة.', shareFail: 'تعذّر إنشاء الصورة.' });
+      // ===== Partage de fin de partie : image « carte entière + score » ; partagée sur smartphone, enregistrée sur PC =====
+      const isMobileDevice = () => /Android|iPhone|iPad|iPod|Mobile|Silk/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches));
+      function shareLegend(skipTxt) {   // 1er élément (couleur « à trouver ») = « Passés » ; retiré s'il n'y en a aucun
+        return [...document.querySelectorAll('.legend > span')].filter(sp => !sp.querySelector('#legendWrong,[data-i18n="legendWrong"]')).map((sp, i) => { const el = sp.querySelector('i'); return { color: el ? getComputedStyle(el).backgroundColor : '#ccc', text: i === 0 ? (skipTxt || '') : sp.textContent.trim() } }).filter(it => it.text)
+      }
+      // Transforme la carte SVG affichée en image : les styles calculés sont copiés « en ligne » (la feuille de style de la page n'existe pas dans une image)
+      function svgToImage(svgEl, vb, wPx, hPx, liveScale) {
+        return new Promise((resolve, reject) => {
+          const clone = svgEl.cloneNode(true), src = svgEl.querySelectorAll('*'), dst = clone.querySelectorAll('*');
+          const props = ['fill', 'fill-opacity', 'fill-rule', 'stroke', 'stroke-width', 'stroke-opacity', 'stroke-linejoin', 'stroke-linecap', 'opacity', 'display', 'visibility', 'font-size', 'font-weight', 'font-family', 'paint-order', 'text-anchor'];
+          src.forEach((el, i) => {
+            const cs = getComputedStyle(el); let st = '';
+            props.forEach(p => { const v = cs.getPropertyValue(p); if (v) st += p + ':' + v + ';' });
+            if (cs.getPropertyValue('vector-effect') === 'non-scaling-stroke') {   // traits d'épaisseur constante à l'écran -> épaisseur proportionnelle dans l'image
+              const sw = parseFloat(cs.getPropertyValue('stroke-width')) || 0; st = st.replace(/stroke-width:[^;]*;/, '') + 'stroke-width:' + (sw / Math.max(liveScale, .7)).toFixed(3) + ';';
+            }
+            dst[i].setAttribute('style', st); dst[i].removeAttribute('class');
+          });
+          ['class', 'style', 'role', 'aria-label'].forEach(a => clone.removeAttribute(a));
+          clone.setAttribute('width', wPx); clone.setAttribute('height', hPx); clone.setAttribute('viewBox', vb.join(' '));
+          const xml = new XMLSerializer().serializeToString(clone), img = new Image();
+          img.onload = () => resolve(img); img.onerror = () => reject(new Error('svg')); img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(xml)));
+        });
+      }
+      function roundRect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath() }
+      async function buildShareImage(o) {
+        const S = 2, W = 1080, P = 48, mapW = W - 2 * P, mapH = Math.round(mapW * o.vb[3] / o.vb[2]);
+        const img = await svgToImage(o.svg, o.vb, mapW * S, mapH * S, o.liveScale);
+        const hHead = 178, hScore = 172, hLegend = 86, hFoot = 96, H = hHead + hScore + mapH + 14 + hLegend + hFoot;
+        const cv = document.createElement('canvas'); cv.width = W * S; cv.height = H * S; const c = cv.getContext('2d'); c.scale(S, S);
+        const F = 'Inter, "Segoe UI", Roboto, Helvetica, Arial, "Noto Sans Arabic", sans-serif', rtl = !!o.rtl, X = rtl ? W - P : P, ALIGN = rtl ? 'right' : 'left', OPP = rtl ? 'left' : 'right';
+        const fit = (txt, weight, size, maxW) => { let s = size; do { c.font = weight + ' ' + s + 'px ' + F; s -= 2 } while (c.measureText(txt).width > maxW && s > 14); return s + 2 };
+        c.direction = rtl ? 'rtl' : 'ltr'; c.textBaseline = 'alphabetic';
+        c.fillStyle = '#f3f8f5'; c.fillRect(0, 0, W, H);
+        // en-tête
+        const gr = c.createLinearGradient(0, 0, W, hHead); gr.addColorStop(0, '#0f3326'); gr.addColorStop(1, '#1f7049'); c.fillStyle = gr; c.fillRect(0, 0, W, hHead);
+        c.textAlign = ALIGN; c.fillStyle = '#fff'; fit(o.title, 800, 56, W - 2 * P); c.fillText(o.title, X, 92);
+        c.fillStyle = '#cfe6d9'; fit(o.subtitle, 500, 32, W - 2 * P); c.fillText(o.subtitle, X, 144);
+        // carte « score »
+        const cy = hHead + 22, ch = hScore - 22; c.fillStyle = '#fff'; roundRect(c, P, cy, W - 2 * P, ch, 24); c.fill(); c.strokeStyle = '#dbe7df'; c.lineWidth = 2; c.stroke();
+        c.textAlign = ALIGN; const IX = rtl ? W - P - 34 : P + 34;
+        c.fillStyle = '#6b8076'; c.font = '600 26px ' + F; c.fillText(o.scoreLabel, IX, cy + 40);
+        c.fillStyle = '#8b4513'; c.font = '800 70px ' + F; c.fillText('\u2066' + o.score + ' / ' + o.total + '\u2069', IX, cy + 104);
+        if (o.time) {   // temps de jeu : horloge dessinée + durée (sous le score)
+          const y = cy + 138, ix = rtl ? IX - 13 : IX + 13; c.font = '700 28px ' + F; c.fillStyle = '#244a39'; c.fillText(o.timeLabel + ' : \u2066' + o.time + '\u2069', rtl ? IX - 38 : IX + 38, y);
+          c.strokeStyle = '#6b8076'; c.lineWidth = 3; c.beginPath(); c.arc(ix, y - 9, 12, 0, 7); c.stroke(); c.beginPath(); c.moveTo(ix, y - 9); c.lineTo(ix, y - 17); c.moveTo(ix, y - 9); c.lineTo(ix + 7, y - 6); c.stroke();
+        }
+        const SX = rtl ? P + 34 : W - P - 34; c.textAlign = OPP; c.font = '700 28px ' + F;
+        const rows = [[o.found, o.foundTxt, '#35a66c', '#35a66c'], [o.missed, o.missedTxt, '#f2c45c', '#f2c45c']];
+        if (o.passed > 0) rows.push([o.passed, o.passedTxt, '#dce9df', '#8aa396']);
+        rows.forEach(([n, txt, col, bd], k) => {
+          const y = cy + 44 + k * 40, label = '\u2066' + n + '\u2069 ' + txt; c.fillStyle = '#244a39'; c.fillText(label, rtl ? SX + 38 : SX - 38, y);
+          c.fillStyle = col; roundRect(c, rtl ? SX : SX - 26, y - 22, 26, 26, 7); c.fill(); c.strokeStyle = bd; c.lineWidth = 1.5; c.stroke();
+        });
+        // carte
+        const my = hHead + hScore + 6; c.save(); roundRect(c, P, my, mapW, mapH, 22); c.clip();
+        const g2 = c.createLinearGradient(0, my, 0, my + mapH); g2.addColorStop(0, '#eaf2ed'); g2.addColorStop(1, '#f8faf8'); c.fillStyle = g2; c.fillRect(P, my, mapW, mapH); c.drawImage(img, P, my, mapW, mapH); c.restore();
+        c.strokeStyle = '#d4dfd7'; c.lineWidth = 2; roundRect(c, P, my, mapW, mapH, 22); c.stroke();
+        // légende
+        const ly = my + mapH + 14, items = (o.legend || []).slice(0, 5); let fs = 24, gap = 34, total;
+        const widths = () => items.map(it => { c.font = '600 ' + fs + 'px ' + F; return 26 + 10 + c.measureText(it.text).width });
+        let ws = widths(); total = ws.reduce((a, b) => a + b, 0) + gap * Math.max(0, items.length - 1);
+        while (total > mapW && fs > 12) { fs -= 1; ws = widths(); total = ws.reduce((a, b) => a + b, 0) + gap * Math.max(0, items.length - 1) }
+        let x = rtl ? W - P : P; c.textAlign = ALIGN; c.font = '600 ' + fs + 'px ' + F;
+        items.forEach((it, i) => {
+          const y = ly + 46; c.fillStyle = it.color; roundRect(c, rtl ? x - 26 : x, y - 22, 26, 26, 7); c.fill(); c.strokeStyle = '#0003'; c.lineWidth = 1; c.stroke();
+          c.fillStyle = '#2e4a3c'; c.fillText(it.text, rtl ? x - 36 : x + 36, y); x += (rtl ? -1 : 1) * (ws[i] + gap);
+        });
+        // pied de page
+        c.strokeStyle = '#d4dfd7'; c.lineWidth = 2; c.beginPath(); c.moveTo(P, H - hFoot + 6); c.lineTo(W - P, H - hFoot + 6); c.stroke();
+        c.textAlign = 'center'; c.fillStyle = '#6b8076'; fit(o.byline, 500, 24, W - 2 * P); c.fillText(o.byline, W / 2, H - 38);
+        return await new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('png')), 'image/png'));
+      }
+      async function saveImage(blob, name) {   // PC : fenêtre « Enregistrer sous » si le navigateur le permet, sinon téléchargement direct
+        if (window.showSaveFilePicker) {
+          try { const h = await window.showSaveFilePicker({ suggestedName: name, types: [{ description: 'Image PNG', accept: { 'image/png': ['.png'] } }] }); const w = await h.createWritable(); await w.write(blob); await w.close(); return 'saved' }
+          catch (e) { if (e && e.name === 'AbortError') return 'cancel' }
+        }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); return 'saved';
+      }
+      async function doShare() {
+        const btn = $('shareBtn'); if (btn.disabled) return; btn.disabled = true; const cfg = shareConfig();
+        try {
+          cfg.prepare();   // la carte est remise à l'échelle pour être entièrement visible
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+          const o = cfg.build(), blob = await buildShareImage(o), file = new File([blob], o.fileName, { type: 'image/png' });
+          if (isMobileDevice() && navigator.canShare && navigator.canShare({ files: [file] })) {   // smartphone : toutes les destinations de partage (WhatsApp, Viber, Messenger…)
+            try { await navigator.share({ files: [file], title: o.title, text: o.message }) } catch (e) { if (!e || e.name !== 'AbortError') { await saveImage(blob, o.fileName); cfg.notify(t('shareDone'), 'good') } }
+          } else { const r = await saveImage(blob, o.fileName); if (r === 'saved') cfg.notify(t('shareDone'), 'good') }
+        } catch (e) { console.error(e); cfg.notify(t('shareFail'), 'bad') }
+        finally { btn.disabled = false; if (cfg.done) cfg.done() }
+      }
+      $('shareBtn').addEventListener('click', doShare);
+
+
+
+      const shareConfig = () => ({
+        prepare() { cancelAnimationFrame(animId); closeSheet(); view = { ...base }; setView() },
+        build() {
+          const sel = $('countrySet'), total = features.length, missed = document.querySelectorAll('.country.missed').length, title = $('pageTitle').textContent, sub = sel.options[sel.selectedIndex].textContent + (capsMode ? ' · ' + t('capsShort') : ''), imgScale = 984 / base.w, passed = Math.max(0, total - score - missed);
+          layoutMarks(imgScale / 1.6, imgScale, 10);   // noms et repères dimensionnés pour l'image (et non pour l'écran)
+          return { svg: $('europeMap'), vb: [base.x, base.y, base.w, base.h], liveScale: imgScale, title, subtitle: sub, scoreLabel: $('scoreLabel').textContent, score, total, found: score, missed, passed, passedTxt: t('shareSkipped'), time: fmtTime(tElapsed), timeLabel: t('timeLabel'), foundTxt: t('shareFound'), missedTxt: t('shareMissed'), byline: (document.querySelector('.byline') || {}).textContent || '', rtl: lang === 'ar', legend: shareLegend(passed ? t('legendSkipped') : null), fileName: 'pays-' + (capsMode ? 'capitales-' : '') + selectedSet + '-' + score + '-sur-' + total + '.png', message: title + ' — ' + sub + ' : ' + score + ' / ' + total + ' · ' + fmtTime(tElapsed) };
+        },
+        done() { setView() },
+        notify: (m, ty) => status(m, ty)
+      });
+
+            // ===== Chronomètre : affiché seconde par seconde, arrêté à la fin de la partie =====
+      Object.assign(I18N.fr, { timeLabel: 'Temps' }); Object.assign(I18N.en, { timeLabel: 'Time' }); Object.assign(I18N.ar, { timeLabel: 'الوقت' });
+      let tStart = 0, tElapsed = 0, tTimer = null;
+      function fmtTime(sec) { const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60, p = n => String(n).padStart(2, '0'); return (h ? h + ':' : '') + p(m) + ':' + p(s) }
+      function renderTimer() { const el = $('timer'); if (el) el.textContent = '⏱ ' + fmtTime(tElapsed) }
+      function timerReset() { clearInterval(tTimer); tTimer = null; tElapsed = 0; renderTimer() }
+      function timerStart() { timerReset(); tStart = Date.now(); tTimer = setInterval(() => { tElapsed = Math.floor((Date.now() - tStart) / 1000); renderTimer() }, 250) }
+      function timerStop() { if (tTimer) { clearInterval(tTimer); tTimer = null; tElapsed = Math.floor((Date.now() - tStart) / 1000); renderTimer() } }
+      const withTime = msg => msg + ' · ' + t('timeLabel') + ' : ' + fmtTime(tElapsed);
+            // ===== Mode « Jouer les capitales » : on cherche le pays d'une capitale (le jeu ne change pas, seuls les libellés changent) =====
+      Object.assign(I18N.fr, { capsMode: 'Jouer les capitales', targetCap: 'Capitale à trouver', instructionCap: 'Cliquez sur le pays de cette capitale.', capsShort: 'Capitales', cModeTitle: 'Changer de mode de jeu ?', cModeText: 'La partie en cours sera perdue. Une nouvelle partie sera préparée avec le mode choisi.', cModeYes: 'Changer de mode', shareSkipped: 'passés', legendSkipped: 'Passés' });
+      Object.assign(I18N.en, { capsMode: 'Play capitals', targetCap: 'Capital to find', instructionCap: 'Click the country this city is the capital of.', capsShort: 'Capitals', cModeTitle: 'Change game mode?', cModeText: 'The current game will be lost. A new game will be prepared with the chosen mode.', cModeYes: 'Change mode', shareSkipped: 'skipped', legendSkipped: 'Skipped' });
+      Object.assign(I18N.ar, { capsMode: 'لعب العواصم', targetCap: 'العاصمة المطلوبة', instructionCap: 'انقر على الدولة التي هذه عاصمتها.', capsShort: 'العواصم', cModeTitle: 'هل تريد تغيير نمط اللعب؟', cModeText: 'ستضيع اللعبة الحالية، وستبدأ لعبة جديدة بالنمط المختار.', cModeYes: 'غيّر النمط', shareSkipped: 'متجاوزة', legendSkipped: 'متجاوزة' });
+      let capsMode = false;
+      // nom court de la capitale : on garde ce qui précède « ( » ou « ; » (ex. « Pretoria (exécutive) ; Le Cap… » -> « Pretoria »)
+      const capName = code => { const d = INFO[code]; if (!d) return countryName(code); const s = d[2 + LI[lang]] || ''; return s.split(/\s*[;(]/)[0].trim() || s };
+      const questionText = code => capsMode ? capName(code) : countryName(code);
+      const qInstr = () => t(capsMode ? 'instructionCap' : 'instruction');
+      function fillLabel(label, code) {   // pays : un nom ; capitales : nom de la capitale (gras) + nom du pays (plus petit, dessous)
+        label.textContent = '';
+        if (!capsMode) { label.textContent = countryName(code); return }
+        const ns = 'http://www.w3.org/2000/svg', a = document.createElementNS(ns, 'tspan'), b = document.createElementNS(ns, 'tspan');
+        a.setAttribute('class', 'cap-main'); a.textContent = capName(code);
+        b.setAttribute('class', 'cap-sub'); b.setAttribute('x', label.getAttribute('x')); b.setAttribute('dy', '1.25em'); b.textContent = countryName(code);
+        label.appendChild(a); label.appendChild(b);
+      }
+      function refreshLabels() { document.querySelectorAll('.country-label').forEach(el => fillLabel(el, el.dataset.code)); setView() }
+      function applyModeTexts() {
+        $('capsLabel').textContent = t('capsMode'); $('targetLabel').textContent = t(capsMode ? 'targetCap' : 'target');
+        if ($('playBtn').dataset.finished !== '1') $('instruction').textContent = qInstr();
+        if (current) { $('targetName').textContent = questionText(current); $('targetCode').textContent = capsMode ? '🏛' : current }
+      }
+      // ===== Sons : bip aigu (bonne réponse) / bip grave (erreur) ; une icône (sans texte) permet de couper ou remettre le son =====
+      let audioCtx = null, soundOn = true; const SND = { fr: 'Activer / couper le son', en: 'Sound on / off', ar: 'تشغيل / كتم الصوت' };
+      try { soundOn = localStorage.getItem('geoSound') !== '0' } catch (e) { }
+      function beep(kind) {
+        if (!soundOn) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+          audioCtx = audioCtx || new AC(); if (audioCtx.state === 'suspended') audioCtx.resume();
+          const c = audioCtx, t0 = c.currentTime + .005, good = kind === 'ok';
+          const out = c.createGain(), lp = c.createBiquadFilter();
+          out.gain.value = .8; lp.type = 'lowpass'; lp.frequency.value = good ? 9000 : 1100; out.connect(lp); lp.connect(c.destination);
+          // une « note » = un oscillateur à attaque très courte et déclin exponentiel (évite les clics et le côté « bip d'alarme »)
+          const partial = (type, f0, f1, vol, dur) => {
+            const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t0);
+            if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+            g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .008); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+            o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + dur + .03);
+          };
+          if (good) { partial('sine', 1760, 1760, .30, .55); partial('sine', 3520, 3520, .10, .30); partial('sine', 5274, 5274, .04, .18); }   // aigu : « ding » cristallin (timbre de cloche)
+          else { partial('sine', 165, 105, .42, .38); partial('triangle', 330, 210, .14, .30); }                                                // grave : coup sourd descendant
+        } catch (e) { }
+      }
+      function updateSoundBtn() { const b = $('soundBtn'); b.textContent = soundOn ? '🔊' : '🔇'; b.setAttribute('aria-pressed', String(soundOn)); b.title = SND[lang] || SND.fr; b.setAttribute('aria-label', b.title) }
+      $('soundBtn').addEventListener('click', () => { soundOn = !soundOn; try { localStorage.setItem('geoSound', soundOn ? '1' : '0') } catch (e) { } updateSoundBtn(); if (soundOn) beep('ok') });
+      $('language').addEventListener('change', () => setTimeout(updateSoundBtn, 0)); updateSoundBtn();
       function showCountryLabel(code, path) {
         const layer = $('mapLayer'); const old = layer.querySelector('.country-label[data-code="' + code + '"]'); if (old) old.remove();
         const b = path.getBBox(); const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        label.setAttribute('class', 'country-label'); label.setAttribute('data-code', code); label.setAttribute('x', b.x + b.width / 2); label.setAttribute('y', b.y + b.height / 2);
+        label.setAttribute('class', 'country-label' + (path.classList.contains('missed') ? ' missed-label' : '')); label.setAttribute('data-code', code); label.setAttribute('x', b.x + b.width / 2); label.setAttribute('y', b.y + b.height / 2);
         if (path.dataset.mx) { label.dataset.mx = path.dataset.mx; label.dataset.my = path.dataset.my }
-        const name = countryName(code); label.textContent = name;
-        const size = Math.max(8, Math.min(13, b.width / Math.max(4, name.length) * 1.55)); label.dataset.bs = size; label.setAttribute('font-size', size * labelK());
-        layer.appendChild(label);
+        fillLabel(label, code); const name = capsMode && capName(code).length > countryName(code).length ? capName(code) : countryName(code);
+        const size = Math.max(8, Math.min(13, b.width / Math.max(4, name.length) * 1.55)); label.dataset.bs = size;
+        layer.appendChild(label); setView();
       }
       function clicked(code, path) {
         if (Date.now() < suppressUntil) return;
         if (path.classList.contains('found') || path.classList.contains('missed')) { showInfo(code); return }
         if (!started || !current || locked) return;
         if (code === current) {
-          path.classList.add('found'); showCountryLabel(code, path); showInfo(code, true); score++; done++; locked = true; status(t('correct'), 'good'); updateStats();
+          beep('ok'); path.classList.add('found'); showCountryLabel(code, path); showInfo(code, true); score++; done++; locked = true; status(t('correct'), 'good'); updateStats();
           later(() => { if (done === features.length) finish(); else randomQuestion() }, 850);
         } else {
-          attempts--; path.classList.add('wrong'); status(attempts ? t('remaining', { n: attempts }) : t('failed'), 'bad'); updateStats();
+          attempts--; beep('bad'); path.classList.add('wrong'); status(attempts ? t('remaining', { n: attempts }) : t('failed'), 'bad'); updateStats();
           setTimeout(() => path.classList.remove('wrong'), 1500);
-          if (attempts === 0) { const target = byCode.get(current); if (target) { target.classList.add('missed'); revealOnMap(current); } done++; locked = true; updateStats(); later(() => { if (done === features.length) finish(); else randomQuestion() }, 1400) }
+          if (attempts === 0) { const target = byCode.get(current); if (target) { target.classList.add('missed'); showCountryLabel(current, target); revealOnMap(current); } done++; locked = true; updateStats(); later(() => { if (done === features.length) finish(); else randomQuestion() }, 1400) }
         }
       }
       let animId = 0, dotObs = null;
@@ -1818,13 +2053,16 @@
       let base = { x: 0, y: 0, w: 1000, h: 720 }, view = { ...base };
       function metrics(vw) { const r = $('europeMap').getBoundingClientRect(); const k = Math.min(r.width / vw.w, r.height / vw.h) || 1; return { r, s: k, ox: (r.width - vw.w * k) / 2, oy: (r.height - vw.h * k) / 2 } }
       function clientToSvg(cx, cy) { const m = metrics(view); return [view.x + (cx - m.r.left - m.ox) / m.s, view.y + (cy - m.r.top - m.oy) / m.s] }
-      function labelK() { return Math.max(1, Math.min(2.6, 9 / (10 * metrics(view).s))) }   // garde des noms lisibles à l'écran (petits écrans, dézoom)
-      function setView() {
-        $('europeMap').setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.h}`);
-        const sc = metrics(view).s, k = Math.max(1, Math.min(2.6, 9 / (10 * sc))), rU = (isApp() ? (window.innerWidth < 420 ? 6.5 : 8) : 9) / sc;   // taille des repères (en pixels écran constants)
+      // Noms et repères : taille quasi constante À L'ÉCRAN (ils ne grossissent plus avec le zoom). Le CSS impose font-size : on règle donc le style en ligne.
+      function layoutMarks(scL, scD, dotPx) {
+        const rU = (dotPx || (isApp() ? (window.innerWidth < 420 ? 6.5 : 8) : 9)) / scD, zoom = Math.max(.5, base.w / view.w);
         document.querySelectorAll('.country-dot').forEach(d => d.setAttribute('r', rU.toFixed(2)));
-        document.querySelectorAll('.country-label').forEach(l => { const fs = (+l.dataset.bs || 10) * k; l.setAttribute('font-size', fs); if (l.dataset.mx) { l.setAttribute('x', l.dataset.mx); l.setAttribute('y', (+l.dataset.my + rU + fs * .95).toFixed(1)) } });
+        document.querySelectorAll('.country-label').forEach(l => {
+          const fs = Math.max(8.5, (+l.dataset.bs || 10) / 10 * 9 * Math.pow(zoom, .3)) / scL; l.style.fontSize = fs.toFixed(2) + 'px'; l.style.strokeWidth = (fs * .25).toFixed(2) + 'px';
+          if (l.dataset.mx) { l.setAttribute('x', l.dataset.mx); l.querySelectorAll('.cap-sub').forEach(tp => tp.setAttribute('x', l.dataset.mx)); l.setAttribute('y', (+l.dataset.my + rU + fs * .95).toFixed(1)) }
+        });
       }
+      function setView() { $('europeMap').setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.h}`); const sc = metrics(view).s; layoutMarks(sc, sc) }
       function clampView() { const lo = base.x - base.w * .5, hi = base.x + base.w * 1.5, lo2 = base.y - base.h * .5, hi2 = base.y + base.h * 1.5, cx = view.x + view.w / 2, cy = view.y + view.h / 2; view.x += Math.min(hi, Math.max(lo, cx)) - cx; view.y += Math.min(hi2, Math.max(lo2, cy)) - cy }
       // Zoom autour d'un point de l'écran (cx,cy) : le point de la carte « anchor » reste sous le doigt / le curseur
       function zoomAbout(nw, cx, cy, anchor) { nw = Math.max(base.w / 12, Math.min(base.w * 3, nw)); const nh = nw * base.h / base.w, m = metrics({ w: nw, h: nh }); view = { x: anchor[0] - (cx - m.r.left - m.ox) / m.s, y: anchor[1] - (cy - m.r.top - m.oy) / m.s, w: nw, h: nh }; clampView(); setView() }
@@ -1906,7 +2144,7 @@
       // Pays transcontinentaux : la Russie est classée en Europe, mais sa partie asiatique doit aussi être tracée pour l'Asie
       const bgCountries = { asia: ['RUS'], arab: ['RUS'], muslim: ['RUS'] };
       // Territoires hors liste dont l'absence laisserait un « trou » au milieu de la carte
-      const fillCountries = { world: ['KOS', 'SAH'], europe: ['KOS'], africa: ['SAH'] };
+      const fillCountries = { world: ['SAH'], africa: ['SAH'] };
       let region = { x: 0, y: 0, w: 1000, h: 720 };
       // Cadre la zone de la liste dans l'espace disponible, quelle que soit sa forme (téléphone en hauteur, écran large…)
       function fitBase() {
@@ -2015,6 +2253,7 @@
       document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('confirmOverlay').classList.contains('open')) closeConfirm(false); else closeSheet() } });
       $('playBtn').addEventListener('click', start);
       $('restartBtn').addEventListener('click', () => { if (gameInProgress()) askConfirm('Restart', reset); else reset() });
+        $('capsMode').addEventListener('change', e => { const on = e.target.checked, apply = () => { capsMode = on; reset(); applyModeTexts() }; if (gameInProgress()) askConfirm('Mode', apply, () => { $('capsMode').checked = capsMode }); else apply() });
       const closeFoot = () => { $('footerBox').classList.remove('open'); $('infoToggle').textContent = '▾'; $('infoToggle').setAttribute('aria-expanded', 'false') };
       $('infoToggle').addEventListener('click', e => { e.stopPropagation(); const f = $('footerBox'), o = !f.classList.contains('open'); f.classList.toggle('open', o); $('infoToggle').textContent = o ? '▴' : '▾'; $('infoToggle').setAttribute('aria-expanded', String(o)) });
       document.addEventListener('click', e => { if ($('footerBox').classList.contains('open') && !$('footerBox').contains(e.target)) closeFoot() });

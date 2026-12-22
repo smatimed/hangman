@@ -277,7 +277,7 @@
     .score-number {
       font-size: 1.7rem;
       font-weight: 800;
-      color: var(--green);
+      color: #8b4513;
       line-height: 1.1
     }
 
@@ -523,6 +523,12 @@
     .map-label.found-label {
       fill: #fff;
       stroke: #17613d;
+      stroke-width: 2px
+    }
+
+    .revealed-label {
+      fill: #fff;
+      stroke: #8a4b00;
       stroke-width: 2px
     }
 
@@ -1099,6 +1105,70 @@
       border-color: #b82a38;
       color: #fff
     }
+
+    /* ===== Boutons de fin de partie côte à côte sur petit écran ===== */
+    @media (max-width:991.98px),(max-height:520px) and (orientation:landscape) {
+      .actions {
+        display: flex;
+        gap: 8px
+      }
+
+      .actions .btn {
+        flex: 1 1 0;
+        width: auto !important;
+        margin: 0 !important
+      }
+    }
+
+    /* ===== Chronomètre ===== */
+    .timer {
+      font-size: .74rem;
+      font-weight: 700;
+      color: #5b7568;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap
+    }
+
+    @media (max-width:420px) {
+      .timer {
+        font-size: .62rem;
+        margin-top: 0
+      }
+    }
+
+    /* ===== Options de jeu regroupées dans l'en-tête ===== */
+    .header-toggles {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    @media (max-width:991.98px),(max-height:520px) and (orientation:landscape) {
+      .header-toggles {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px
+      }
+    }
+
+    @media (max-height:520px) and (orientation:landscape) {
+      .header-toggles {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px
+      }
+    }
+
+    /* ===== Étiquettes en mode codes : code en gras, nom dessous ===== */
+    .lab-main {
+      font-weight: 800
+    }
+
+    .lab-sub {
+      font-size: .8em;
+      font-weight: 600
+    }
   </style>
 </head>
 
@@ -1111,11 +1181,14 @@
           <div class="brand-copy">
             <div class="eyebrow" data-i18n="subtitle">Jeu géographique</div>
             <h1 data-i18n="title">À la découverte des 69 wilayas</h1>
-            <div class="byline">Par Mohamed SMATI (via IA) · version 1 du 18/12/2026</div>
+            <div class="byline">Par Mohamed SMATI (via IA) · version 2.1 du 21/12/2026</div>
           </div>
         </div>
         <div class="header-controls">
-          <label class="names-toggle" for="showNames"><input type="checkbox" id="showNames" checked><span data-i18n="showNames">Afficher les noms</span></label>
+          <div class="header-toggles">
+            <label class="names-toggle" for="showNames"><input type="checkbox" id="showNames" checked><span data-i18n="showNames">Afficher les noms</span></label>
+            <label class="names-toggle" for="codesMode"><input type="checkbox" id="codesMode"><span id="codesLabel">Jouer les codes wilaya</span></label>
+          </div>
           <select id="language" class="form-select lang-select" aria-label="Language">
             <option value="fr">Français</option>
             <option value="ar">العربية</option>
@@ -1136,9 +1209,10 @@
           <div class="score-card text-center">
             <div class="score-number" id="score">0</div>
             <div class="score-label" data-i18n="score">Score</div>
+            <div class="timer" id="timer">⏱ 00:00</div>
           </div>
           <div class="target-box" aria-live="polite">
-            <div class="target-label small text-secondary fw-semibold mb-2" data-i18n="target">Wilaya à trouver</div>
+            <div class="target-label small text-secondary fw-semibold mb-2" id="targetLabel" data-i18n="target">Wilaya à trouver</div>
             <div class="target-number" id="targetCode">—</div>
             <div class="target-name" id="targetName" data-i18n="pressPlay">Appuyez sur Jouer</div>
             <div class="target-hint" id="targetHint" data-i18n="instruction">Repérez cette wilaya sur la carte.</div>
@@ -1146,6 +1220,7 @@
           <div class="actions">
             <button id="playBtn" class="btn btn-play w-100"><span id="playText" data-i18n="play">▶ Jouer</span></button>
             <button id="restartBtn" class="btn btn-outline-soft w-100 d-none" data-i18n="restart">↻ Recommencer</button>
+            <button id="shareBtn" class="btn btn-outline-soft w-100 mt-2 d-none" data-i18n="share">📤 Partager</button>
           </div>
           <div class="progress-block">
             <div class="stat-line"><span data-i18n="progress">Progression</span><strong id="progressText">0 / 69</strong></div>
@@ -1171,7 +1246,7 @@
           </div>
           <div id="mapWrap">
             <div class="loading" id="mapLoading" data-i18n="loading">Chargement de la carte…</div>
-            <div class="map-controls" aria-label="Map zoom"><button type="button" id="zoomIn" title="Zoom +" aria-label="Zoom in">+</button><button type="button" id="zoomOut" title="Zoom -" aria-label="Zoom out">−</button><button type="button" id="zoomReset" title="Réinitialiser" aria-label="Reset zoom">⟲</button></div><svg id="algeriaMap" viewBox="0 0 900 720" role="img" aria-label="Carte interactive des wilayas d'Algérie" style="display:none"></svg>
+            <div class="map-controls" aria-label="Map zoom"><button type="button" id="zoomIn" title="Zoom +" aria-label="Zoom in">+</button><button type="button" id="zoomOut" title="Zoom -" aria-label="Zoom out">−</button><button type="button" id="zoomReset" title="Réinitialiser" aria-label="Reset zoom">⟲</button><button type="button" id="soundBtn" aria-pressed="true">🔊</button></div><svg id="algeriaMap" viewBox="0 0 900 720" role="img" aria-label="Carte interactive des wilayas d'Algérie" style="display:none"></svg>
           </div>
           <div class="legend"><span><i class="swatch" style="background:#dce9df"></i><span data-i18n="legendToFind">À trouver</span></span><span><i class="swatch" style="background:#35a66c"></i><span data-i18n="legendFound">Trouvée</span></span><span><i class="swatch" style="background:#e34d59"></i><span data-i18n="legendWrong">Mauvais choix</span></span><span><i class="swatch" style="background:#f2c45c"></i><span data-i18n="legendMissed">Révélée après 3 erreurs</span></span></div>
         </div>
@@ -1211,7 +1286,7 @@
       const t = (key, vars = {}) => Object.entries(vars).reduce((s, [k, v]) => s.replaceAll('{' + k + '}', v), translations[lang][key] || key);
       function codeOf(f) { return String(f.properties.code || f.properties.ref || '').padStart(2, '0'); }
       function getName(code) { const n = names[code] || {}; return lang === 'ar' ? (n.ar || n.fr || '') : lang === 'en' ? (n.en || n.fr || '') : (n.fr || n.en || ''); }
-      function applyLanguage() { document.documentElement.lang = lang; document.body.dir = lang === 'ar' ? 'rtl' : 'ltr'; document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (translations[lang][k]) el.textContent = translations[lang][k]; }); $('mapCount').textContent = lang === 'ar' ? '69 ولاية' : lang === 'en' ? '69 wilayas' : '69 wilayas'; $('algeriaMap').setAttribute('aria-label', t('mapAria')); if (current) { $('targetName').textContent = getName(current); $('targetCode').textContent = current; } updateStats(); }
+      function applyLanguage() { document.documentElement.lang = lang; document.body.dir = lang === 'ar' ? 'rtl' : 'ltr'; document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (translations[lang][k]) el.textContent = translations[lang][k]; }); $('mapCount').textContent = lang === 'ar' ? '69 ولاية' : lang === 'en' ? '69 wilayas' : '69 wilayas'; $('algeriaMap').setAttribute('aria-label', t('mapAria')); if (current) { $('targetName').textContent = questionName(current); $('targetCode').textContent = current; } applyModeTexts(); updateStats(); }
       function setStatus(message, type = '') { const el = $('status'); el.textContent = message; el.className = 'status' + (type ? ' ' + type : ''); }
       function updateStats() { $('score').textContent = score; $('progressText').textContent = `${completed} / 69`; $('progressBar').style.width = (completed / TOTAL * 100) + '%'; $('progress').setAttribute('aria-valuenow', completed); $('attemptText').textContent = started && !isFinished() ? t('attemptFormat', { n: attempts }) : '— / 3'; document.querySelectorAll('.try-dot').forEach((d, i) => d.classList.toggle('used', started && i >= attempts)); }
       function isFinished() { return completed === TOTAL; }
@@ -1281,13 +1356,14 @@
         svg.style.setProperty('--lbl', size + 'px');
       }
       function zoomAt(factor, clientX, clientY) {
+        cancelAnimationFrame(animId);
         const svg = $('algeriaMap'), rect = svg.getBoundingClientRect();
         const px = clientX == null ? rect.left + rect.width / 2 : clientX, py = clientY == null ? rect.top + rect.height / 2 : clientY;
         const [x, y] = toView(px, py);
         const next = Math.max(1, Math.min(16, zoomScale * factor));
         const ratio = next / zoomScale; panX = x - (x - panX) * ratio; panY = y - (y - panY) * ratio; zoomScale = next; clampPan(); applyMapTransform();
       }
-      function resetMapZoom() { zoomScale = 1; panX = 0; panY = 0; applyMapTransform(); }
+      function resetMapZoom() { cancelAnimationFrame(animId); zoomScale = 1; panX = 0; panY = 0; applyMapTransform(); }
       function initMapControls() {
         $('zoomIn').addEventListener('click', () => zoomAt(1.35)); $('zoomOut').addEventListener('click', () => zoomAt(1 / 1.35)); $('zoomReset').addEventListener('click', resetMapZoom);
         const svg = $('algeriaMap');
@@ -1297,6 +1373,7 @@
         const startPan = (x, y, moved) => { gesture = { type: 'pan', x, y, px: panX, py: panY, moved }; };
         const startPinch = () => { const [a, b] = [...pointers.values()]; gesture = { type: 'pinch', d: Math.hypot(a.x - b.x, a.y - b.y) || 1, z: zoomScale, px: panX, py: panY, v: toView((a.x + b.x) / 2, (a.y + b.y) / 2) }; svg.classList.add('panning'); };
         svg.addEventListener('pointerdown', e => {
+          cancelAnimationFrame(animId);
           if (e.pointerType === 'mouse' && e.button !== 0) return;
           pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
           if (pointers.size === 1) startPan(e.clientX, e.clientY, false);
@@ -1332,22 +1409,204 @@
         else window.addEventListener('resize', updateMapScale);
       }
       function paint(code, kind) { const p = document.querySelector(`.wilaya[data-code="${code}"]`); if (p) p.classList.add(kind); }
-      function addLabel(code) {
+      function addLabel(code, kind) {
         const f = byCode.get(code); if (!f) return; const b = projectedBounds(f); if (!b.every(Number.isFinite)) return;
         const ns = 'http://www.w3.org/2000/svg', label = document.createElementNS(ns, 'text');
-        label.setAttribute('class', 'map-label found-label'); label.setAttribute('data-code', code); label.setAttribute('x', (b[0] + b[2]) / 2); label.setAttribute('y', (b[1] + b[3]) / 2); label.textContent = getName(code); mapLayer.appendChild(label);
+        label.setAttribute('class', 'map-label ' + (kind === 'revealed' ? 'revealed-label' : 'found-label')); label.setAttribute('data-code', code); label.setAttribute('x', (b[0] + b[2]) / 2); label.setAttribute('y', (b[1] + b[3]) / 2); fillLabel(label, code); mapLayer.appendChild(label);
       }
-      function updateLabels() { document.querySelectorAll('#algeriaMap .map-label').forEach(e => e.remove()); features.forEach(f => { const c = codeOf(f); if (f.status === 'found') addLabel(c); }); }
-      function nextQuestion() { if (isFinished()) { finish(); return; } if (!remaining.length) { finish(); return; } current = remaining.shift(); attempts = 3; locked = false; $('targetCode').textContent = current; $('targetName').textContent = getName(current); $('targetHint').textContent = t('instruction'); $('playBtn').classList.add('d-none'); $('restartBtn').classList.remove('d-none'); updateStats(); setStatus(t('instruction')); }
+      function updateLabels() { document.querySelectorAll('#algeriaMap .map-label').forEach(e => e.remove()); features.forEach(f => { const c = codeOf(f); if (f.status === 'found') addLabel(c); else if (f.status === 'revealed') addLabel(c, 'revealed'); }); }
+      function nextQuestion() { if (isFinished()) { finish(); return; } if (!remaining.length) { finish(); return; } current = remaining.shift(); attempts = 3; locked = false; $('targetCode').textContent = current; $('targetName').textContent = questionName(current); $('targetHint').textContent = qInstr(); $('playBtn').classList.add('d-none'); $('restartBtn').classList.remove('d-none'); updateStats(); setStatus(t('instruction')); }
+      
+      Object.assign(translations.fr, { share: '📤 Partager', shareFound: 'trouvées', shareMissed: 'révélées', shareDone: 'Image enregistrée.', shareFail: 'Impossible de créer l’image.' });
+      Object.assign(translations.en, { share: '📤 Share', shareFound: 'found', shareMissed: 'revealed', shareDone: 'Image saved.', shareFail: 'Could not create the image.' });
+      Object.assign(translations.ar, { share: '📤 مشاركة', shareFound: 'مكتشفة', shareMissed: 'مكشوفة', shareDone: 'تم حفظ الصورة.', shareFail: 'تعذّر إنشاء الصورة.' });
+      // ===== Partage de fin de partie : image « carte entière + score » ; partagée sur smartphone, enregistrée sur PC =====
+      const isMobileDevice = () => /Android|iPhone|iPad|iPod|Mobile|Silk/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches));
+      function shareLegend(skipTxt) {   // 1er élément (couleur « à trouver ») = « Passés » ; retiré s'il n'y en a aucun
+        return [...document.querySelectorAll('.legend > span')].filter(sp => !sp.querySelector('#legendWrong,[data-i18n="legendWrong"]')).map((sp, i) => { const el = sp.querySelector('i'); return { color: el ? getComputedStyle(el).backgroundColor : '#ccc', text: i === 0 ? (skipTxt || '') : sp.textContent.trim() } }).filter(it => it.text)
+      }
+      // Transforme la carte SVG affichée en image : les styles calculés sont copiés « en ligne » (la feuille de style de la page n'existe pas dans une image)
+      function svgToImage(svgEl, vb, wPx, hPx, liveScale) {
+        return new Promise((resolve, reject) => {
+          const clone = svgEl.cloneNode(true), src = svgEl.querySelectorAll('*'), dst = clone.querySelectorAll('*');
+          const props = ['fill', 'fill-opacity', 'fill-rule', 'stroke', 'stroke-width', 'stroke-opacity', 'stroke-linejoin', 'stroke-linecap', 'opacity', 'display', 'visibility', 'font-size', 'font-weight', 'font-family', 'paint-order', 'text-anchor'];
+          src.forEach((el, i) => {
+            const cs = getComputedStyle(el); let st = '';
+            props.forEach(p => { const v = cs.getPropertyValue(p); if (v) st += p + ':' + v + ';' });
+            if (cs.getPropertyValue('vector-effect') === 'non-scaling-stroke') {   // traits d'épaisseur constante à l'écran -> épaisseur proportionnelle dans l'image
+              const sw = parseFloat(cs.getPropertyValue('stroke-width')) || 0; st = st.replace(/stroke-width:[^;]*;/, '') + 'stroke-width:' + (sw / Math.max(liveScale, .7)).toFixed(3) + ';';
+            }
+            dst[i].setAttribute('style', st); dst[i].removeAttribute('class');
+          });
+          ['class', 'style', 'role', 'aria-label'].forEach(a => clone.removeAttribute(a));
+          clone.setAttribute('width', wPx); clone.setAttribute('height', hPx); clone.setAttribute('viewBox', vb.join(' '));
+          const xml = new XMLSerializer().serializeToString(clone), img = new Image();
+          img.onload = () => resolve(img); img.onerror = () => reject(new Error('svg')); img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(xml)));
+        });
+      }
+      function roundRect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath() }
+      async function buildShareImage(o) {
+        const S = 2, W = 1080, P = 48, mapW = W - 2 * P, mapH = Math.round(mapW * o.vb[3] / o.vb[2]);
+        const img = await svgToImage(o.svg, o.vb, mapW * S, mapH * S, o.liveScale);
+        const hHead = 178, hScore = 172, hLegend = 86, hFoot = 96, H = hHead + hScore + mapH + 14 + hLegend + hFoot;
+        const cv = document.createElement('canvas'); cv.width = W * S; cv.height = H * S; const c = cv.getContext('2d'); c.scale(S, S);
+        const F = 'Inter, "Segoe UI", Roboto, Helvetica, Arial, "Noto Sans Arabic", sans-serif', rtl = !!o.rtl, X = rtl ? W - P : P, ALIGN = rtl ? 'right' : 'left', OPP = rtl ? 'left' : 'right';
+        const fit = (txt, weight, size, maxW) => { let s = size; do { c.font = weight + ' ' + s + 'px ' + F; s -= 2 } while (c.measureText(txt).width > maxW && s > 14); return s + 2 };
+        c.direction = rtl ? 'rtl' : 'ltr'; c.textBaseline = 'alphabetic';
+        c.fillStyle = '#f3f8f5'; c.fillRect(0, 0, W, H);
+        // en-tête
+        const gr = c.createLinearGradient(0, 0, W, hHead); gr.addColorStop(0, '#0f3326'); gr.addColorStop(1, '#1f7049'); c.fillStyle = gr; c.fillRect(0, 0, W, hHead);
+        c.textAlign = ALIGN; c.fillStyle = '#fff'; fit(o.title, 800, 56, W - 2 * P); c.fillText(o.title, X, 92);
+        c.fillStyle = '#cfe6d9'; fit(o.subtitle, 500, 32, W - 2 * P); c.fillText(o.subtitle, X, 144);
+        // carte « score »
+        const cy = hHead + 22, ch = hScore - 22; c.fillStyle = '#fff'; roundRect(c, P, cy, W - 2 * P, ch, 24); c.fill(); c.strokeStyle = '#dbe7df'; c.lineWidth = 2; c.stroke();
+        c.textAlign = ALIGN; const IX = rtl ? W - P - 34 : P + 34;
+        c.fillStyle = '#6b8076'; c.font = '600 26px ' + F; c.fillText(o.scoreLabel, IX, cy + 40);
+        c.fillStyle = '#8b4513'; c.font = '800 70px ' + F; c.fillText('\u2066' + o.score + ' / ' + o.total + '\u2069', IX, cy + 104);
+        if (o.time) {   // temps de jeu : horloge dessinée + durée (sous le score)
+          const y = cy + 138, ix = rtl ? IX - 13 : IX + 13; c.font = '700 28px ' + F; c.fillStyle = '#244a39'; c.fillText(o.timeLabel + ' : \u2066' + o.time + '\u2069', rtl ? IX - 38 : IX + 38, y);
+          c.strokeStyle = '#6b8076'; c.lineWidth = 3; c.beginPath(); c.arc(ix, y - 9, 12, 0, 7); c.stroke(); c.beginPath(); c.moveTo(ix, y - 9); c.lineTo(ix, y - 17); c.moveTo(ix, y - 9); c.lineTo(ix + 7, y - 6); c.stroke();
+        }
+        const SX = rtl ? P + 34 : W - P - 34; c.textAlign = OPP; c.font = '700 28px ' + F;
+        const rows = [[o.found, o.foundTxt, '#35a66c', '#35a66c'], [o.missed, o.missedTxt, '#f2c45c', '#f2c45c']];
+        if (o.passed > 0) rows.push([o.passed, o.passedTxt, '#dce9df', '#8aa396']);
+        rows.forEach(([n, txt, col, bd], k) => {
+          const y = cy + 44 + k * 40, label = '\u2066' + n + '\u2069 ' + txt; c.fillStyle = '#244a39'; c.fillText(label, rtl ? SX + 38 : SX - 38, y);
+          c.fillStyle = col; roundRect(c, rtl ? SX : SX - 26, y - 22, 26, 26, 7); c.fill(); c.strokeStyle = bd; c.lineWidth = 1.5; c.stroke();
+        });
+        // carte
+        const my = hHead + hScore + 6; c.save(); roundRect(c, P, my, mapW, mapH, 22); c.clip();
+        const g2 = c.createLinearGradient(0, my, 0, my + mapH); g2.addColorStop(0, '#eaf2ed'); g2.addColorStop(1, '#f8faf8'); c.fillStyle = g2; c.fillRect(P, my, mapW, mapH); c.drawImage(img, P, my, mapW, mapH); c.restore();
+        c.strokeStyle = '#d4dfd7'; c.lineWidth = 2; roundRect(c, P, my, mapW, mapH, 22); c.stroke();
+        // légende
+        const ly = my + mapH + 14, items = (o.legend || []).slice(0, 5); let fs = 24, gap = 34, total;
+        const widths = () => items.map(it => { c.font = '600 ' + fs + 'px ' + F; return 26 + 10 + c.measureText(it.text).width });
+        let ws = widths(); total = ws.reduce((a, b) => a + b, 0) + gap * Math.max(0, items.length - 1);
+        while (total > mapW && fs > 12) { fs -= 1; ws = widths(); total = ws.reduce((a, b) => a + b, 0) + gap * Math.max(0, items.length - 1) }
+        let x = rtl ? W - P : P; c.textAlign = ALIGN; c.font = '600 ' + fs + 'px ' + F;
+        items.forEach((it, i) => {
+          const y = ly + 46; c.fillStyle = it.color; roundRect(c, rtl ? x - 26 : x, y - 22, 26, 26, 7); c.fill(); c.strokeStyle = '#0003'; c.lineWidth = 1; c.stroke();
+          c.fillStyle = '#2e4a3c'; c.fillText(it.text, rtl ? x - 36 : x + 36, y); x += (rtl ? -1 : 1) * (ws[i] + gap);
+        });
+        // pied de page
+        c.strokeStyle = '#d4dfd7'; c.lineWidth = 2; c.beginPath(); c.moveTo(P, H - hFoot + 6); c.lineTo(W - P, H - hFoot + 6); c.stroke();
+        c.textAlign = 'center'; c.fillStyle = '#6b8076'; fit(o.byline, 500, 24, W - 2 * P); c.fillText(o.byline, W / 2, H - 38);
+        return await new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('png')), 'image/png'));
+      }
+      async function saveImage(blob, name) {   // PC : fenêtre « Enregistrer sous » si le navigateur le permet, sinon téléchargement direct
+        if (window.showSaveFilePicker) {
+          try { const h = await window.showSaveFilePicker({ suggestedName: name, types: [{ description: 'Image PNG', accept: { 'image/png': ['.png'] } }] }); const w = await h.createWritable(); await w.write(blob); await w.close(); return 'saved' }
+          catch (e) { if (e && e.name === 'AbortError') return 'cancel' }
+        }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); return 'saved';
+      }
+      async function doShare() {
+        const btn = $('shareBtn'); if (btn.disabled) return; btn.disabled = true; const cfg = shareConfig();
+        try {
+          cfg.prepare();   // la carte est remise à l'échelle pour être entièrement visible
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+          const o = cfg.build(), blob = await buildShareImage(o), file = new File([blob], o.fileName, { type: 'image/png' });
+          if (isMobileDevice() && navigator.canShare && navigator.canShare({ files: [file] })) {   // smartphone : toutes les destinations de partage (WhatsApp, Viber, Messenger…)
+            try { await navigator.share({ files: [file], title: o.title, text: o.message }) } catch (e) { if (!e || e.name !== 'AbortError') { await saveImage(blob, o.fileName); cfg.notify(t('shareDone'), 'good') } }
+          } else { const r = await saveImage(blob, o.fileName); if (r === 'saved') cfg.notify(t('shareDone'), 'good') }
+        } catch (e) { console.error(e); cfg.notify(t('shareFail'), 'bad') }
+        finally { btn.disabled = false; if (cfg.done) cfg.done() }
+      }
+      $('shareBtn').addEventListener('click', doShare);
+
+
+
+      const shareConfig = () => ({
+        prepare() { resetMapZoom() },
+        build() {
+          const total = features.length, missed = completed - score, title = document.querySelector('h1').textContent, sub = $('mapCount').textContent + (codesMode ? ' · ' + t('codesShort') : ''), passed = Math.max(0, total - score - missed);
+          return { svg: $('algeriaMap'), vb: [0, 0, 900, 720], liveScale: viewScale(), title, subtitle: sub, scoreLabel: document.querySelector('.score-label').textContent, score, total, found: score, missed, passed, passedTxt: t('shareSkipped'), time: fmtTime(tElapsed), timeLabel: t('timeLabel'), foundTxt: t('shareFound'), missedTxt: t('shareMissed'), byline: (document.querySelector('.byline') || {}).textContent || '', rtl: lang === 'ar', legend: shareLegend(passed ? t('legendSkipped') : null), fileName: 'wilayas-algerie-' + (codesMode ? 'codes-' : '') + score + '-sur-' + total + '.png', message: title + ' : ' + score + ' / ' + total + ' · ' + fmtTime(tElapsed) };
+        },
+        notify: (m, ty) => setStatus(m, ty)
+      });
+
+            // ===== Chronomètre : affiché seconde par seconde, arrêté à la fin de la partie =====
+      Object.assign(translations.fr, { timeLabel: 'Temps' }); Object.assign(translations.en, { timeLabel: 'Time' }); Object.assign(translations.ar, { timeLabel: 'الوقت' });
+      let tStart = 0, tElapsed = 0, tTimer = null;
+      function fmtTime(sec) { const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60, p = n => String(n).padStart(2, '0'); return (h ? h + ':' : '') + p(m) + ':' + p(s) }
+      function renderTimer() { const el = $('timer'); if (el) el.textContent = '⏱ ' + fmtTime(tElapsed) }
+      function timerReset() { clearInterval(tTimer); tTimer = null; tElapsed = 0; renderTimer() }
+      function timerStart() { timerReset(); tStart = Date.now(); tTimer = setInterval(() => { tElapsed = Math.floor((Date.now() - tStart) / 1000); renderTimer() }, 250) }
+      function timerStop() { if (tTimer) { clearInterval(tTimer); tTimer = null; tElapsed = Math.floor((Date.now() - tStart) / 1000); renderTimer() } }
+      const withTime = msg => msg + ' · ' + t('timeLabel') + ' : ' + fmtTime(tElapsed);
+            // ===== Mode « Jouer les codes wilaya » : on cherche la wilaya portant un code (le jeu ne change pas, seuls les libellés changent) =====
+      Object.assign(translations.fr, { codesMode: 'Jouer les codes wilaya', targetCode: 'Code wilaya à trouver', codeAsk: 'Quelle est cette wilaya ?', instructionCode: 'Cliquez sur la wilaya portant ce code.', codesShort: 'Codes', cModeTitle: 'Changer de mode de jeu ?', cModeText: 'La partie en cours sera perdue. Une nouvelle partie démarrera avec le mode choisi.', cModeYes: 'Changer de mode', shareSkipped: 'passées', legendSkipped: 'Passées' });
+      Object.assign(translations.en, { codesMode: 'Play wilaya codes', targetCode: 'Wilaya code to find', codeAsk: 'Which wilaya is this?', instructionCode: 'Click the wilaya with this code.', codesShort: 'Codes', cModeTitle: 'Change game mode?', cModeText: 'The current game will be lost. A new game will start with the chosen mode.', cModeYes: 'Change mode', shareSkipped: 'skipped', legendSkipped: 'Skipped' });
+      Object.assign(translations.ar, { codesMode: 'لعب رموز الولايات', targetCode: 'رمز الولاية المطلوب', codeAsk: 'ما هي هذه الولاية؟', instructionCode: 'انقر على الولاية التي تحمل هذا الرمز.', codesShort: 'الرموز', cModeTitle: 'هل تريد تغيير نمط اللعب؟', cModeText: 'ستضيع اللعبة الحالية، وستبدأ لعبة جديدة بالنمط المختار.', cModeYes: 'غيّر النمط', shareSkipped: 'متجاوزة', legendSkipped: 'متجاوزة' });
+      let codesMode = false, pendingYes = null, pendingNo = null;
+      const questionName = code => codesMode ? t('codeAsk') : getName(code);
+      const qInstr = () => t(codesMode ? 'instructionCode' : 'instruction');
+      function fillLabel(label, code) {   // noms : un nom ; codes : code (gras) + nom de la wilaya (plus petit, dessous)
+        label.textContent = '';
+        if (!codesMode) { label.textContent = getName(code); return }
+        const ns = 'http://www.w3.org/2000/svg', a = document.createElementNS(ns, 'tspan'), b = document.createElementNS(ns, 'tspan');
+        a.setAttribute('class', 'lab-main'); a.textContent = code;
+        b.setAttribute('class', 'lab-sub'); b.setAttribute('x', label.getAttribute('x')); b.setAttribute('dy', '1.2em'); b.textContent = getName(code);
+        label.appendChild(a); label.appendChild(b);
+      }
+      function applyModeTexts() {
+        $('codesLabel').textContent = t('codesMode'); $('targetLabel').textContent = t(codesMode ? 'targetCode' : 'target');
+        if (!isFinished()) $('targetHint').textContent = qInstr();
+        if (current) $('targetName').textContent = questionName(current);
+      }
+      // ===== Sons : bip aigu (bonne réponse) / bip grave (erreur) ; une icône (sans texte) permet de couper ou remettre le son =====
+      let audioCtx = null, soundOn = true; const SND = { fr: 'Activer / couper le son', en: 'Sound on / off', ar: 'تشغيل / كتم الصوت' };
+      try { soundOn = localStorage.getItem('geoSound') !== '0' } catch (e) { }
+      function beep(kind) {
+        if (!soundOn) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+          audioCtx = audioCtx || new AC(); if (audioCtx.state === 'suspended') audioCtx.resume();
+          const c = audioCtx, t0 = c.currentTime + .005, good = kind === 'ok';
+          const out = c.createGain(), lp = c.createBiquadFilter();
+          out.gain.value = .8; lp.type = 'lowpass'; lp.frequency.value = good ? 9000 : 1100; out.connect(lp); lp.connect(c.destination);
+          // une « note » = un oscillateur à attaque très courte et déclin exponentiel (évite les clics et le côté « bip d'alarme »)
+          const partial = (type, f0, f1, vol, dur) => {
+            const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t0);
+            if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+            g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .008); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+            o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + dur + .03);
+          };
+          if (good) { partial('sine', 1760, 1760, .30, .55); partial('sine', 3520, 3520, .10, .30); partial('sine', 5274, 5274, .04, .18); }   // aigu : « ding » cristallin (timbre de cloche)
+          else { partial('sine', 165, 105, .42, .38); partial('triangle', 330, 210, .14, .30); }                                                // grave : coup sourd descendant
+        } catch (e) { }
+      }
+      function updateSoundBtn() { const b = $('soundBtn'); b.textContent = soundOn ? '🔊' : '🔇'; b.setAttribute('aria-pressed', String(soundOn)); b.title = SND[lang] || SND.fr; b.setAttribute('aria-label', b.title) }
+      $('soundBtn').addEventListener('click', () => { soundOn = !soundOn; try { localStorage.setItem('geoSound', soundOn ? '1' : '0') } catch (e) { } updateSoundBtn(); if (soundOn) beep('ok') });
+      $('language').addEventListener('change', () => setTimeout(updateSoundBtn, 0)); updateSoundBtn();
+
+      // Wilaya révélée après 3 erreurs : si la carte n'est pas entièrement visible, on la recentre (animation) sur elle
+      let animId = 0;
+      function revealOnMap(code) {
+        const f = byCode.get(code); if (!f) return;
+        if (zoomScale <= 1.001 && Math.abs(panX) < 1 && Math.abs(panY) < 1) return;   // carte entièrement visible : on ne bouge rien
+        const b = projectedBounds(f); if (!b.every(Number.isFinite)) return;
+        const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, bw = Math.max(1, b[2] - b[0]), bh = Math.max(1, b[3] - b[1]);
+        const r = $('algeriaMap').getBoundingClientRect(), sc = viewScale() || 1, visW = r.width / sc, visH = r.height / sc;
+        const [vx, vy] = toView(r.left + r.width / 2, r.top + r.height / 2);
+        const nz = Math.max(1, Math.min(zoomScale, visW * .8 / bw, visH * .8 / bh));   // wilaya plus grande que la vue : on dézoome pour la voir en entier
+        const mg = 120, npx = Math.min(mg, Math.max(900 * (1 - nz) - mg, vx - nz * cx)), npy = Math.min(mg, Math.max(720 * (1 - nz) - mg, vy - nz * cy));
+        const z0 = zoomScale, x0 = panX, y0 = panY, t0 = performance.now(), D = 450; cancelAnimationFrame(animId);
+        (function step(now) {
+          const k = Math.min(1, ((now || performance.now()) - t0) / D), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+          zoomScale = z0 + (nz - z0) * e; panX = x0 + (npx - x0) * e; panY = y0 + (npy - y0) * e; applyMapTransform();
+          if (k < 1) animId = requestAnimationFrame(step);
+        })(t0);
+      }
       function choose(code) {
-        if (!started || !current || locked || isFinished()) return; const f = byCode.get(code); if (!f || f.status === 'found' || f.status === 'revealed' || document.querySelector(`.wilaya[data-code="${code}"]`)?.matches('.wrong,.found,.revealed')) { setStatus(t('already')); return; } if (code === current) { f.status = 'found'; score++; completed++; paint(code, 'found'); addLabel(code); setStatus(t('correct') + ' ' + getName(code), 'good'); current = null; updateStats(); if (isFinished()) { finish(); return; } locked = true; setTimeout(() => nextQuestion(), 950); return; }
-        attempts--; updateStats(); const p = document.querySelector(`.wilaya[data-code="${code}"]`); if (p) { p.classList.add('wrong'); locked = true; setTimeout(() => { p.classList.remove('wrong'); locked = false; if (attempts > 0) setStatus(t('wrong') + ' ' + t('remaining', { n: attempts }), 'bad'); else revealAnswer(); }, 1500); } else { if (attempts > 0) setStatus(t('wrong') + ' ' + t('remaining', { n: attempts }), 'bad'); else revealAnswer(); }
+        if (!started || !current || locked || isFinished()) return; const f = byCode.get(code); if (!f || f.status === 'found' || f.status === 'revealed' || document.querySelector(`.wilaya[data-code="${code}"]`)?.matches('.wrong,.found,.revealed')) { setStatus(t('already')); return; } if (code === current) { f.status = 'found'; beep('ok'); score++; completed++; paint(code, 'found'); addLabel(code); setStatus(t('correct') + ' ' + getName(code), 'good'); current = null; updateStats(); if (isFinished()) { finish(); return; } locked = true; setTimeout(() => nextQuestion(), 950); return; }
+        attempts--; beep('bad'); updateStats(); const p = document.querySelector(`.wilaya[data-code="${code}"]`); if (p) { p.classList.add('wrong'); locked = true; setTimeout(() => { p.classList.remove('wrong'); locked = false; if (attempts > 0) setStatus(t('wrong') + ' ' + t('remaining', { n: attempts }), 'bad'); else revealAnswer(); }, 1500); } else { if (attempts > 0) setStatus(t('wrong') + ' ' + t('remaining', { n: attempts }), 'bad'); else revealAnswer(); }
       }
-      function revealAnswer() { const f = byCode.get(current); if (f) { f.status = 'revealed'; completed++; paint(current, 'revealed'); } const answer = getName(current); setStatus(t('failed', { name: answer }), 'info'); current = null; updateStats(); if (isFinished()) { setTimeout(finish, 1400); return; } locked = true; setTimeout(() => { locked = false; nextQuestion(); }, 2200); }
-      function finish() { current = null; locked = true; $('targetCode').textContent = '69/69'; $('targetName').textContent = t('complete'); $('targetHint').textContent = t('finalScore', { score }); $('playBtn').classList.remove('d-none'); $('playText').textContent = t('playAgain'); $('restartBtn').classList.add('d-none'); setStatus(t('complete') + ' ' + t('finalScore', { score }), 'good'); updateStats(); }
-      function openConfirm() { const o = $('confirmOverlay'); o.classList.add('open'); o.setAttribute('aria-hidden', 'false'); $('confirmNo').focus(); }
-      function closeConfirm(restoreFocus) { const o = $('confirmOverlay'); o.classList.remove('open'); o.setAttribute('aria-hidden', 'true'); if (restoreFocus) $('restartBtn').focus(); }
-      function startGame() { score = 0; completed = 0; remaining = features.map(codeOf).sort(() => Math.random() - .5); features.forEach(f => { f.status = ''; }); document.querySelectorAll('#algeriaMap .wilaya').forEach(p => p.setAttribute('class', 'wilaya')); document.querySelectorAll('#algeriaMap .map-label').forEach(e => e.remove()); started = true; locked = false; $('playBtn').classList.add('d-none'); $('restartBtn').classList.remove('d-none'); nextQuestion(); }
+      function revealAnswer() { const f = byCode.get(current); if (f) { f.status = 'revealed'; completed++; paint(current, 'revealed'); addLabel(current, 'revealed'); revealOnMap(current); } const answer = getName(current); setStatus(t('failed', { name: answer }), 'info'); current = null; updateStats(); if (isFinished()) { setTimeout(finish, 1400); return; } locked = true; setTimeout(() => { locked = false; nextQuestion(); }, 2200); }
+      function finish() { timerStop(); current = null; locked = true; $('targetCode').textContent = '69/69'; $('targetName').textContent = t('complete'); $('targetHint').textContent = withTime(t('finalScore', { score })); $('playBtn').classList.remove('d-none'); $('playText').textContent = t('playAgain'); $('restartBtn').classList.add('d-none'); $('shareBtn').classList.remove('d-none'); setStatus(t('complete') + ' ' + withTime(t('finalScore', { score })), 'good'); updateStats(); }
+      function openConfirm(kind, onYes, onNo) { pendingYes = onYes || null; pendingNo = onNo || null; const mode = kind === 'mode'; $('confirmTitle').textContent = t(mode ? 'cModeTitle' : 'confirmTitle'); $('confirmText').textContent = t(mode ? 'cModeText' : 'confirmText'); $('confirmYes').textContent = t(mode ? 'cModeYes' : 'confirmYes'); const o = $('confirmOverlay'); o.classList.add('open'); o.setAttribute('aria-hidden', 'false'); $('confirmNo').focus(); }
+      function closeConfirm(restoreFocus) { const o = $('confirmOverlay'); o.classList.remove('open'); o.setAttribute('aria-hidden', 'true'); if (restoreFocus) { const fn = pendingNo; pendingNo = pendingYes = null; if (fn) fn(); else $('restartBtn').focus() } }
+      function startGame() { score = 0; completed = 0; remaining = features.map(codeOf).sort(() => Math.random() - .5); features.forEach(f => { f.status = ''; }); document.querySelectorAll('#algeriaMap .wilaya').forEach(p => p.setAttribute('class', 'wilaya')); document.querySelectorAll('#algeriaMap .map-label').forEach(e => e.remove()); started = true; locked = false; timerStart(); $('shareBtn').classList.add('d-none'); $('playBtn').classList.add('d-none'); $('restartBtn').classList.remove('d-none'); nextQuestion(); }
       function parseWilayaCsv(csv) {
         const lines = csv.replace(/^\uFEFF/, '').trim().split(/\r?\n/);
         const headers = lines.shift().split(',');
@@ -1366,12 +1625,13 @@
           if (features.length !== 69) throw new Error('La carte contient ' + features.length + ' polygones au lieu de 69.');
           features.forEach(f => { const c = codeOf(f); byCode.set(c, f); if (!names[c]) names[c] = { fr: 'Wilaya ' + c, ar: 'ولاية ' + c, en: 'Wilaya ' + c }; });
           drawMap(); initMapControls(); applyLanguage(); $('playBtn').addEventListener('click', startGame); $('restartBtn').addEventListener('click', () => { if (started && !isFinished()) openConfirm(); else startGame(); });
-          $('confirmYes').addEventListener('click', () => { closeConfirm(false); startGame(); });
+          $('confirmYes').addEventListener('click', () => { const fn = pendingYes; pendingYes = pendingNo = null; closeConfirm(false); (fn || startGame)(); });
           $('confirmNo').addEventListener('click', () => closeConfirm(true));
           $('confirmOverlay').addEventListener('click', e => { if (e.target === $('confirmOverlay')) closeConfirm(true); });
           document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('confirmOverlay').classList.contains('open')) closeConfirm(true); });
         } catch (err) { console.error('Erreur de chargement de la carte :', err); $('mapLoading').textContent = t('mapError') + '\n' + (err.message || err); $('mapLoading').classList.add('text-danger'); }
       }
+      $('codesMode').addEventListener('change', e => { const on = e.target.checked, apply = () => { codesMode = on; applyModeTexts(); updateLabels(); if (started && !isFinished()) startGame() }; if (started && !isFinished()) openConfirm('mode', apply, () => { $('codesMode').checked = codesMode }); else apply() });
       $('showNames').addEventListener('change', e => $('algeriaMap').classList.toggle('hide-names', !e.target.checked));
       $('language').addEventListener('change', e => { lang = e.target.value; applyLanguage(); updateLabels(); if (current) $('targetName').textContent = getName(current); });
       load();
