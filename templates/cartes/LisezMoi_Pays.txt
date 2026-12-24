@@ -18,6 +18,7 @@ On peut cliquer sur un pays pour afficher ses informations, même s'il a été t
 - Une carte facile à explorer : zoom, déplacement, et noms des pays que l'on peut afficher ou masquer.
 - Pour tous les écrans : ordinateur, tablette et smartphone.
 - Possibilité de partager/enregistrer le résultat du jeu sur simple clic d'un bouton.
+- Mode apprentissage: cliquer sur l'icone de chapeau étudiant pour entrer dans ce mode où en cliquant sur un pays il est sélectionné et ses informations affichées.
 
 Un jeu éducatif et gratuit, pour apprendre en s'amusant.
 
