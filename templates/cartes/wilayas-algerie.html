@@ -1425,6 +1425,139 @@
         font-size: 13px
       }
     }
+
+    /* ===== Mode apprentissage : on ne joue pas, on explore (la barre de jeu se réduit à la cible) ===== */
+    .wilaya.learned {
+      fill: #a9e0bd;
+      stroke: #2f8f5b
+    }
+
+    #algeriaMap.hide-names .map-label.learn-label {
+      display: inline
+    }
+
+    .map-controls #learnBtn[aria-pressed="true"] {
+      background: #d9f1e2;
+      border-color: #35a66c
+    }
+
+    body.learn .score-card,
+    body.learn .actions,
+    body.learn .progress-block,
+    body.learn .attempts-block,
+    body.learn .rules,
+    body.learn #status {
+      display: none !important
+    }
+
+    body.learn .game-panel {
+      row-gap: 0
+    }
+
+    .learn-label {
+      fill: #123c2d;
+      stroke: #fff;
+      stroke-width: 3px
+    }
+
+    /* ===== Mode apprentissage : zone de recherche ===== */
+    .learn-search {
+      display: none;
+      grid-area: actions;
+      position: relative
+    }
+
+    body.learn .learn-search {
+      display: block
+    }
+
+    .learn-search input {
+      width: 100%;
+      border: 1px solid #cdd9d1;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: .95rem;
+      background: #fff;
+      outline: none
+    }
+
+    .learn-search input:focus {
+      border-color: #35a66c;
+      box-shadow: 0 0 0 3px #35a66c33
+    }
+
+    .learn-list {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      z-index: 40;
+      margin: 0;
+      padding: 4px;
+      list-style: none;
+      max-height: min(46vh, 340px);
+      overflow: auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px #0003
+    }
+
+    .learn-list.open {
+      display: block
+    }
+
+    .learn-list li {
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: .92rem;
+      display: flex;
+      gap: 8px;
+      align-items: baseline
+    }
+
+    .learn-list li:hover,
+    .learn-list li.active {
+      background: #e6f3ea
+    }
+
+    .learn-list li small {
+      color: var(--muted);
+      margin-inline-start: auto;
+      font-size: .72rem
+    }
+
+    .learn-list .learn-none {
+      padding: 8px 10px;
+      color: var(--muted);
+      font-size: .85rem;
+      cursor: default
+    }
+
+    @media (max-width:420px) {
+      .learn-search input {
+        padding: 4px 10px;
+        font-size: .82rem
+      }
+
+      .learn-list li {
+        padding: 6px 8px;
+        font-size: .84rem
+      }
+    }
+
+    /* ===== Reprise d'une partie sauvegardée ===== */
+    #confirmText {
+      white-space: pre-line
+    }
+
+    #confirmYes.resume {
+      background: #1d6f47;
+      border-color: #1d6f47;
+      color: #fff
+    }
   </style>
 </head>
 
@@ -1437,7 +1570,7 @@
           <div class="brand-copy">
             <div class="eyebrow" data-i18n="subtitle">Jeu géographique</div>
             <h1 data-i18n="title">À la découverte des 69 wilayas</h1>
-            <div class="byline">Par Mohamed SMATI (via IA) · version 2.1 du 21/12/2026</div>
+            <div class="byline">Par Mohamed SMATI (via IA) · version 4 du 26/12/2026</div>
           </div>
         </div>
         <div class="header-controls">
@@ -1478,6 +1611,7 @@
             <button id="restartBtn" class="btn btn-outline-soft w-100 d-none" data-i18n="restart">↻ Recommencer</button>
             <button id="shareBtn" class="btn btn-outline-soft w-100 mt-2 d-none" data-i18n="share">📤 Partager</button>
           </div>
+          <div class="learn-search" id="learnSearch"><input type="search" id="learnInput" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Rechercher une wilaya (nom ou code)…" aria-label="Rechercher une wilaya"><ul class="learn-list" id="learnList" role="listbox"></ul></div>
           <div class="progress-block">
             <div class="stat-line"><span data-i18n="progress">Progression</span><strong id="progressText">0 / 69</strong></div>
             <div id="progress" class="progress" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="69" aria-valuenow="0">
@@ -1502,7 +1636,7 @@
           </div>
           <div id="mapWrap">
             <div class="loading" id="mapLoading" data-i18n="loading">Chargement de la carte…</div>
-            <div class="map-controls" aria-label="Map zoom"><button type="button" id="zoomIn" title="Zoom +" aria-label="Zoom in">+</button><button type="button" id="zoomOut" title="Zoom -" aria-label="Zoom out">−</button><button type="button" id="zoomReset" title="Réinitialiser" aria-label="Reset zoom">⟲</button><button type="button" id="soundBtn" aria-pressed="true">🔊</button><button type="button" id="infoToggle" class="foot-btn" title="Sources et crédits" aria-label="Sources et crédits" aria-expanded="false" aria-controls="footerBox">▾</button></div><svg id="algeriaMap" viewBox="0 0 900 720" role="img" aria-label="Carte interactive des wilayas d'Algérie" style="display:none"></svg>
+            <div class="map-controls" aria-label="Map zoom"><button type="button" id="zoomIn" title="Zoom +" aria-label="Zoom in">+</button><button type="button" id="zoomOut" title="Zoom -" aria-label="Zoom out">−</button><button type="button" id="zoomReset" title="Réinitialiser" aria-label="Reset zoom">⟲</button><button type="button" id="soundBtn" aria-pressed="true">🔊</button><button type="button" id="learnBtn" aria-pressed="false">🎓</button><button type="button" id="infoToggle" class="foot-btn" title="Sources et crédits" aria-label="Sources et crédits" aria-expanded="false" aria-controls="footerBox">▾</button></div><svg id="algeriaMap" viewBox="0 0 900 720" role="img" aria-label="Carte interactive des wilayas d'Algérie" style="display:none"></svg>
           </div>
           <div class="legend"><span><i class="swatch" style="background:#dce9df"></i><span data-i18n="legendToFind">À trouver</span></span><span><i class="swatch" style="background:#35a66c"></i><span data-i18n="legendFound">Trouvée</span></span><span><i class="swatch" style="background:#e34d59"></i><span data-i18n="legendWrong">Mauvais choix</span></span><span><i class="swatch" style="background:#f2c45c"></i><span data-i18n="legendMissed">Révélée après 3 erreurs</span></span></div>
         </div>
@@ -1594,8 +1728,8 @@
           path.setAttribute('tabindex', '0'); path.setAttribute('role', 'button'); path.setAttribute('aria-label', 'Wilaya ' + codeOf(f));
           path.addEventListener('click', e => { if (Date.now() < suppressUntil) { e.preventDefault(); e.stopPropagation(); return; } choose(codeOf(f)); });
           path.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(codeOf(f)); } });
-          path.addEventListener('pointerenter', () => { if (f.status === 'found') { const label = mapLayer.querySelector(`.map-label[data-code="${codeOf(f)}"]`); if (label) label.style.visibility = 'hidden'; } });
-          path.addEventListener('pointerleave', () => { const label = mapLayer.querySelector(`.map-label[data-code="${codeOf(f)}"]`); if (label) label.style.visibility = 'visible'; });
+          path.addEventListener('pointerenter', () => { if (learnMode) { learnHover(codeOf(f)); return; } if (f.status === 'found') { const label = mapLayer.querySelector(`.map-label[data-code="${codeOf(f)}"]`); if (label) label.style.visibility = 'hidden'; } });
+          path.addEventListener('pointerleave', () => { if (learnMode) { learnHoverEnd(); return; } const label = mapLayer.querySelector(`.map-label[data-code="${codeOf(f)}"]`); if (label) label.style.visibility = 'visible'; });
           // Ignore les géométries vides ou dégénérées qui peuvent produire des artefacts rectangulaires.
           if (path.getAttribute('d') && path.getAttribute('d').length > 8) mapLayer.appendChild(path);
         });
@@ -1672,10 +1806,10 @@
       function addLabel(code, kind) {
         const f = byCode.get(code); if (!f) return; const b = projectedBounds(f); if (!b.every(Number.isFinite)) return;
         const ns = 'http://www.w3.org/2000/svg', label = document.createElementNS(ns, 'text');
-        label.setAttribute('class', 'map-label ' + (kind === 'revealed' ? 'revealed-label' : 'found-label')); label.setAttribute('data-code', code); label.setAttribute('x', (b[0] + b[2]) / 2); label.setAttribute('y', (b[1] + b[3]) / 2); fillLabel(label, code); mapLayer.appendChild(label);
+        label.setAttribute('class', 'map-label ' + (kind === 'revealed' ? 'revealed-label' : kind === 'learn' ? 'learn-label' : 'found-label')); label.setAttribute('data-code', code); label.setAttribute('x', (b[0] + b[2]) / 2); label.setAttribute('y', (b[1] + b[3]) / 2); fillLabel(label, code); mapLayer.appendChild(label);
       }
-      function updateLabels() { document.querySelectorAll('#algeriaMap .map-label').forEach(e => e.remove()); features.forEach(f => { const c = codeOf(f); if (f.status === 'found') addLabel(c); else if (f.status === 'revealed') addLabel(c, 'revealed'); }); }
-      function nextQuestion() { if (isFinished()) { finish(); return; } if (!remaining.length) { finish(); return; } current = remaining.shift(); attempts = 3; locked = false; $('targetCode').textContent = current; $('targetName').textContent = questionName(current); $('targetHint').textContent = qInstr(); $('playBtn').classList.add('d-none'); $('restartBtn').classList.remove('d-none'); updateStats(); setStatus(t('instruction')); }
+      function updateLabels() { document.querySelectorAll('#algeriaMap .map-label').forEach(e => e.remove()); features.forEach(f => { const c = codeOf(f); if (f.status === 'found') addLabel(c); else if (f.status === 'revealed') addLabel(c, 'revealed'); }); if (learnMode && learnCode) { addLabel(learnCode, 'learn'); renderLearnTarget(); } }
+      function nextQuestion() { if (isFinished()) { finish(); return; } if (!remaining.length) { finish(); return; } current = remaining.shift(); attempts = 3; locked = false; $('targetCode').textContent = current; $('targetName').textContent = questionName(current); $('targetHint').textContent = qInstr(); $('playBtn').classList.add('d-none'); $('restartBtn').classList.remove('d-none'); updateStats(); setStatus(t('instruction')); saveGame(); }
       
       Object.assign(translations.fr, { share: '📤 Partager', shareFound: 'trouvées', shareMissed: 'révélées', shareDone: 'Image enregistrée.', shareFail: 'Impossible de créer l’image.' });
       Object.assign(translations.en, { share: '📤 Share', shareFound: 'found', shareMissed: 'revealed', shareDone: 'Image saved.', shareFail: 'Could not create the image.' });
@@ -1795,6 +1929,7 @@
       function renderTimer() { const el = $('timer'); if (el) el.textContent = '⏱ ' + fmtTime(tElapsed) }
       function timerReset() { clearInterval(tTimer); tTimer = null; tElapsed = 0; renderTimer() }
       function timerStart() { timerReset(); tStart = Date.now(); tTimer = setInterval(() => { tElapsed = Math.floor((Date.now() - tStart) / 1000); renderTimer() }, 250) }
+      function timerResume(sec) { timerReset(); tStart = Date.now() - sec * 1000; tElapsed = sec; renderTimer(); tTimer = setInterval(() => { tElapsed = Math.floor((Date.now() - tStart) / 1000); renderTimer() }, 250) }
       function timerStop() { if (tTimer) { clearInterval(tTimer); tTimer = null; tElapsed = Math.floor((Date.now() - tStart) / 1000); renderTimer() } }
       const withTime = msg => msg + ' · ' + t('timeLabel') + ' : ' + fmtTime(tElapsed);
             // ===== Mode « Jouer les codes wilaya » : on cherche la wilaya portant un code (le jeu ne change pas, seuls les libellés changent) =====
@@ -1816,10 +1951,13 @@
         $('codesLabel').textContent = t('codesMode'); $('targetLabel').textContent = t(codesMode ? 'targetCode' : 'target');
         if (!isFinished()) $('targetHint').textContent = qInstr();
         if (current) $('targetName').textContent = questionName(current);
+        $('learnBtn').title = t('learnTitle'); $('learnBtn').setAttribute('aria-label', t('learnTitle')); $('learnInput').placeholder = t('learnSearch'); $('learnInput').setAttribute('aria-label', t('learnSearch')); if (learnCode) $('learnInput').value = getName(learnCode);
+        if (learnMode) renderLearnTarget(); else if (!current) $('targetHint').textContent = qInstr();
       }
             // ===== Noms : ceux proches du pointeur (souris) ou du doigt s'effacent pour dégager la zone ; pendant un déplacement / zoom tous les noms s'effacent =====
       let fadeRaf = 0, fadeX = 0, fadeY = 0, fadeR = 0;
       function fadeNear(cx, cy, R) {
+        if (learnMode) R = 0;   // en apprentissage, seul le nom de la wilaya survolée / choisie s'affiche : rien à dégager
         fadeX = cx; fadeY = cy; fadeR = R; if (fadeRaf) return;
         fadeRaf = requestAnimationFrame(() => {
           fadeRaf = 0; const m = $('algeriaMap').getScreenCTM(); if (!m) return;
@@ -1828,6 +1966,97 @@
       }
       function clearFade() { cancelAnimationFrame(fadeRaf); fadeRaf = 0; fadeR = 0; document.querySelectorAll('.map-label').forEach(l => l.style.opacity = '') }
       Object.assign(translations.fr, { sources: 'Sources et crédits' }); Object.assign(translations.en, { sources: 'Sources and credits' }); Object.assign(translations.ar, { sources: 'المصادر والاعتمادات' });
+            // ===== Mode apprentissage : on ne joue pas, on explore. Clic = wilaya colorée + nom (+ code) ; survol (souris) = nom =====
+      Object.assign(translations.fr, { learnTitle: 'Mode apprentissage', learnHint: 'Cliquez sur une wilaya pour l’étudier ; survolez-la pour voir son nom.', learnPick: 'Choisissez une wilaya', communes: 'communes' });
+      Object.assign(translations.en, { learnTitle: 'Learning mode', learnHint: 'Click a wilaya to study it; hover it to see its name.', learnPick: 'Pick a wilaya', communes: 'municipalities' });
+      Object.assign(translations.ar, { learnTitle: 'وضع التعلّم', learnHint: 'انقر على ولاية لدراستها؛ مرّر المؤشر عليها لرؤية اسمها.', learnPick: 'اختر ولاية', communes: 'بلدية' });
+      let learnMode = false, learnCode = null;
+      function learnHoverEnd() { document.querySelectorAll('#algeriaMap .map-label.learn-hover').forEach(l => l.remove()) }
+      function learnHover(code) { if (!learnMode || code === learnCode) return; learnHoverEnd(); addLabel(code, 'learn'); const l = mapLayer.lastElementChild; if (l && l.classList.contains('map-label')) l.classList.add('learn-hover') }
+      function renderLearnTarget() {
+        $('targetLabel').textContent = t('learnTitle');
+        if (learnCode) { $('targetCode').textContent = learnCode; $('targetName').textContent = getName(learnCode); const n = (names[learnCode] || {}).communes; $('targetHint').textContent = n ? n + ' ' + t('communes') : '' }
+        else { $('targetCode').textContent = '🎓'; $('targetName').textContent = t('learnPick'); $('targetHint').textContent = t('learnHint') }
+      }
+      function learnSelect(code) {   // la wilaya précédente redevient normale (sans nom) ; la nouvelle est colorée et nommée
+        document.querySelectorAll('#algeriaMap .wilaya.learned').forEach(p => p.classList.remove('learned')); document.querySelectorAll('#algeriaMap .map-label.learn-label').forEach(l => l.remove());
+        paint(code, 'learned'); learnCode = code; addLabel(code, 'learn'); renderLearnTarget();
+      }
+      function stopGame() {   // retour à l'état « prêt à jouer » (avant d'entrer en apprentissage)
+        clearSave(); timerReset(); started = false; current = null; locked = false; score = 0; completed = 0; attempts = 3; remaining = []; features.forEach(f => { f.status = '' });
+        document.querySelectorAll('#algeriaMap .wilaya').forEach(p => p.setAttribute('class', 'wilaya')); document.querySelectorAll('#algeriaMap .map-label').forEach(e => e.remove());
+        $('playBtn').classList.remove('d-none'); $('restartBtn').classList.add('d-none'); $('shareBtn').classList.add('d-none'); $('targetCode').textContent = '—'; $('targetName').textContent = t('pressPlay'); setStatus(t('welcome')); updateStats();
+      }
+      // ===== Mode apprentissage : recherche (filtre les wilayas par nom, dans la langue courante, ou par code) =====
+      Object.assign(translations.fr, { learnSearch: 'Rechercher une wilaya (nom ou code)…', learnNone: 'Aucun résultat' }); Object.assign(translations.en, { learnSearch: 'Search a wilaya (name or code)…', learnNone: 'No result' }); Object.assign(translations.ar, { learnSearch: 'ابحث عن ولاية (الاسم أو الرمز)…', learnNone: 'لا توجد نتائج' });
+      const normTxt = x => String(x).normalize('NFD').replace(/[\u0300-\u036f\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase().trim();
+      let lsActive = -1;
+      function learnItems(q) {
+        const nq = normTxt(q), res = [];
+        features.forEach(f => { const c = codeOf(f), name = getName(c); if (!name) return; const a = normTxt(name);
+          if (!nq || a.includes(nq) || c.startsWith(nq)) res.push({ code: c, name, small: c, rank: (!nq || a.startsWith(nq) || c.startsWith(nq)) ? 0 : 1, key: nq ? a : c }) });
+        return res.sort((x, y) => x.rank - y.rank || x.key.localeCompare(y.key, lang));
+      }
+      function chooseLearn(code) {   // comme un clic sur la wilaya (et la carte se recentre dessus si elle n'est pas entièrement visible)
+        if (!byCode.get(code)) return; learnSelect(code); revealOnMap(code); $('learnInput').value = getName(code); closeLearnList(); $('learnInput').blur();
+      }
+
+      function setActive(lis, n) { lsActive = n; lis.forEach((li, k) => li.classList.toggle('active', k === n)); if (lis[n]) lis[n].scrollIntoView({ block: 'nearest' }) }
+      function closeLearnList() { $('learnList').classList.remove('open'); lsActive = -1 }
+      function renderLearnList() {
+        const ul = $('learnList'), items = learnItems($('learnInput').value); ul.textContent = ''; lsActive = -1;
+        if (!items.length) { const li = document.createElement('li'); li.className = 'learn-none'; li.textContent = t('learnNone'); ul.appendChild(li) }
+        items.slice(0, 80).forEach(it => { const li = document.createElement('li'), a = document.createElement('span'); li.dataset.code = it.code; a.textContent = it.name; li.appendChild(a); if (it.small) { const sm = document.createElement('small'); sm.textContent = it.small; li.appendChild(sm) } ul.appendChild(li) });
+        ul.classList.add('open');
+      }
+      $('learnInput').addEventListener('input', renderLearnList); $('learnInput').addEventListener('focus', renderLearnList);
+      $('learnList').addEventListener('click', e => { const li = e.target.closest('li[data-code]'); if (li) chooseLearn(li.dataset.code) });
+      $('learnInput').addEventListener('keydown', e => {
+        const lis = [...$('learnList').querySelectorAll('li[data-code]')];
+        if (e.key === 'ArrowDown') { e.preventDefault(); if (!$('learnList').classList.contains('open')) renderLearnList(); else setActive(lis, Math.min(lis.length - 1, lsActive + 1)) }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(lis, Math.max(0, lsActive - 1)) }
+        else if (e.key === 'Enter') { e.preventDefault(); const li = lis[lsActive >= 0 ? lsActive : 0]; if (li) chooseLearn(li.dataset.code) }
+        else if (e.key === 'Escape') closeLearnList();
+      });
+      document.addEventListener('click', e => { if (!e.target.closest('.learn-search')) closeLearnList() });
+      function setLearnMode(on) {
+        if (on) stopGame(); else { learnHoverEnd(); document.querySelectorAll('#algeriaMap .wilaya.learned').forEach(p => p.classList.remove('learned')); document.querySelectorAll('#algeriaMap .map-label').forEach(e => e.remove()) }
+        learnMode = on; learnCode = null; $('learnInput').value = ''; closeLearnList(); document.body.classList.toggle('learn', on); $('learnBtn').setAttribute('aria-pressed', String(on)); applyModeTexts();
+      }
+            // ===== Sauvegarde automatique de la partie en cours (après chaque wilaya jouée) : reprise au prochain lancement =====
+      const SAVE_KEY = 'geo-wilayas-save-v1';
+      let resuming = false, confirmKind = '';
+      const writeSave = o => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(o)) } catch (e) { } };
+      const readSave = () => { try { const o = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); return o && o.v === 1 && Array.isArray(o.remaining) ? o : null } catch (e) { return null } };
+      const clearSave = () => { try { localStorage.removeItem(SAVE_KEY) } catch (e) { } };
+      Object.assign(translations.fr, { cResumeTitle: 'Reprendre la partie ?', cResumeText: '', cResumeYes: 'Reprendre', cResumeNo: 'Nouvelle partie', resumeText: 'Une partie non terminée a été sauvegardée le {date}.\n{info}\nVoulez-vous la reprendre ?', resumed: 'Partie reprise.' });
+      Object.assign(translations.en, { cResumeTitle: 'Resume the game?', cResumeText: '', cResumeYes: 'Resume', cResumeNo: 'New game', resumeText: 'An unfinished game was saved on {date}.\n{info}\nDo you want to resume it?', resumed: 'Game resumed.' });
+      Object.assign(translations.ar, { cResumeTitle: 'هل تريد استئناف اللعبة؟', cResumeText: '', cResumeYes: 'استئناف', cResumeNo: 'لعبة جديدة', resumeText: 'توجد لعبة غير مكتملة تم حفظها في {date}.\n{info}\nهل تريد استئنافها؟', resumed: 'تم استئناف اللعبة.' });
+      const fmtSaveDate = iso => { try { return new Date(iso).toLocaleString(lang === 'ar' ? 'ar-DZ-u-nu-latn' : lang === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) } catch (e) { return String(iso) } };
+      function saveGame() {
+        if (!started || resuming || learnMode || isFinished()) return;
+        const q = locked ? null : current;   // entre deux questions (pause après une réponse) : pas de question en cours, la suivante sera tirée à la reprise
+        writeSave({ v: 1, savedAt: new Date().toISOString(), codes: codesMode, score, completed, attempts: q ? attempts : 3, current: q, remaining: remaining.slice(),
+          found: features.filter(f => f.status === 'found').map(codeOf), revealed: features.filter(f => f.status === 'revealed').map(codeOf), elapsed: tTimer ? Math.floor((Date.now() - tStart) / 1000) : tElapsed });
+      }
+      function resumeGame(sv) {   // reconstruit exactement la partie : mode, wilayas trouvées / révélées, question en cours, essais restants, temps
+        resuming = true;
+        codesMode = !!sv.codes; $('codesMode').checked = codesMode;
+        features.forEach(f => { f.status = '' }); document.querySelectorAll('#algeriaMap .wilaya').forEach(p => p.setAttribute('class', 'wilaya')); document.querySelectorAll('#algeriaMap .map-label').forEach(e => e.remove());
+        (sv.found || []).forEach(c => { const f = byCode.get(c); if (f) { f.status = 'found'; paint(c, 'found'); addLabel(c) } });
+        (sv.revealed || []).forEach(c => { const f = byCode.get(c); if (f) { f.status = 'revealed'; paint(c, 'revealed'); addLabel(c, 'revealed') } });
+        score = sv.score | 0; completed = sv.completed | 0; remaining = (sv.remaining || []).filter(c => byCode.has(c)); attempts = sv.attempts || 3; locked = false; started = true;
+        current = sv.current && byCode.has(sv.current) ? sv.current : null;
+        timerResume(sv.elapsed | 0); $('shareBtn').classList.add('d-none'); $('playBtn').classList.add('d-none'); $('restartBtn').classList.remove('d-none');
+        applyLanguage(); resuming = false;
+        if (current) { $('targetCode').textContent = current; $('targetName').textContent = questionName(current); $('targetHint').textContent = qInstr(); updateStats() } else nextQuestion();
+        if (!isFinished()) { setStatus(t('resumed'), 'good'); updateStats(); saveGame() }
+      }
+      function askResume(sv) {
+        const info = (sv.score | 0) + ' / 69' + (sv.codes ? ' · ' + t('codesShort') : '') + ' · ' + t('timeLabel') + ' ' + fmtTime(sv.elapsed | 0);
+        openConfirm('resume', () => resumeGame(sv), () => clearSave());
+        $('confirmText').textContent = t('resumeText').replace('{date}', fmtSaveDate(sv.savedAt)).replace('{info}', info);
+      }
       // ===== Sons : bip aigu (bonne réponse) / bip grave (erreur) ; une icône (sans texte) permet de couper ou remettre le son =====
       let audioCtx = null, soundOn = true; const SND = { fr: 'Activer / couper le son', en: 'Sound on / off', ar: 'تشغيل / كتم الصوت' };
       try { soundOn = localStorage.getItem('geoSound') !== '0' } catch (e) { }
@@ -1873,12 +2102,13 @@
         })(t0);
       }
       function choose(code) {
-        if (!started || !current || locked || isFinished()) return; const f = byCode.get(code); if (!f || f.status === 'found' || f.status === 'revealed' || document.querySelector(`.wilaya[data-code="${code}"]`)?.matches('.wrong,.found,.revealed')) { setStatus(t('already')); return; } if (code === current) { f.status = 'found'; beep('ok'); score++; completed++; paint(code, 'found'); addLabel(code); setStatus(t('correct') + ' ' + getName(code), 'good'); current = null; updateStats(); if (isFinished()) { finish(); return; } locked = true; setTimeout(() => nextQuestion(), 950); return; }
-        attempts--; beep('bad'); updateStats(); const p = document.querySelector(`.wilaya[data-code="${code}"]`); if (p) { p.classList.add('wrong'); locked = true; setTimeout(() => { p.classList.remove('wrong'); locked = false; if (attempts > 0) setStatus(t('wrong') + ' ' + t('remaining', { n: attempts }), 'bad'); else revealAnswer(); }, 1500); } else { if (attempts > 0) setStatus(t('wrong') + ' ' + t('remaining', { n: attempts }), 'bad'); else revealAnswer(); }
+        if (learnMode) { learnSelect(code); return; }
+        if (!started || !current || locked || isFinished()) return; const f = byCode.get(code); if (!f || f.status === 'found' || f.status === 'revealed' || document.querySelector(`.wilaya[data-code="${code}"]`)?.matches('.wrong,.found,.revealed')) { setStatus(t('already')); return; } if (code === current) { f.status = 'found'; beep('ok'); score++; completed++; paint(code, 'found'); addLabel(code); setStatus(t('correct') + ' ' + getName(code), 'good'); current = null; updateStats(); if (isFinished()) { finish(); return; } locked = true; saveGame(); setTimeout(() => nextQuestion(), 950); return; }
+        attempts--; beep('bad'); updateStats(); if (attempts > 0) saveGame(); const p = document.querySelector(`.wilaya[data-code="${code}"]`); if (p) { p.classList.add('wrong'); locked = true; setTimeout(() => { p.classList.remove('wrong'); locked = false; if (attempts > 0) setStatus(t('wrong') + ' ' + t('remaining', { n: attempts }), 'bad'); else revealAnswer(); }, 1500); } else { if (attempts > 0) setStatus(t('wrong') + ' ' + t('remaining', { n: attempts }), 'bad'); else revealAnswer(); }
       }
-      function revealAnswer() { const f = byCode.get(current); if (f) { f.status = 'revealed'; completed++; paint(current, 'revealed'); addLabel(current, 'revealed'); revealOnMap(current); } const answer = getName(current); setStatus(t('failed', { name: answer }), 'info'); current = null; updateStats(); if (isFinished()) { setTimeout(finish, 1400); return; } locked = true; setTimeout(() => { locked = false; nextQuestion(); }, 2200); }
-      function finish() { timerStop(); current = null; locked = true; $('targetCode').textContent = '69/69'; $('targetName').textContent = t('complete'); $('targetHint').textContent = withTime(t('finalScore', { score })); $('playBtn').classList.remove('d-none'); $('playText').textContent = t('playAgain'); $('restartBtn').classList.add('d-none'); $('shareBtn').classList.remove('d-none'); setStatus(t('complete') + ' ' + withTime(t('finalScore', { score })), 'good'); updateStats(); }
-      function openConfirm(kind, onYes, onNo) { pendingYes = onYes || null; pendingNo = onNo || null; const mode = kind === 'mode'; $('confirmTitle').textContent = t(mode ? 'cModeTitle' : 'confirmTitle'); $('confirmText').textContent = t(mode ? 'cModeText' : 'confirmText'); $('confirmYes').textContent = t(mode ? 'cModeYes' : 'confirmYes'); const o = $('confirmOverlay'); o.classList.add('open'); o.setAttribute('aria-hidden', 'false'); $('confirmNo').focus(); }
+      function revealAnswer() { const f = byCode.get(current); if (f) { f.status = 'revealed'; completed++; paint(current, 'revealed'); addLabel(current, 'revealed'); revealOnMap(current); } const answer = getName(current); setStatus(t('failed', { name: answer }), 'info'); current = null; updateStats(); if (isFinished()) { clearSave(); setTimeout(finish, 1400); return; } locked = true; saveGame(); setTimeout(() => { locked = false; nextQuestion(); }, 2200); }
+      function finish() { clearSave(); timerStop(); current = null; locked = true; $('targetCode').textContent = '69/69'; $('targetName').textContent = t('complete'); $('targetHint').textContent = withTime(t('finalScore', { score })); $('playBtn').classList.remove('d-none'); $('playText').textContent = t('playAgain'); $('restartBtn').classList.add('d-none'); $('shareBtn').classList.remove('d-none'); setStatus(t('complete') + ' ' + withTime(t('finalScore', { score })), 'good'); updateStats(); }
+      function openConfirm(kind, onYes, onNo) { pendingYes = onYes || null; pendingNo = onNo || null; confirmKind = kind || ''; const resume = kind === 'resume'; $('confirmNo').textContent = t(resume ? 'cResumeNo' : 'confirmNo'); $('confirmYes').classList.toggle('resume', resume); const mode = kind === 'mode'; $('confirmTitle').textContent = t(resume ? 'cResumeTitle' : mode ? 'cModeTitle' : 'confirmTitle'); $('confirmText').textContent = t(resume ? 'cResumeText' : mode ? 'cModeText' : 'confirmText'); $('confirmYes').textContent = t(resume ? 'cResumeYes' : mode ? 'cModeYes' : 'confirmYes'); const o = $('confirmOverlay'); o.classList.add('open'); o.setAttribute('aria-hidden', 'false'); (resume ? $('confirmYes') : $('confirmNo')).focus(); }
       function closeConfirm(restoreFocus) { const o = $('confirmOverlay'); o.classList.remove('open'); o.setAttribute('aria-hidden', 'true'); if (restoreFocus) { const fn = pendingNo; pendingNo = pendingYes = null; if (fn) fn(); else $('restartBtn').focus() } }
       function startGame() { score = 0; completed = 0; remaining = features.map(codeOf).sort(() => Math.random() - .5); features.forEach(f => { f.status = ''; }); document.querySelectorAll('#algeriaMap .wilaya').forEach(p => p.setAttribute('class', 'wilaya')); document.querySelectorAll('#algeriaMap .map-label').forEach(e => e.remove()); started = true; locked = false; timerStart(); $('shareBtn').classList.add('d-none'); $('playBtn').classList.add('d-none'); $('restartBtn').classList.remove('d-none'); nextQuestion(); }
       function parseWilayaCsv(csv) {
@@ -1892,22 +2122,24 @@
           const geo = GEO_DATA, csv = NAMES_CSV;
           features = geo.features || [];
           const rows = parseWilayaCsv(csv);
-          rows.forEach(x => { const c = String(x.code || '').padStart(2, '0'); names[c] = { fr: x.name_fr || '', ar: x.name_ar || '', en: x.name_fr || '' }; });
+          rows.forEach(x => { const c = String(x.code || '').padStart(2, '0'); names[c] = { fr: x.name_fr || '', ar: x.name_ar || '', en: x.name_fr || '', communes: x.communes || '' }; });
           if (features.length !== 69) throw new Error('La carte contient ' + features.length + ' polygones au lieu de 69.');
           features.forEach(f => { const c = codeOf(f); byCode.set(c, f); if (!names[c]) names[c] = { fr: 'Wilaya ' + c, ar: 'ولاية ' + c, en: 'Wilaya ' + c }; });
           drawMap(); initMapControls(); applyLanguage(); $('playBtn').addEventListener('click', startGame); $('restartBtn').addEventListener('click', () => { if (started && !isFinished()) openConfirm(); else startGame(); });
           $('confirmYes').addEventListener('click', () => { const fn = pendingYes; pendingYes = pendingNo = null; closeConfirm(false); (fn || startGame)(); });
           $('confirmNo').addEventListener('click', () => closeConfirm(true));
-          $('confirmOverlay').addEventListener('click', e => { if (e.target === $('confirmOverlay')) closeConfirm(true); });
-          document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('confirmOverlay').classList.contains('open')) closeConfirm(true); });
+          $('confirmOverlay').addEventListener('click', e => { if (e.target === $('confirmOverlay') && confirmKind !== 'resume') closeConfirm(true); });
+          document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('confirmOverlay').classList.contains('open') && confirmKind !== 'resume') closeConfirm(true); });
+          const savedGame = readSave(); if (savedGame) askResume(savedGame);   // une partie non terminée existe : on propose de la reprendre
         } catch (err) { console.error('Erreur de chargement de la carte :', err); $('mapLoading').textContent = t('mapError') + '\n' + (err.message || err); $('mapLoading').classList.add('text-danger'); }
       }
       $('codesMode').addEventListener('change', e => { const on = e.target.checked, apply = () => { codesMode = on; applyModeTexts(); updateLabels(); if (started && !isFinished()) startGame() }; if (started && !isFinished()) openConfirm('mode', apply, () => { $('codesMode').checked = codesMode }); else apply() });
       const closeFoot = () => { $('footerBox').classList.remove('open'); $('infoToggle').textContent = '▾'; $('infoToggle').setAttribute('aria-expanded', 'false') };
       $('infoToggle').addEventListener('click', e => { e.stopPropagation(); const f = $('footerBox'), o = !f.classList.contains('open'); f.classList.toggle('open', o); $('infoToggle').textContent = o ? '▴' : '▾'; $('infoToggle').setAttribute('aria-expanded', String(o)) });
       document.addEventListener('click', e => { if ($('footerBox').classList.contains('open') && !$('footerBox').contains(e.target)) closeFoot() });
+      $('learnBtn').addEventListener('click', () => { const on = !learnMode, apply = () => setLearnMode(on); if (on && started && !isFinished()) openConfirm('mode', apply, null); else apply(); });
       $('showNames').addEventListener('change', e => $('algeriaMap').classList.toggle('hide-names', !e.target.checked));
-      $('language').addEventListener('change', e => { lang = e.target.value; applyLanguage(); updateLabels(); if (current) $('targetName').textContent = getName(current); });
+      $('language').addEventListener('change', e => { lang = e.target.value; applyLanguage(); updateLabels(); if (current) $('targetName').textContent = questionName(current); });
       load();
     })();
   </script>

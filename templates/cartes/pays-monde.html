@@ -362,6 +362,7 @@
 
     .map-controls {
       position: absolute;
+      z-index: 5;   /* au-dessus de la carte (sur téléphone la carte SVG occupe tout l'espace et captait les clics) */
       right: 12px;
       top: 12px;
       display: flex;
@@ -1673,6 +1674,138 @@
         font-size: 13px
       }
     }
+
+    /* ===== Mode apprentissage : on ne joue pas, on explore (la barre de jeu se réduit à la cible) ===== */
+    .country.learned {
+      fill: #a9e0bd;
+      stroke: #2f8f5b
+    }
+
+    #europeMap.hide-names .country-label.learn-label {
+      display: inline
+    }
+
+    .map-controls #learnBtn[aria-pressed="true"] {
+      background: #d9f1e2;
+      border-color: #35a66c
+    }
+
+    body.learn .score-card,
+    body.learn .actions,
+    body.learn .progress-block,
+    body.learn .attempts-block,
+    body.learn .rules,
+    body.learn #status {
+      display: none !important
+    }
+
+    body.learn .game-panel {
+      row-gap: 0
+    }
+
+    .country-dot.learned {
+      fill: #a9e0bd;
+      stroke: #2f8f5b
+    }
+
+    /* ===== Mode apprentissage : zone de recherche ===== */
+    .learn-search {
+      display: none;
+      grid-area: actions;
+      position: relative
+    }
+
+    body.learn .learn-search {
+      display: block
+    }
+
+    .learn-search input {
+      width: 100%;
+      border: 1px solid #cdd9d1;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: .95rem;
+      background: #fff;
+      outline: none
+    }
+
+    .learn-search input:focus {
+      border-color: #35a66c;
+      box-shadow: 0 0 0 3px #35a66c33
+    }
+
+    .learn-list {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      z-index: 40;
+      margin: 0;
+      padding: 4px;
+      list-style: none;
+      max-height: min(46vh, 340px);
+      overflow: auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px #0003
+    }
+
+    .learn-list.open {
+      display: block
+    }
+
+    .learn-list li {
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: .92rem;
+      display: flex;
+      gap: 8px;
+      align-items: baseline
+    }
+
+    .learn-list li:hover,
+    .learn-list li.active {
+      background: #e6f3ea
+    }
+
+    .learn-list li small {
+      color: var(--muted);
+      margin-inline-start: auto;
+      font-size: .72rem
+    }
+
+    .learn-list .learn-none {
+      padding: 8px 10px;
+      color: var(--muted);
+      font-size: .85rem;
+      cursor: default
+    }
+
+    @media (max-width:420px) {
+      .learn-search input {
+        padding: 4px 10px;
+        font-size: .82rem
+      }
+
+      .learn-list li {
+        padding: 6px 8px;
+        font-size: .84rem
+      }
+    }
+
+    /* ===== Reprise d'une partie sauvegardée ===== */
+    #confirmText {
+      white-space: pre-line
+    }
+
+    #confirmYes.resume {
+      background: #1d6f47;
+      border-color: #1d6f47;
+      color: #fff
+    }
   </style>
 </head>
 
@@ -1682,7 +1815,7 @@
       <div class="header-copy">
         <div class="small text-uppercase fw-bold opacity-75">Jeu géographique</div>
         <h1 class="h3 fw-bold mb-0" id="pageTitle">Les pays du Monde</h1>
-        <div class="byline">Par Mohamed SMATI (via IA) · version 1 du 21/12/2026</div>
+        <div class="byline">Par Mohamed SMATI (via IA) · version 3 du 26/12/2026</div>
       </div>
       <div class="header-controls">
         <div class="header-field"><label for="countrySet" id="countrySetLabel">Choisir les pays</label><select id="countrySet" class="form-select">
@@ -1730,6 +1863,7 @@
             <button id="restartBtn" class="btn btn-soft w-100 mt-2 d-none">↻ Recommencer</button>
             <button id="shareBtn" class="btn btn-soft w-100 mt-2 d-none">📤 Partager</button>
           </div>
+          <div class="learn-search" id="learnSearch"><input type="search" id="learnInput" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Rechercher un pays…" aria-label="Rechercher un pays"><ul class="learn-list" id="learnList" role="listbox"></ul></div>
           <div class="progress-block">
             <div class="stat-line"><span id="progressLabel">Progression</span><strong id="progressText">0 / 0</strong></div>
             <div class="progress mt-2">
@@ -1760,7 +1894,7 @@
           </div>
           <div id="mapWrap">
             <div class="loading" id="loading">Chargement de la carte…</div>
-            <div class="map-controls"><button id="zoomIn" title="Zoom +">+</button><button id="zoomOut" title="Zoom −">−</button><button id="zoomReset" title="Réinitialiser">⟲</button><button type="button" id="soundBtn" aria-pressed="true">🔊</button><button id="infoToggle" class="foot-btn" title="Sources et crédits" aria-label="Sources et crédits" aria-expanded="false" aria-controls="footerBox">▾</button></div><svg id="europeMap" viewBox="0 0 1000 720" role="img" aria-label="Carte interactive de l’Europe" style="display:none">
+            <div class="map-controls"><button id="zoomIn" title="Zoom +">+</button><button id="zoomOut" title="Zoom −">−</button><button id="zoomReset" title="Réinitialiser">⟲</button><button type="button" id="soundBtn" aria-pressed="true">🔊</button><button type="button" id="learnBtn" aria-pressed="false">🎓</button><button id="infoToggle" class="foot-btn" title="Sources et crédits" aria-label="Sources et crédits" aria-expanded="false" aria-controls="footerBox">▾</button></div><svg id="europeMap" viewBox="0 0 1000 720" role="img" aria-label="Carte interactive de l’Europe" style="display:none">
               <g id="bgLayer"></g>
               <g id="mapLayer"></g>
               <g id="dotLayer"></g>
@@ -1853,14 +1987,15 @@
         if (!remaining.length) { finish(); return }
         const idx = Math.floor(Math.random() * remaining.length); current = remaining.splice(idx, 1)[0]; attempts = 3; locked = false;
         $('targetCode').textContent = capsMode ? '🏛' : current; $('targetName').textContent = questionText(current); $('playBtn').textContent = t('next'); $('restartBtn').classList.remove('d-none');
-        updateStats(); status(qInstr());
+        updateStats(); status(qInstr()); saveGame();
       }
-      function finish() { timerStop(); $('restartBtn').classList.add('d-none'); current = null; locked = true; $('targetCode').textContent = '✓'; $('targetName').textContent = t('complete'); $('instruction').textContent = withTime(t('final', { score, total: features.length })); $('playBtn').textContent = t('again'); $('playBtn').dataset.finished = '1'; $('shareBtn').classList.remove('d-none'); status(withTime(t('final', { score, total: features.length })), 'good'); updateStats() }
+      function finish() { clearSave(); timerStop(); $('restartBtn').classList.add('d-none'); current = null; locked = true; $('targetCode').textContent = '✓'; $('targetName').textContent = t('complete'); $('instruction').textContent = withTime(t('final', { score, total: features.length })); $('playBtn').textContent = t('again'); $('playBtn').dataset.finished = '1'; $('shareBtn').classList.remove('d-none'); status(withTime(t('final', { score, total: features.length })), 'good'); updateStats() }
       function start() { if ($('playBtn').dataset.finished === '1') reset();   /* « Rejouer » : on relance directement la partie */ if (!started) { started = true; timerStart(); $('playBtn').textContent = t('next') } randomQuestion() }
       function reset() {
+        if (!resuming) clearSave();   // abandon (recommencer, changement de liste / de mode…) : la sauvegarde n'a plus lieu d'être
         timers.forEach(clearTimeout); timers = []; timerReset();
-        shownCode = null; closeSheet(); score = 0; done = 0; attempts = 3; locked = false; started = false; current = null; remaining = features.map(f => codeOfFeature(f)).filter(c => c && byCode.has(c));
-        document.querySelectorAll('.country').forEach(p => p.classList.remove('found', 'missed', 'wrong', 'selected')); document.querySelectorAll('.country-label').forEach(el => el.remove());
+        shownCode = null; learnCode = null; $('learnInput').value = ''; closeLearnList(); closeSheet(); score = 0; done = 0; attempts = 3; locked = false; started = false; current = null; remaining = features.map(f => codeOfFeature(f)).filter(c => c && byCode.has(c));
+        document.querySelectorAll('.country').forEach(p => p.classList.remove('found', 'missed', 'wrong', 'selected', 'learned')); document.querySelectorAll('.country-label').forEach(el => el.remove());
         $('targetCode').textContent = '—'; $('targetName').textContent = t('press'); $('instruction').textContent = t('instruction'); $('playBtn').dataset.finished = ''; $('shareBtn').classList.add('d-none'); $('playBtn').textContent = t('play'); $('restartBtn').classList.add('d-none'); status(t('welcome')); renderInfo(); updateStats();
       }
       
@@ -1984,6 +2119,7 @@
       function renderTimer() { const el = $('timer'); if (el) el.textContent = '⏱ ' + fmtTime(tElapsed) }
       function timerReset() { clearInterval(tTimer); tTimer = null; tElapsed = 0; renderTimer() }
       function timerStart() { timerReset(); tStart = Date.now(); tTimer = setInterval(() => { tElapsed = Math.floor((Date.now() - tStart) / 1000); renderTimer() }, 250) }
+      function timerResume(sec) { timerReset(); tStart = Date.now() - sec * 1000; tElapsed = sec; renderTimer(); tTimer = setInterval(() => { tElapsed = Math.floor((Date.now() - tStart) / 1000); renderTimer() }, 250) }
       function timerStop() { if (tTimer) { clearInterval(tTimer); tTimer = null; tElapsed = Math.floor((Date.now() - tStart) / 1000); renderTimer() } }
       const withTime = msg => msg + ' · ' + t('timeLabel') + ' : ' + fmtTime(tElapsed);
             // ===== Mode « Jouer les capitales » : on cherche le pays d'une capitale (le jeu ne change pas, seuls les libellés changent) =====
@@ -2008,10 +2144,12 @@
         $('capsLabel').textContent = t('capsMode'); $('targetLabel').textContent = t(capsMode ? 'targetCap' : 'target');
         if ($('playBtn').dataset.finished !== '1') $('instruction').textContent = qInstr();
         if (current) { $('targetName').textContent = questionText(current); $('targetCode').textContent = capsMode ? '🏛' : current }
+        $('learnBtn').title = t('learnTitle'); $('learnBtn').setAttribute('aria-label', t('learnTitle')); $('learnInput').placeholder = t('learnSearch'); $('learnInput').setAttribute('aria-label', t('learnSearch')); if (learnCode) $('learnInput').value = countryName(learnCode); if (learnMode) renderLearnTarget();
       }
             // ===== Noms : ceux proches du pointeur (souris) ou du doigt s'effacent pour dégager la zone ; pendant un déplacement / zoom tous les noms s'effacent =====
       let fadeRaf = 0, fadeX = 0, fadeY = 0, fadeR = 0;
       function fadeNear(cx, cy, R) {
+        if (learnMode) R = 0;   // en apprentissage, seul le nom du pays survolé / choisi s'affiche : rien à dégager
         fadeX = cx; fadeY = cy; fadeR = R; if (fadeRaf) return;
         fadeRaf = requestAnimationFrame(() => {
           fadeRaf = 0; const m = metrics(view);
@@ -2019,6 +2157,90 @@
         });
       }
       function clearFade() { cancelAnimationFrame(fadeRaf); fadeRaf = 0; fadeR = 0; document.querySelectorAll('.country-label').forEach(l => l.style.opacity = '') }
+            // ===== Mode apprentissage : on ne joue pas, on explore. Clic = pays coloré + nom + fiche ; survol (souris) = nom =====
+      Object.assign(I18N.fr, { learnTitle: 'Mode apprentissage', learnHint: 'Cliquez sur un pays pour l’étudier ; survolez-le pour voir son nom.', learnPick: 'Choisissez un pays' });
+      Object.assign(I18N.en, { learnTitle: 'Learning mode', learnHint: 'Click a country to study it; hover it to see its name.', learnPick: 'Pick a country' });
+      Object.assign(I18N.ar, { learnTitle: 'وضع التعلّم', learnHint: 'انقر على دولة لدراستها؛ مرّر المؤشر عليها لرؤية اسمها.', learnPick: 'اختر دولة' });
+      let learnMode = false, learnCode = null;
+      function learnHoverEnd() { document.querySelectorAll('.country-label.learn-hover').forEach(l => l.remove()) }
+      function learnHover(code, path) { if (!learnMode || code === learnCode) return; learnHoverEnd(); const l = showCountryLabel(code, path); if (l) l.classList.add('learn-label', 'learn-hover') }
+      function renderLearnTarget() {
+        $('targetLabel').textContent = t('learnTitle'); $('instruction').textContent = t('learnHint');
+        if (learnCode) { $('targetCode').textContent = learnCode; $('targetName').textContent = countryName(learnCode) } else { $('targetCode').textContent = '🎓'; $('targetName').textContent = t('learnPick') }
+      }
+      function learnSelect(code, path) {   // le pays précédent redevient normal (sans nom) ; le nouveau est coloré, nommé, et sa fiche s'affiche
+        document.querySelectorAll('.country.learned').forEach(p => p.classList.remove('learned')); document.querySelectorAll('.country-label.learn-label').forEach(l => l.remove());
+        path.classList.add('learned'); learnCode = code; const l = showCountryLabel(code, path); if (l) l.classList.add('learn-label');
+        showInfo(code, true); renderLearnTarget();
+      }
+      // ===== Mode apprentissage : recherche (filtre les noms de la liste courante, dans la langue courante) =====
+      Object.assign(I18N.fr, { learnSearch: 'Rechercher un pays…', learnNone: 'Aucun résultat' }); Object.assign(I18N.en, { learnSearch: 'Search a country…', learnNone: 'No result' }); Object.assign(I18N.ar, { learnSearch: 'ابحث عن دولة…', learnNone: 'لا توجد نتائج' });
+      const normTxt = x => String(x).normalize('NFD').replace(/[\u0300-\u036f\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase().trim();
+      let lsActive = -1;
+      function learnItems(q) {   // pays de la liste courante dont le nom (ou la capitale en mode capitales) contient le texte tapé ; ceux qui COMMENCENT par ce texte d'abord
+        const nq = normTxt(q), res = [];
+        features.forEach(f => { const c = codeOfFeature(f), name = countryName(c), cap = capsMode ? capName(c) : ''; if (!name) return; const a = normTxt(name), b = cap ? normTxt(cap) : '';
+          if (!nq || a.includes(nq) || (b && b.includes(nq))) res.push({ code: c, name, small: cap && cap !== name ? cap : '', rank: (!nq || a.startsWith(nq) || (b && b.startsWith(nq))) ? 0 : 1, key: a }) });
+        return res.sort((x, y) => x.rank - y.rank || x.key.localeCompare(y.key, lang));
+      }
+      function chooseLearn(code) {   // comme un clic sur le pays (et la carte se recentre dessus si elle n'est pas entièrement visible)
+        const p = byCode.get(code); if (!p) return; learnSelect(code, p); revealOnMap(code); $('learnInput').value = countryName(code); closeLearnList(); $('learnInput').blur();
+      }
+
+      function setActive(lis, n) { lsActive = n; lis.forEach((li, k) => li.classList.toggle('active', k === n)); if (lis[n]) lis[n].scrollIntoView({ block: 'nearest' }) }
+      function closeLearnList() { $('learnList').classList.remove('open'); lsActive = -1 }
+      function renderLearnList() {
+        const ul = $('learnList'), items = learnItems($('learnInput').value); ul.textContent = ''; lsActive = -1;
+        if (!items.length) { const li = document.createElement('li'); li.className = 'learn-none'; li.textContent = t('learnNone'); ul.appendChild(li) }
+        items.slice(0, 80).forEach(it => { const li = document.createElement('li'), a = document.createElement('span'); li.dataset.code = it.code; a.textContent = it.name; li.appendChild(a); if (it.small) { const sm = document.createElement('small'); sm.textContent = it.small; li.appendChild(sm) } ul.appendChild(li) });
+        ul.classList.add('open');
+      }
+      $('learnInput').addEventListener('input', renderLearnList); $('learnInput').addEventListener('focus', renderLearnList);
+      $('learnList').addEventListener('click', e => { const li = e.target.closest('li[data-code]'); if (li) chooseLearn(li.dataset.code) });
+      $('learnInput').addEventListener('keydown', e => {
+        const lis = [...$('learnList').querySelectorAll('li[data-code]')];
+        if (e.key === 'ArrowDown') { e.preventDefault(); if (!$('learnList').classList.contains('open')) renderLearnList(); else setActive(lis, Math.min(lis.length - 1, lsActive + 1)) }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(lis, Math.max(0, lsActive - 1)) }
+        else if (e.key === 'Enter') { e.preventDefault(); const li = lis[lsActive >= 0 ? lsActive : 0]; if (li) chooseLearn(li.dataset.code) }
+        else if (e.key === 'Escape') closeLearnList();
+      });
+      document.addEventListener('click', e => { if (!e.target.closest('.learn-search')) closeLearnList() });
+      function setLearnMode(on) { learnMode = on; document.body.classList.toggle('learn', on); $('learnBtn').setAttribute('aria-pressed', String(on)); reset(); applyModeTexts() }
+            // ===== Sauvegarde automatique de la partie en cours (après chaque pays joué) : reprise au prochain lancement =====
+      const SAVE_KEY = 'geo-pays-save-v1';
+      let resuming = true;   // vrai pendant l'initialisation et la reprise : on n'efface ni n'écrase la sauvegarde
+      const writeSave = o => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(o)) } catch (e) { } };
+      const readSave = () => { try { const o = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); return o && o.v === 1 && countrySets[o.set] && Array.isArray(o.remaining) ? o : null } catch (e) { return null } };
+      const clearSave = () => { try { localStorage.removeItem(SAVE_KEY) } catch (e) { } };
+      Object.assign(I18N.fr, { cResumeTitle: 'Reprendre la partie ?', cResumeText: '', cResumeYes: 'Reprendre', cResumeNo: 'Nouvelle partie', resumeText: 'Une partie non terminée a été sauvegardée le {date}.\n{info}\nVoulez-vous la reprendre ?', resumed: 'Partie reprise.' });
+      Object.assign(I18N.en, { cResumeTitle: 'Resume the game?', cResumeText: '', cResumeYes: 'Resume', cResumeNo: 'New game', resumeText: 'An unfinished game was saved on {date}.\n{info}\nDo you want to resume it?', resumed: 'Game resumed.' });
+      Object.assign(I18N.ar, { cResumeTitle: 'هل تريد استئناف اللعبة؟', cResumeText: '', cResumeYes: 'استئناف', cResumeNo: 'لعبة جديدة', resumeText: 'توجد لعبة غير مكتملة تم حفظها في {date}.\n{info}\nهل تريد استئنافها؟', resumed: 'تم استئناف اللعبة.' });
+      const fmtSaveDate = iso => { try { return new Date(iso).toLocaleString(lang === 'ar' ? 'ar-DZ-u-nu-latn' : lang === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) } catch (e) { return String(iso) } };
+      function saveGame() {
+        if (!started || resuming || learnMode || $('playBtn').dataset.finished === '1') return;
+        const q = locked ? null : current;   // entre deux questions (pause après une réponse) : pas de question en cours, la suivante sera tirée à la reprise
+        writeSave({ v: 1, savedAt: new Date().toISOString(), set: selectedSet, caps: capsMode, score, done, total: features.length, attempts: q ? attempts : 3, current: q, remaining: remaining.slice(),
+          found: [...document.querySelectorAll('.country.found')].map(p => p.dataset.code), missed: [...document.querySelectorAll('.country.missed')].map(p => p.dataset.code), elapsed: tTimer ? Math.floor((Date.now() - tStart) / 1000) : tElapsed });
+      }
+      function resumeGame(sv) {   // reconstruit exactement la partie : liste, mode, pays trouvés / révélés, question en cours, essais restants, temps
+        resuming = true;
+        selectedSet = sv.set; allowed = new Set(countrySets[sv.set]); $('countrySet').value = sv.set; capsMode = !!sv.caps; $('capsMode').checked = capsMode;
+        drawMap(); reset(); applyLanguage();
+        started = true; score = sv.score | 0; done = sv.done | 0; attempts = sv.attempts || 3; locked = false;
+        remaining = (sv.remaining || []).filter(c => byCode.has(c)); current = sv.current && byCode.has(sv.current) ? sv.current : null;
+        (sv.found || []).forEach(c => { const p = byCode.get(c); if (p) { p.classList.add('found'); showCountryLabel(c, p) } });
+        (sv.missed || []).forEach(c => { const p = byCode.get(c); if (p) { p.classList.add('missed'); showCountryLabel(c, p) } });
+        timerResume(sv.elapsed | 0); $('playBtn').textContent = t('next'); $('restartBtn').classList.remove('d-none'); $('shareBtn').classList.add('d-none');
+        resuming = false;
+        if (current) { $('targetCode').textContent = capsMode ? '🏛' : current; $('targetName').textContent = questionText(current); updateStats(); status(qInstr()) } else randomQuestion();
+        if ($('playBtn').dataset.finished !== '1') { status(t('resumed'), 'good'); updateStats(); saveGame() }
+      }
+      function askResume(sv) {
+        const o = [...$('countrySet').options].find(x => x.value === sv.set), name = (o ? o.textContent : sv.set) + (sv.caps ? ' · ' + t('capsShort') : '');
+        const info = name + ' — ' + (sv.score | 0) + ' / ' + (sv.total || '?') + ' · ' + t('timeLabel') + ' ' + fmtTime(sv.elapsed | 0);
+        askConfirm('Resume', () => resumeGame(sv), () => clearSave());
+        $('confirmText').textContent = t('resumeText').replace('{date}', fmtSaveDate(sv.savedAt)).replace('{info}', info);
+      }
       // ===== Sons : bip aigu (bonne réponse) / bip grave (erreur) ; une icône (sans texte) permet de couper ou remettre le son =====
       let audioCtx = null, soundOn = true; const SND = { fr: 'Activer / couper le son', en: 'Sound on / off', ar: 'تشغيل / كتم الصوت' };
       try { soundOn = localStorage.getItem('geoSound') !== '0' } catch (e) { }
@@ -2052,19 +2274,20 @@
         if (path.dataset.mx) { label.dataset.mx = path.dataset.mx; label.dataset.my = path.dataset.my }
         fillLabel(label, code); const name = capsMode && capName(code).length > countryName(code).length ? capName(code) : countryName(code);
         const size = Math.max(8, Math.min(13, b.width / Math.max(4, name.length) * 1.55)); label.dataset.bs = size;
-        layer.appendChild(label); setView();
+        layer.appendChild(label); setView(); return label;
       }
       function clicked(code, path) {
         if (Date.now() < suppressUntil) return;
+        if (learnMode) { learnSelect(code, path); return }
         if (path.classList.contains('found') || path.classList.contains('missed')) { showInfo(code); return }
         if (!started || !current || locked) return;
         if (code === current) {
-          beep('ok'); path.classList.add('found'); showCountryLabel(code, path); showInfo(code, true); score++; done++; locked = true; status(t('correct'), 'good'); updateStats();
+          beep('ok'); path.classList.add('found'); showCountryLabel(code, path); showInfo(code, true); score++; done++; locked = true; status(t('correct'), 'good'); updateStats(); saveGame();
           later(() => { if (done === features.length) finish(); else randomQuestion() }, 850);
         } else {
           attempts--; beep('bad'); path.classList.add('wrong'); status(attempts ? t('remaining', { n: attempts }) : t('failed'), 'bad'); updateStats();
-          setTimeout(() => path.classList.remove('wrong'), 1500);
-          if (attempts === 0) { const target = byCode.get(current); if (target) { target.classList.add('missed'); showCountryLabel(current, target); revealOnMap(current); } done++; locked = true; updateStats(); later(() => { if (done === features.length) finish(); else randomQuestion() }, 1400) }
+          setTimeout(() => path.classList.remove('wrong'), 1500); if (attempts > 0) saveGame();
+          if (attempts === 0) { const target = byCode.get(current); if (target) { target.classList.add('missed'); showCountryLabel(current, target); revealOnMap(current); } done++; locked = true; updateStats(); saveGame(); later(() => { if (done === features.length) finish(); else randomQuestion() }, 1400) }
         }
       }
       let animId = 0, dotObs = null;
@@ -2072,7 +2295,7 @@
       function syncDots() {
         document.querySelectorAll('#dotLayer .country-dot').forEach(d => {
           const p = byCode.get(d.dataset.code); if (!p) return;
-          d.setAttribute('class', 'country-dot' + ['found', 'missed', 'wrong', 'selected'].filter(c => p.classList.contains(c)).map(c => ' ' + c).join(''));
+          d.setAttribute('class', 'country-dot' + ['found', 'missed', 'wrong', 'selected', 'learned'].filter(c => p.classList.contains(c)).map(c => ' ' + c).join(''));
         });
       }
       // Pays révélé après 3 erreurs : si la carte n'est pas entièrement visible, on la recentre (animation) sur lui
@@ -2183,7 +2406,7 @@
       }
       function coords(geom, cb) { function walk(v) { if (!Array.isArray(v)) return; if (typeof v[0] === 'number' && typeof v[1] === 'number') cb(v); else v.forEach(walk) } walk(geom.coordinates) }
       // Cadrage de chaque liste : [lon min, lon max, lat min, lat max]
-      const setViews = { world: [-180, 180, -57, 84], africa: [-27, 60, -36, 38], asia: [25, 146, -11, 62], europe: [-32, 64, 34, 72], america: [-170, -34, -56, 76], oceania: [110, 206, -48, 12], arab: [-18, 61, -14, 38], muslim: [-19, 142, -14, 56] };
+      const setViews = { world: [-180, 206, -57, 84], africa: [-27, 60, -36, 38], asia: [25, 146, -11, 62], europe: [-32, 64, 34, 72], america: [-170, -34, -56, 76], oceania: [110, 206, -48, 12], arab: [-18, 61, -14, 38], muslim: [-19, 142, -14, 56] };
       // Pour ces listes, les continents concernés sont tracés en fond (sans frontières, non cliquables)
       const bgContinents = { arab: ['Africa', 'Asia'], muslim: ['Africa', 'Asia', 'Europe'] };
       // Pays transcontinentaux : la Russie est classée en Europe, mais sa partie asiatique doit aussi être tracée pour l'Asie
@@ -2207,7 +2430,8 @@
         const scale = Math.min((W - 35) / (bx1 - bx0), (H - 35) / (by1 - by0));
         const ox = (W - (bx1 - bx0) * scale) / 2, oy = (H - (by1 - by0) * scale) / 2;
         region = { x: ox, y: oy, w: W - 2 * ox, h: H - 2 * oy };
-        const wrap = lon => (selectedSet === 'oceania' && lon < -100) ? lon + 360 : lon; // Fidji & co. à cheval sur la ligne de changement de date
+        let wrapOn = false;   // Océanie (liste « Océanie » ou « Monde ») : Tonga, Samoa, Cook, Niue, Kiribati… sont placés à l'EST de la ligne de changement de date, devant l'Australie et la Nouvelle-Zélande
+        const wrap = lon => (wrapOn && lon < -100) ? lon + 360 : lon;
         const project = c => [ox + (wrap(c[0]) * Math.PI / 180 - bx0) * scale, H - (oy + (merc(c[1]) - by0) * scale)];
         const ext = poly => { let a = 180, b = -180, c = 90, d = -90; poly[0].forEach(q => { if (q[0] < a) a = q[0]; if (q[0] > b) b = q[0]; if (q[1] < c) c = q[1]; if (q[1] > d) d = q[1] }); return { minLon: a, maxLon: b, minLat: c, maxLat: d } };
         function keepPoly(f, poly, mode) { // écarte les territoires lointains (Guyane française, extrême-est russe…) ; mode « west » = parties américaines de la France
@@ -2253,18 +2477,20 @@
         }
         if (selectedSet === 'world' || selectedSet === 'america') { const fr = geoFeatures.find(f => codeOfFeature(f) === 'FRA'); if (fr) addBg(pathFor(fr, 'west')) } // Guyane française : évite un trou en Amérique du Sud
         selected.forEach(f => {
+          wrapOn = selectedSet === 'oceania' || (selectedSet === 'world' && !!f.properties && f.properties.CONTINENT === 'Oceania');
           const code = codeOfFeature(f); if (!code || byCode.has(code)) return;
           const d = pathFor(f); if (!d) return;
           const p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); p.setAttribute('class', 'country'); p.setAttribute('data-code', code); p.setAttribute('fill-rule', 'evenodd'); p.setAttribute('aria-label', countryName(code));
           p.addEventListener('click', () => clicked(code, p));
-          p.addEventListener('pointerenter', () => { const label = layer.querySelector('.country-label[data-code="' + code + '"]'); if (label) label.style.opacity = '0' });
-          p.addEventListener('pointerleave', () => { const label = layer.querySelector('.country-label[data-code="' + code + '"]'); if (label) label.style.opacity = '1' });
+          p.addEventListener('pointerenter', () => { if (learnMode) return; const label = layer.querySelector('.country-label[data-code="' + code + '"]'); if (label) label.style.opacity = '0' });
+          p.addEventListener('pointerleave', () => { if (learnMode) return; const label = layer.querySelector('.country-label[data-code="' + code + '"]'); if (label) label.style.opacity = '1' });
+          p.addEventListener('pointerenter', () => learnHover(code, p)); p.addEventListener('pointerleave', learnHoverEnd);
           layer.appendChild(p); byCode.set(code, p);
           const lc = labelCenter(f); if (lc) { p.dataset.lcx = lc[0].toFixed(1); p.dataset.lcy = lc[1].toFixed(1); p.dataset.lw = lc[2].toFixed(1) }
           const mc = microCenter(f);
           if (mc) { // le repère suit l'état du pays grâce au sélecteur CSS « .country.found + .country-dot »
             const dot = document.createElementNS(ns, 'circle'); dot.setAttribute('class', 'country-dot'); dot.setAttribute('cx', mc[0].toFixed(1)); dot.setAttribute('cy', mc[1].toFixed(1)); dot.setAttribute('r', 8);
-            dot.setAttribute('data-code', code); dot.setAttribute('aria-label', countryName(code)); dot.addEventListener('click', () => clicked(code, p));
+            dot.setAttribute('data-code', code); dot.setAttribute('aria-label', countryName(code)); dot.addEventListener('click', () => clicked(code, p)); dot.addEventListener('pointerenter', () => learnHover(code, p)); dot.addEventListener('pointerleave', learnHoverEnd);
             p.dataset.mx = mc[0].toFixed(1); p.dataset.my = mc[1].toFixed(1); $('dotLayer').appendChild(dot);
           }
         });
@@ -2276,6 +2502,7 @@
 
       async function init() {
         try {
+          const savedGame = readSave();
           const geo = GEO_DATA;
           // Palestine = territoire complet : on remplace les polygones « Israël » et « Palestine » d'origine par un contour unique.
           // Chypre du Nord et le Somaliland sont rattachés à Chypre et à la Somalie (une seule île, un seul pays).
@@ -2291,14 +2518,15 @@
             const apply = () => { selectedSet = next; allowed = new Set(countrySets[next]); drawMap(); reset(); applyLanguage(); };
             if (gameInProgress()) askConfirm('Set', apply, () => { $('countrySet').value = selectedSet }); else apply();
           });
-        } catch (e) { console.error(e); $('loading').textContent = I18N[lang].mapError }
+          resuming = false; if (savedGame) askResume(savedGame);   // une partie non terminée existe : on propose de la reprendre
+        } catch (e) { resuming = false; console.error(e); $('loading').textContent = I18N[lang].mapError }
       }
       const gameInProgress = () => started && $('playBtn').dataset.finished !== '1';
-      let pendingYes = null, pendingNo = null;
+      let pendingYes = null, pendingNo = null, confirmKind = '';
       function askConfirm(kind, onYes, onNo) {
-        pendingYes = onYes; pendingNo = onNo || null;
-        $('confirmTitle').textContent = t('c' + kind + 'Title'); $('confirmText').textContent = t('c' + kind + 'Text'); $('confirmYes').textContent = t('c' + kind + 'Yes'); $('confirmNo').textContent = t('cNo');
-        const o = $('confirmOverlay'); o.classList.add('open'); o.setAttribute('aria-hidden', 'false'); $('confirmNo').focus();
+        pendingYes = onYes; pendingNo = onNo || null; confirmKind = kind;
+        $('confirmTitle').textContent = t('c' + kind + 'Title'); $('confirmText').textContent = t('c' + kind + 'Text'); $('confirmYes').textContent = t('c' + kind + 'Yes'); $('confirmNo').textContent = I18N[lang]['c' + kind + 'No'] || t('cNo'); $('confirmYes').classList.toggle('resume', kind === 'Resume');
+        const o = $('confirmOverlay'); o.classList.add('open'); o.setAttribute('aria-hidden', 'false'); (kind === 'Resume' ? $('confirmYes') : $('confirmNo')).focus();
       }
       function closeConfirm(yes) {
         const o = $('confirmOverlay'); if (!o.classList.contains('open')) return;
@@ -2308,10 +2536,11 @@
       }
       $('confirmYes').addEventListener('click', () => closeConfirm(true));
       $('confirmNo').addEventListener('click', () => closeConfirm(false));
-      $('confirmOverlay').addEventListener('click', e => { if (e.target === $('confirmOverlay')) closeConfirm(false) });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('confirmOverlay').classList.contains('open')) closeConfirm(false); else closeSheet() } });
+      $('confirmOverlay').addEventListener('click', e => { if (e.target === $('confirmOverlay') && confirmKind !== 'Resume') closeConfirm(false) });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('confirmOverlay').classList.contains('open')) { if (confirmKind !== 'Resume') closeConfirm(false) } else closeSheet() } });
       $('playBtn').addEventListener('click', start);
       $('restartBtn').addEventListener('click', () => { if (gameInProgress()) askConfirm('Restart', reset); else reset() });
+        $('learnBtn').addEventListener('click', () => { const on = !learnMode, apply = () => setLearnMode(on); if (on && gameInProgress()) askConfirm('Mode', apply, null); else apply() });
         $('capsMode').addEventListener('change', e => { const on = e.target.checked, apply = () => { capsMode = on; reset(); applyModeTexts() }; if (gameInProgress()) askConfirm('Mode', apply, () => { $('capsMode').checked = capsMode }); else apply() });
       const closeFoot = () => { $('footerBox').classList.remove('open'); $('infoToggle').textContent = '▾'; $('infoToggle').setAttribute('aria-expanded', 'false') };
       $('infoToggle').addEventListener('click', e => { e.stopPropagation(); const f = $('footerBox'), o = !f.classList.contains('open'); f.classList.toggle('open', o); $('infoToggle').textContent = o ? '▴' : '▾'; $('infoToggle').setAttribute('aria-expanded', String(o)) });
